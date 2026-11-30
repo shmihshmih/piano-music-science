@@ -1,0 +1,2794 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Самоучитель для пианиста: нотная грамота, сольфеджио, гаммы, гармония и упражнения со звуком.">
+  <title>Клавир — теория музыки за фортепиано</title>
+  <style>
+    :root { color-scheme: light; --paper:#f5f6f1; --white:#fcfdf9; --ink:#182820; --muted:#4f6257; --green:#285b47; --deep:#122e27; --lime:#ddeeac; --line:#dbe3d8; --soft:#e7eee3; --serif:Georgia,"Times New Roman",serif; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-padding-top:1.4rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--green); text-underline-offset:.22em; }
+    button, select { font:inherit; }
+    button:not(:disabled), select, summary { cursor:pointer; }
+    :focus-visible { outline:3px solid #718c24; outline-offset:4px; }
+    [hidden], body:not(.ready) .requires-js { display:none !important; }
+    .shell { width:min(1180px, calc(100% - 64px)); margin-inline:auto; }
+    .skip { position:absolute; left:1rem; top:-7rem; z-index:10; padding:.7rem 1rem; background:var(--white); }
+    .skip:focus { top:.7rem; }
+    .masthead { border-bottom:1px solid var(--line); }
+    .top { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:1.25rem; }
+    .brand { display:inline-flex; align-items:center; gap:.65rem; color:var(--ink); text-decoration:none; font:700 1.6rem/1 var(--serif); }
+    .mark { width:31px; height:31px; border-radius:7px; background:var(--deep); display:grid; place-items:center; color:var(--lime); font:1.35rem/1 Georgia,serif; }
+    .top nav { display:flex; flex-wrap:wrap; gap:clamp(.8rem,2.5vw,2.4rem); }
+    .top nav a { color:var(--ink); text-decoration:none; font-size:.92rem; font-weight:600; }
+    .top nav a:hover, .trail a:hover { text-decoration:underline; }
+    .progress { font-size:.88rem; color:var(--muted); white-space:nowrap; }
+    .progress strong { color:var(--green); }
+    .hero { position:relative; isolation:isolate; overflow:hidden; margin-top:30px; border-radius:20px; display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:clamp(1.5rem,4vw,4rem); padding:clamp(1.75rem,5vw,4.2rem); color:#fbfdf5; background:radial-gradient(ellipse at 95% 25%,#2b5341 0%,transparent 57%), var(--deep); }
+    .hero::before { content:""; position:absolute; z-index:-1; inset:10% -5% 10% 48%; background:repeating-linear-gradient(to bottom,transparent 0 19px,#bce4ce32 19px 20px,transparent 20px 27px) center/100% 135px no-repeat; transform:rotate(-12deg) scale(1.3); }
+    .kicker { margin:0 0 .75rem; color:var(--green); font-size:.8rem; font-weight:770; letter-spacing:.105em; text-transform:uppercase; }
+    .hero .kicker { color:var(--lime); }
+    h1, h2, h3, p { margin-top:0; }
+    h1, .section-title, .stage h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.035em; line-height:1.05; }
+    h1 { margin-bottom:1.1rem; font-size:clamp(2.55rem,5.15vw,4.55rem); }
+    .hero p:not(.kicker) { max-width:29rem; color:#dfebe1; margin-bottom:1.4rem; }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:43px; border:1px solid var(--line); border-radius:8px; padding:.52rem .9rem; color:var(--ink); background:var(--white); text-decoration:none; font-weight:690; font-size:.9rem; line-height:1.3; }
+    .button:hover:not(:disabled) { background:var(--soft); border-color:#aabdaf; }
+    .button:disabled { opacity:.55; }
+    .button.primary { color:#fff; background:var(--green); border-color:transparent; }
+    .button.primary:hover { background:var(--deep); }
+    .hero .button.primary { color:var(--deep); background:var(--lime); }
+    .hero .button.primary:hover { background:#edfad0; }
+    .hero .secondary-link { color:#f3faef; text-decoration:underline; font-size:.93rem; }
+    .piano { scroll-margin-top:1rem; }
+    .piano-frame { border:1px solid #759480; border-radius:13px; background:#152923; padding:.85rem .85rem .7rem; box-shadow:0 18px 35px #07161066; }
+    .piano-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.15rem 1rem; margin-bottom:.6rem; }
+    .piano-top h2 { margin:0; font-size:.94rem; font-weight:650; }
+    .piano-top span, .piano-hint { color:#cdded1; font-size:.82rem; }
+    .keys { --white-keys:15; position:relative; display:grid; grid-template-columns:repeat(var(--white-keys),minmax(0,1fr)); gap:1px; height:clamp(116px,15vw,197px); }
+    .key { display:flex; align-items:flex-end; justify-content:center; position:relative; padding:0 0 .4rem; font-size:.76rem; font-weight:700; border:0; border-radius:2px 2px 4px 4px; user-select:none; touch-action:manipulation; }
+    .white-key { color:#254437; background:linear-gradient(#edf0e8 0%,#fcfdf9 75%); border-bottom:4px solid #a8b3a6; }
+    .black-key { position:absolute; top:0; width:calc(60% / var(--white-keys)); height:60%; transform:translateX(-50%); z-index:1; background:linear-gradient(90deg,#162620,#2e3e35 75%,#1b2a23); color:white; border-bottom:4px solid #070f0b; box-shadow:0 3px 4px #0d211d4d; }
+    .key:hover, .key:active, .key.lit { color:var(--deep); background:var(--lime); }
+    .key:focus-visible { z-index:2; outline-color:#8cbb37; outline-offset:-3px; }
+    .key[data-finger] { box-shadow:inset 0 0 0 2px #bd8c2c; }
+    .key[data-finger]::after { content:attr(data-finger); position:absolute; top:68%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center; min-width:1rem; min-height:1rem; border-radius:50%; background:#f3d283; color:#232814; font-size:.76rem; line-height:1; }
+    .black-key[data-finger]::after { top:64%; }
+    .piano-hint { display:block; margin-top:.6rem; }
+    .piano-hint output { color:var(--lime); }
+    .piano-link { display:inline-block; margin-top:.6rem; color:#f3faef; font-size:.9rem; font-weight:650; }
+    .playground { margin-top:1.2rem; }
+    .practice-options { display:flex; flex-wrap:wrap; gap:.5rem; align-items:end; }
+    .practice-score { margin:.85rem 0 .45rem; padding:.4rem .7rem; }
+    .practice-score canvas { margin-inline:auto; }
+    .practice-progress { font-size:.9rem; color:var(--muted); }
+    .controls .finger-option { display:inline-flex; align-items:center; gap:.4rem; align-self:center; }
+    .finger-option input { accent-color:var(--green); }
+    .finger-advice { font-weight:650; color:var(--green); font-size:.92rem; }
+    .controls.midi-controls { padding-top:.85rem; border-top:1px solid var(--line); align-items:center; gap:.55rem 1rem; }
+    .midi-controls label.midi-audio { display:inline-flex; align-items:center; gap:.4rem; cursor:pointer; }
+    .midi-audio input { accent-color:var(--green); }
+    #midi-status { color:var(--muted); font-size:.9rem; overflow-wrap:anywhere; }
+    .full-piano { margin:.75rem 0 0; border-radius:9px; background:var(--deep); color:var(--white); padding:.75rem .9rem; }
+    .full-piano summary { color:var(--white); }
+    .key-scroll { margin-top:.65rem; overflow-x:auto; padding-bottom:.3rem; scrollbar-color:#8daa9a var(--deep); }
+    .full-keys { --white-keys:52; min-width:1040px; height:clamp(108px,12vw,150px); }
+    .guitar-diagram { margin-top:1rem; }
+    .instrument-scroll { overflow-x:auto; scrollbar-color:#8daa9a var(--soft); }
+    .guitar-neck { min-width:42rem; margin:0; table-layout:fixed; border-collapse:separate; border-spacing:0; font-size:.875rem; }
+    .guitar-neck col:nth-child(-n+2) { width:8%; }
+    .guitar-neck th, .guitar-neck td { padding:0; text-align:center; vertical-align:middle; border:0; }
+    .guitar-neck th { padding:.25rem .1rem; background:transparent; color:var(--muted); }
+    .guitar-neck td { position:relative; background:linear-gradient(110deg,#503629,#3e291f); box-shadow:inset -2px 0 #b5987c; }
+    .guitar-neck td:nth-child(2) { box-shadow:inset -4px 0 #f4dcbc; }
+    .guitar-neck td::before { content:""; position:absolute; inset:50% 0 auto; height:var(--string-width); transform:translateY(-50%); background:#d7c4a7; pointer-events:none; }
+    .guitar-neck td[data-marker]::after { content:""; position:absolute; left:50%; bottom:0; width:.35rem; height:.35rem; transform:translate(-50%,50%); border-radius:50%; background:#deb88c; z-index:1; pointer-events:none; }
+    .guitar-fret { position:relative; z-index:2; display:grid; place-items:center; width:100%; min-height:2.2rem; padding:0; border:0; background:transparent; color:#fff7e8; font:650 .875rem/1.2 system-ui,sans-serif; }
+    .guitar-fret span { padding:.19rem .23rem; border-radius:4px; background:#382920; }
+    .guitar-fret:hover span, .guitar-fret[aria-pressed="true"] span { background:var(--lime); color:var(--deep); }
+    .guitar-fret:focus-visible { outline-offset:-3px; outline-color:var(--lime); }
+    .instrument-diagram figcaption { margin-top:.5rem; }
+    .comparison-piano { margin-top:.8rem; padding:.65rem .8rem .75rem; background:var(--deep); color:var(--white); border-radius:8px; }
+    .comparison-piano .key-scroll { margin-top:.35rem; }
+    .comparison-piano .keys { --white-keys:22; min-width:34rem; height:clamp(5.8rem,11vw,8.25rem); }
+    .comparison-piano .key[aria-pressed="true"] { color:var(--deep); background:var(--lime); }
+    .comparison-piano output { display:block; margin-top:.4rem; color:var(--lime); font-size:.9rem; }
+    .harmonica-face { min-width:35rem; margin:0; padding:.7rem .55rem .75rem; table-layout:fixed; border-collapse:separate; border-spacing:.26rem; border:1px solid #8c9d92; border-radius:1.05rem; background:linear-gradient(#e5ebe5,#c5d0c8 24%,#eff2ec 52%,#cbd6cd); box-shadow:inset 0 1px 1px #fff; font-size:.875rem; }
+    .harmonica-face col:first-child { width:6rem; }
+    .harmonica-face th, .harmonica-face td { padding:0; text-align:center; vertical-align:middle; border:0; }
+    .harmonica-face th { background:transparent; color:var(--ink); }
+    .harmonica-face thead th:not(:first-child) { padding:.24rem 0; border-radius:4px; background:#27352e; box-shadow:inset 0 2px 4px #101a15; color:var(--white); }
+    .harmonica-note { display:block; width:100%; min-height:2.2rem; border:1px solid #aebbb1; border-radius:5px; padding:.15rem 0; background:var(--white); color:var(--deep); font:650 .875rem/1.2 system-ui,sans-serif; }
+    .harmonica-note:hover, .harmonica-note[aria-pressed="true"] { border-color:#627c45; background:var(--lime); }
+    .harmonica-note:focus-visible { outline-offset:-3px; }
+    .course { margin-block:48px 62px; }
+    .course-head { display:flex; justify-content:space-between; align-items:end; gap:1rem; margin-bottom:1.25rem; }
+    .section-title { font-size:clamp(2.05rem,4vw,3.2rem); margin-bottom:.55rem; }
+    .course-head p, .section-intro { color:var(--muted); margin:0; }
+    .course-grid { display:grid; grid-template-columns:minmax(224px,280px) minmax(0,1fr); gap:1.25rem; align-items:start; }
+    .trail { border:1px solid var(--line); border-radius:13px; background:var(--white); padding:.5rem; position:sticky; top:1rem; }
+    .trail ol { list-style:none; padding:0; margin:0; }
+    .trail li + li { border-top:1px solid var(--line); }
+    .trail a { display:grid; grid-template-columns:2rem 1fr; align-items:center; gap:.65rem; padding:.67rem .55rem; border-radius:7px; color:var(--ink); text-decoration:none; font-weight:650; font-size:.88rem; line-height:1.35; }
+    .trail a[aria-current] { background:var(--soft); color:var(--deep); }
+    .trail span:first-child { display:grid; place-items:center; width:1.88rem; aspect-ratio:1; border:1px solid var(--line); border-radius:50%; color:var(--green); font-weight:700; font-size:.84rem; }
+    .trail a[aria-current] span:first-child { background:var(--deep); color:var(--white); border-color:var(--deep); }
+    .trail a.done span:first-child { background:var(--lime); color:var(--deep); border-color:#b7cc89; }
+    .trail span:last-child { min-width:0; }
+    .trail small { display:block; margin-top:.16rem; color:var(--muted); font-size:.78rem; font-weight:450; }
+    .stage { background:var(--white); border:1px solid var(--line); border-radius:13px; padding:clamp(1.25rem,3.5vw,2.45rem); }
+    .stage:focus-visible { outline:none; }
+    .stage:focus-visible h2 { outline:3px solid #718c24; outline-offset:5px; }
+    .stage + .stage { margin-top:1rem; }
+    .stage[hidden] + .stage { margin-top:0; }
+    .stage h2 { font-size:clamp(1.9rem,3.25vw,2.75rem); margin-bottom:.65rem; }
+    .stage header > p:last-child { color:var(--muted); }
+    .lesson { padding-top:1.35rem; margin-top:1.3rem; border-top:1px solid var(--line); }
+    .lesson h3, .tool h3 { font-size:1.18rem; line-height:1.3; margin-bottom:.6rem; }
+    .lesson p { margin-bottom:.78rem; }
+    .lesson ul, .lesson ol { padding-left:1.45rem; margin-block:.4rem .8rem; }
+    .lesson li + li { margin-top:.24rem; }
+    .exercise { background:var(--soft); border-left:3px solid #7c9b86; border-radius:0 7px 7px 0; padding:.7rem .95rem; margin:.9rem 0 !important; }
+    details { margin:.75rem 0; }
+    summary { color:var(--green); font-weight:690; }
+    details p { margin:.5rem 0 0; }
+    .stage-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--line); }
+    .stage-check { display:inline-flex; align-items:center; gap:.6rem; cursor:pointer; font-weight:650; }
+    .stage-check input { width:1.15rem; height:1.15rem; accent-color:var(--green); }
+    .formula { font-variant-numeric:tabular-nums; font-weight:680; color:var(--deep); }
+    figure { margin:.95rem 0; }
+    .score { padding:.6rem .8rem; background:#f4f7f1; border:1px solid var(--line); border-radius:8px; }
+    .clef-reference { max-width:33rem; }
+    .clef-reference figcaption { margin-top:.4rem; }
+    .score-wide { overflow-x:auto; }
+    .score-wide canvas { max-width:none; }
+    .score-wide canvas + figcaption { margin-top:.25rem; }
+    .scale-score { display:grid; gap:.38rem; margin:.8rem 0; padding:.55rem .65rem; }
+    .scale-score > div + div { border-top:1px solid var(--line); padding-top:.38rem; }
+    .scale-score span { display:block; padding-left:.3rem; color:var(--muted); font-size:.88rem; font-weight:650; }
+    canvas { display:block; max-width:100%; height:auto; }
+    figcaption, .table-note { font-size:.9rem; color:var(--muted); }
+    .footnote { font-size:.92rem; color:var(--muted); }
+    .table-wrap { overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; margin:.5rem 0 .8rem; font-size:.92rem; }
+    th, td { text-align:left; vertical-align:top; padding:.4rem .65rem; border-bottom:1px solid var(--line); }
+    th { background:var(--soft); }
+    .notation { margin-block:2.6rem; }
+    .notation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.2rem; align-items:start; }
+    .notation-group table { margin-bottom:0; }
+    .notation-group tbody th { width:42%; background:none; }
+    .notation-group tr:target { background:var(--lime); }
+    .notation-term { display:flex; flex-wrap:wrap; align-items:center; gap:.15rem .5rem; }
+    .notation-glyph { color:var(--deep); font:1.18rem/1.25 var(--serif); }
+    .notation-fermata { display:inline-grid; place-items:end center; width:1rem; height:.6rem; border:2px solid currentColor; border-bottom:0; border-radius:1rem 1rem 0 0; }
+    .notation-fermata::after { content:""; width:.2rem; height:.2rem; border-radius:50%; background:currentColor; }
+    .notation-example { margin-top:1rem; }
+    .notation-example figure { max-width:34rem; }
+    .notation-example ol { padding-left:1.45rem; margin:.5rem 0 0; }
+    .notation-example li + li { margin-top:.35rem; }
+    .ornament-examples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 17rem),1fr)); gap:1rem; }
+    .ornament-examples figure { margin:.45rem 0; }
+    .tools { padding-block:2.35rem 2.65rem; border-block:1px solid var(--line); background:#eef2e9; }
+    .tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.2rem; }
+    .tool { background:var(--white); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
+    .tool p { color:var(--muted); margin-bottom:.7rem; }
+    .controls, .choices { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; margin:.65rem 0; }
+    .controls label { display:grid; grid-template-columns:minmax(0,1fr); gap:.2rem; min-width:0; max-width:100%; font-size:.9rem; font-weight:650; }
+    .controls select { min-width:0; width:100%; }
+    select { max-width:100%; min-height:43px; padding:.35rem 1.9rem .35rem .6rem; border:1px solid #aabdaf; border-radius:7px; color:var(--ink); background:linear-gradient(45deg,transparent 50%,var(--green) 50%) right 12px center/5px 5px no-repeat,linear-gradient(135deg,var(--green) 50%,transparent 50%) right 7px center/5px 5px no-repeat,var(--white); appearance:none; }
+    .tool .feedback { display:block; min-height:1.6em; font-weight:650; color:var(--green); }
+    .tool .feedback.incorrect { color:#8c382c; }
+    .sound-error { margin-top:.85rem; color:var(--deep); padding:.6rem .75rem; border-radius:8px; background:#f6e7ba; }
+    .references { margin-block:2.6rem; }
+    .references ol { padding-left:1.5rem; }
+    .references li + li { margin-top:.55rem; }
+    footer { padding:1rem 0 1.35rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+    footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+    @media (max-width:820px) {
+      .shell { width:calc(100% - 36px); }
+      .hero { gap:1.5rem; padding:1.8rem; }
+      .course-grid { grid-template-columns:minmax(180px,220px) minmax(0,1fr); }
+      .notation-grid { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:650px) {
+      .top { padding-block:.7rem; gap:.5rem 1rem; flex-wrap:wrap; }
+      .top nav { order:3; width:100%; gap:.5rem .75rem; }
+      .hero { grid-template-columns:1fr; margin-top:18px; border-radius:14px; padding:1.35rem; }
+      .hero::before { inset:35% -5% 0 20%; }
+      .keys { height:clamp(100px,27vw,150px); }
+      #practice-scale { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #practice-scale label[for="practice-mode"] { grid-column:1 / -1; }
+      .practice-score { padding-inline:.4rem; }
+      .course { margin-block:34px; }
+      .course-head { align-items:start; flex-direction:column; }
+      .course-grid, .tool-grid { grid-template-columns:minmax(0,1fr); }
+      .trail { position:static; }
+      .trail ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.2rem; }
+      .trail li + li { border:0; }
+      .trail a { gap:.38rem; padding:.48rem .25rem; }
+      .trail small { display:none; }
+    }
+    @media print {
+      body { background:white; color:black; font-size:10.5pt; }
+      .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .tools, footer { display:none !important; }
+      .shell { width:100%; }
+      .course { margin:0; }
+      .course-grid { display:block; }
+      article.stage[hidden] { display:block !important; }
+      .stage { border:0; padding:0; background:white; break-before:page; }
+      .stage:first-child { break-before:auto; }
+      .notation { break-before:page; }
+      .notation-grid { display:block; }
+      .notation .tool { border:0; padding:0; margin:1rem 0; }
+      .notation-group tr:target { background:none; }
+      h2, h3, summary { break-after:avoid; }
+      figure, .exercise, tr { break-inside:avoid; }
+      .score, .exercise, th { background:white; }
+      .score-wide canvas { max-width:100%; }
+      .guitar-neck { min-width:0; }
+      .guitar-neck td { background:white; box-shadow:none; border-right:1px solid #777; }
+      .guitar-neck td:nth-child(2) { box-shadow:none; border-right:2px solid black; }
+      .guitar-neck td::before { border-top:1px solid #aaa; }
+      .lesson .guitar-fret { display:grid !important; min-height:1.6rem; color:black; }
+      .guitar-fret span, .guitar-fret[aria-pressed="true"] span { background:white; color:black; }
+      .harmonica-face { min-width:0; box-shadow:none; background:white; padding:.25rem; }
+      .harmonica-face thead th:not(:first-child) { box-shadow:none; background:white; color:black; }
+      .lesson .harmonica-note { display:block !important; min-height:1.6rem; background:white; color:black; }
+      .instrument-diagram figcaption, .comparison-piano { display:none; }
+      a { color:black; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#course">К учебнику</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Навигация по пособию">
+        <a href="#course">Программа</a>
+        <a href="#piano">Пианино</a>
+        <a href="#notation">Словарь</a>
+        <a href="#practice">Тренажёры</a>
+        <a href="#sources">Источники</a>
+      </nav>
+      <div class="requires-js progress"><span id="progress" role="status"><strong>0 из 8</strong> пройдено</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="main-title">
+      <div>
+        <p class="kicker">Самоучитель для пианиста</p>
+        <h1 id="main-title">Теория музыки<br>за фортепиано</h1>
+        <p>Научись читать ноты, слышать ритм, строить гаммы и понимать, как устроены пьесы, которые ты играешь.</p>
+        <div class="actions">
+          <a class="button primary" href="#step-1">Начать с нот</a>
+          <a class="secondary-link" href="#course">Смотреть программу</a>
+        </div>
+      </div>
+      <section class="piano piano-frame" id="piano" aria-labelledby="piano-title">
+        <div class="piano-top">
+          <h2 id="piano-title">Пианино</h2>
+          <span>От C4 до C6</span>
+        </div>
+        <div class="keys requires-js" id="keys" role="group" aria-label="Клавиши пианино"></div>
+        <div class="piano-hint">C4 — до первой октавы. <span class="requires-js"><output id="key-sound" aria-live="polite">Нажми любую клавишу.</output></span></div>
+        <a class="piano-link requires-js" href="#full-piano">Развернуть 88 клавиш</a>
+        <noscript><p>Для звука и тренажёров включи JavaScript. Текст уроков доступен и без него.</p></noscript>
+      </section>
+    </section>
+
+    <section class="shell course" id="course" aria-labelledby="course-title">
+      <div class="course-head">
+        <div>
+          <h2 id="course-title" class="section-title">Программа курса</h2>
+          <p>Восемь ступеней для самостоятельной работы по мотивам программ ДМШ.</p>
+        </div>
+        <div class="requires-js"><button type="button" class="button" id="print">Печать / PDF</button></div>
+      </div>
+      <div class="course-grid">
+        <nav class="trail" aria-label="Ступени курса">
+          <ol>
+            <li><a href="#step-1"><span>1</span><span>Ноты и клавиши<small>Ключи и чтение с листа</small></span></a></li>
+            <li><a href="#step-2"><span>2</span><span>Ритм и размер<small>Длительности и счёт</small></span></a></li>
+            <li><a href="#step-3"><span>3</span><span>Лад и гаммы<small>Мажор, минор и знаки</small></span></a></li>
+            <li><a href="#step-4"><span>4</span><span>Интервалы и слух<small>Пение и диктант</small></span></a></li>
+            <li><a href="#step-5"><span>5</span><span>Аккорды и гармония<small>Трезвучия и кадансы</small></span></a></li>
+            <li><a href="#step-6"><span>6</span><span>Партитура и игра<small>Размер, штрихи, педаль</small></span></a></li>
+            <li><a href="#step-7"><span>7</span><span>Хроматика и лады<small>Модуляция и септаккорды</small></span></a></li>
+            <li><a href="#step-8"><span>8</span><span>Разбор пьесы<small>Форма и итоговый практикум</small></span></a></li>
+          </ol>
+        </nav>
+        <div id="stages">
+          <article class="stage" id="step-1" tabindex="-1" aria-labelledby="step-1-title">
+            <header>
+              <p class="kicker">Ступень 1</p>
+              <h2 id="step-1-title">Ноты и клавиши</h2>
+              <p>Найди одну и ту же ноту на стане и на клавиатуре. Начни с трёх опорных нот — по одной для каждого ключа и общей до между ними.</p>
+            </header>
+            <section class="lesson">
+              <h3>1. Как устроена клавиатура</h3>
+              <p>Белые клавиши идут по кругу: <strong>до — ре — ми — фа — соль — ля — си</strong>. Чёрные стоят группами по две и по три. До — белая клавиша слева от пары чёрных. Фа находится слева от тройки. От одной до до следующей по высоте — октава. На обычном 88-клавишном фортепиано ближайшая к середине клавиатуры до — <strong>до первой октавы, C4</strong>.</p>
+              <p>В англоязычных нотах и аккордах <span class="formula">C D E F G A B</span> — это до, ре, ми, фа, соль, ля, си. В немецкой системе, которую можно встретить в русских книгах, <strong>H</strong> — си, а <strong>B</strong> — си-бемоль. Здесь используется англоязычная система, где си-бемоль — B♭.</p>
+              <p class="exercise"><strong>За инструментом.</strong> Найди все до, затем все фа. Сыграй C4 и C5, а потом пропой их в удобном регистре. Сравни, как меняется высота при том же названии ноты.</p>
+            </section>
+            <section class="lesson" id="guitar" tabindex="-1" aria-labelledby="guitar-title">
+              <h3 id="guitar-title">Ноты на гитаре и фортепиано</h3>
+              <p>В стандартном строе открытые струны от толстой шестой к тонкой первой звучат как <strong>E2–A2–D3–G3–B3–E4</strong>. Нулевой лад — открытая струна. Каждый следующий лад повышает звук на полутон, как шаг на соседнюю клавишу. На 12-м ладу звучит та же нота октавой выше.</p>
+              <figure class="guitar-diagram instrument-diagram requires-js">
+                <div class="instrument-scroll" id="guitar-neck-scroll">
+                  <table class="guitar-neck" id="guitar-neck" aria-label="Гриф гитары, звучащие ноты от нулевого до двенадцатого лада"></table>
+                </div>
+                <figcaption>На схеме первая струна сверху. Нажми лад или клавишу, чтобы услышать звук и увидеть все его позиции на схеме.</figcaption>
+              </figure>
+              <div class="comparison-piano requires-js">
+                <strong>Клавиши фортепиано</strong>
+                <div class="key-scroll" id="guitar-piano-scroll">
+                  <div class="keys" id="guitar-keys" role="group" aria-label="Клавиши фортепиано от E2 до E5"></div>
+                </div>
+                <output id="guitar-note" aria-live="polite"></output>
+              </div>
+              <p class="exercise"><strong>Проверь до первой октавы (C4).</strong> Сыграй 1-й лад второй струны, 5-й лад третьей или 10-й лад четвёртой. Все три позиции звучат как одна клавиша C4.</p>
+            </section>
+            <section class="lesson" id="harmonica" tabindex="-1" aria-labelledby="harmonica-title">
+              <h3 id="harmonica-title">Ноты на губной гармошке Hohner</h3>
+              <p>На схеме <strong>Hohner Marine Band 1896 в до мажоре (C)</strong>, диатоническая гармошка с 10 отверстиями в строе Рихтера. В каждом отверстии на выдохе и на вдохе звучат разные ноты. Показаны основные высоты, которые получаются при обычном дыхании. <a href="https://hohner.de/fileadmin/documents/instruments/harmonicas/HOHNER-Tuningcharts-Marineband-1896.pdf">Таблица строя Hohner</a></p>
+              <figure class="instrument-diagram requires-js">
+                <div class="instrument-scroll" id="harmonica-scroll">
+                  <table class="harmonica-face" id="harmonica-face" aria-label="Десять отверстий Hohner Marine Band в до мажоре и их ноты на вдохе и выдохе"></table>
+                </div>
+                <figcaption>Выбери ноту в строке «Выдох» или «Вдох». Услышишь её высоту и увидишь нужную клавишу фортепиано.</figcaption>
+              </figure>
+              <div class="comparison-piano requires-js">
+                <strong>Клавиши фортепиано</strong>
+                <div class="key-scroll" id="harmonica-piano-scroll">
+                  <div class="keys" id="harmonica-keys" role="group" aria-label="Клавиши фортепиано от C4 до C7"></div>
+                </div>
+                <output id="harmonica-note" aria-live="polite"></output>
+              </div>
+              <p class="exercise"><strong>Проверь соль первой октавы (G4).</strong> Она получается на вдохе во втором отверстии и на выдохе в третьем. На фортепиано это одна клавиша.</p>
+            </section>
+            <section class="lesson">
+              <h3>2. Скрипичный и басовый ключи</h3>
+              <p>На нотном стане пять линий. Считай их снизу вверх. При движении по соседним ступеням головка ноты попеременно попадает на линию и в промежуток. Для нот за пределами стана используют короткие добавочные линии.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Ключ</th><th scope="col">Линии снизу вверх</th><th scope="col">Промежутки снизу вверх</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Скрипичный</th><td>ми, соль, си, ре, фа</td><td>фа, ля, до, ми</td></tr>
+                  <tr><th scope="row">Басовый</th><td>соль, си, ре, фа, ля</td><td>ля, до, ми, соль</td></tr>
+                </tbody>
+              </table></div>
+              <p>Завиток скрипичного ключа отмечает соль первой октавы (G4) на второй линии. Две точки басового окружают линию фа малой октавы (F3), четвёртую. В фортепианной записи верхний и нижний станы образуют систему. Обычно верхний читает правая рука, нижний — левая. Ключ указывает высоту, распределение рук также зависит от записи и аппликатуры.</p>
+              <figure class="score clef-reference" id="clef-reference" tabindex="-1">
+                <canvas class="requires-js" id="clef-comparison" width="840" height="476" role="img" aria-label="Сверху скрипичный стан, снизу басовый. В обоих ключах по порядку показаны соль, ля и си малой октавы, до, ре, ми и фа первой. Ноты одной высоты находятся в одном столбце."></canvas>
+                <figcaption>В каждом столбце одна и та же высота. Выделенная <strong>до первой октавы (C4)</strong> записана на первой добавочной линии под скрипичным станом и над басовым.</figcaption>
+              </figure>
+              <figure class="score" id="clef-example">
+                <canvas class="requires-js" width="500" height="170" data-score="C4/q G4/q C5/q |" data-bass="C4/q F3/q C3/q |" data-meter="3/4" aria-hidden="true"></canvas>
+                <figcaption>Верхний стан: до¹ — соль¹ — до². Нижний: до¹ — фа малой октавы — до малой. Первая нота на обоих станах — одна и та же клавиша C4: под скрипичным станом и над басовым.</figcaption>
+              </figure>
+              <div class="controls requires-js">
+                <button type="button" class="button" data-score-example="clef-example" data-voice="upper">Послушать верхний стан</button>
+                <button type="button" class="button" data-score-example="clef-example" data-voice="lower">Послушать нижний стан</button>
+              </div>
+              <p class="exercise"><strong>На бумаге.</strong> Нарисуй два стана. Отметь C4 в обоих ключах. От C4 поднимись на шаг в скрипичном, а в басовом спустись на шаг. Проверь результат на клавиатуре.</p>
+              <details><summary>Ответ</summary><p>Выше C4 на одну нотную ступень — D4 (ре¹) под первой линией скрипичного стана. Ниже C4 — B3 (си малой октавы), над верхней линией басового.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>3. Первое чтение с листа</h3>
+              <p>Сначала определи ключ и первую ноту. Затем следи за движением: повтор, шаг на соседнюю ступень или скачок. Взгляд веди к следующей ноте, пока рука играет текущую. Начинай в темпе, в котором успеваешь смотреть вперёд.</p>
+              <p>Пальцы в обеих руках нумеруют от большого (1) к мизинцу (5). Для пяти белых клавиш до–соль правой руки подойдут 1–2–3–4–5. Сядь так, чтобы предплечья были примерно на уровне клавиш и плечи оставались свободными; после нажатия отпускай лишнее усилие.</p>
+              <p class="exercise"><strong>Сыграй и спой.</strong> Прочитай верхнюю строку, назови ноты и сыграй. Затем попробуй нижнюю строку левой рукой. Разбери первые пять нот знакомой пьесы тем же способом.</p>
+              <p class="footnote">Переходи дальше, когда можешь найти C4, G4 и F3 по ключу и сыграть незнакомую строчку из пяти нот в медленном темпе.</p>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-2">Дальше · Ритм и размер</a>
+            </div>
+          </article>
+
+          <article class="stage" id="step-2" tabindex="-1" aria-labelledby="step-2-title">
+            <header>
+              <p class="kicker">Ступень 2</p>
+              <h2 id="step-2-title">Ритм и размер</h2>
+              <p>Разметь доли, прохлопай ритм и сыграй его, сохраняя одинаковый пульс.</p>
+            </header>
+            <section class="lesson">
+              <h3>4. Пульс, длительности и паузы</h3>
+              <p><strong>Пульс</strong> — равномерные доли. <strong>Ритм</strong> — рисунок звучаний и пауз на этом пульсе. Когда доля равна четверти, считай четверти «раз, два», восьмые «раз-и», шестнадцатые «раз-е-и-а».</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Длительность</th><th scope="col">В четвертях</th><th scope="col">Как узнать ноту</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Целая</th><td>4</td><td>Пустая головка без штиля</td></tr>
+                  <tr><th scope="row">Половинная</th><td>2</td><td>Пустая головка со штилем</td></tr>
+                  <tr><th scope="row">Четверть</th><td>1</td><td>Закрашенная головка со штилем</td></tr>
+                  <tr><th scope="row">Восьмая</th><td>½</td><td>Один флажок или одно ребро в группе</td></tr>
+                  <tr><th scope="row">Шестнадцатая</th><td>¼</td><td>Два флажка или два ребра</td></tr>
+                </tbody>
+              </table></div>
+              <p>У каждой длительности есть пауза. Знак целой паузы висит под линией и обычно обозначает также полный такт тишины; половинная лежит на линии. Сохраняй счёт во время молчания.</p>
+              <figure class="score" id="duration-example">
+                <canvas class="requires-js" width="450" height="94" data-score="G4/h G4/q G4/e G4/e |" data-meter="4/4" aria-hidden="true"></canvas>
+                <figcaption>Прочитай один такт на соль¹. Половинная звучит на «раз, два», четверть — на «три», две восьмые — на «четыре-и».</figcaption>
+              </figure>
+              <button type="button" class="button requires-js" data-score-example="duration-example">Послушать ритм</button>
+              <p class="exercise"><strong>Простучи.</strong> Одной рукой отбивай четверти, другой сыграй на одной ноте две восьмые, четверть и половинную. Повтори, заменив четверть паузой.</p>
+            </section>
+            <section class="lesson">
+              <h3>5. Такт, размер и затакт</h3>
+              <p>Тактовые черты отделяют группы долей. Верхнее число размера говорит, сколько единиц записано в полном такте, нижнее — какая это длительность: 4 означает четверти, 8 — восьмые. В 2/4 считай «раз, два», в 3/4 — «раз, два, три». В 4/4 первая доля сильная, третья обычно имеет вторичную опору.</p>
+              <p>Если мелодия начинается до первой сильной доли, получается <strong>затакт</strong>. В 3/4 одна стартовая четверть часто звучит на «три», после чего приходит первая доля. В учебных пьесах последний такт часто дополняет затакт до полного.</p>
+              <p class="exercise"><strong>Придумай такт.</strong> Возьми 3/4. Запиши четверть, две восьмые и ещё одну длительность. Потом сыграй рисунок на одной ноте, выделяя первый удар.</p>
+              <details><summary>Проверка</summary><p>Осталась четверть: 1 + ½ + ½ + 1 = 3. В счёте «раз, два-и, три» восьмые приходятся на вторую долю и её половину.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>6. Точка, лига и синкопа</h3>
+              <p>Точка справа от ноты прибавляет половину её длительности. Четверть с точкой равна трём восьмым. <strong>Связующая лига</strong> соединяет ноты одной высоты: нажми клавишу один раз и сложи длительности, даже через тактовую черту. Дуга над несколькими нотами может обозначать фразу или legato.</p>
+              <p>При <strong>синкопе</strong> ритмическая опора смещается на слабую долю или её часть. В размере 2/4 сыграй восьмую, четверть, восьмую. Средняя нота начинается на первое «и» и звучит через «два».</p>
+              <p class="exercise"><strong>Послушай и повтори.</strong> В <a href="#rhythm-title">ритмическом тренажёре</a> выбери 4/4. Произнеси счёт поверх примера, затем прохлопай ноты и удержи пульс во время пауз.</p>
+              <p class="footnote">Проверка ступени: прохлопай два такта в 3/4 с паузой и точкой, не сбиваясь со счёта.</p>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-3">Дальше · Лад и гаммы</a>
+            </div>
+          </article>
+
+          <article class="stage" id="step-3" tabindex="-1" aria-labelledby="step-3-title">
+            <header>
+              <p class="kicker">Ступень 3</p>
+              <h2 id="step-3-title">Лад и гаммы</h2>
+              <p>Построй гамму от нужной клавиши, запиши её по ступеням и сыграй с подходящей аппликатурой.</p>
+            </header>
+            <section class="lesson">
+              <h3>7. Полутон, тон и знаки альтерации</h3>
+              <p>На фортепиано между соседними клавишами, белыми или чёрными, — <strong>полутон</strong>. Между ми и фа, а также между си и до нет чёрной клавиши, поэтому между ними тоже полутон. Два полутона составляют тон.</p>
+              <p><strong>Диез ♯</strong> повышает ноту на полутон, <strong>бемоль ♭</strong> понижает, <strong>бекар ♮</strong> отменяет диез или бемоль. Знаки при ключе действуют на одноимённые ноты во всех октавах, пока их не меняет другой ключевой знак или местная альтерация. Знак перед отдельной нотой обычно действует до конца такта на ту же ноту в той же октаве. Связанная через тактовую черту нота сохраняет свою высоту.</p>
+              <p>Фа-диез и соль-бемоль на фортепиано звучат одинаково, но обозначают разные ступени. Это <strong>энгармонизм</strong>. Диез может вести и на белую клавишу: ми-диез играется на клавише фа.</p>
+              <figure class="score" id="alteration-example">
+                <canvas class="requires-js" width="450" height="94" data-score="F4/q F#4/q Gb4/q Gn4/q |" data-meter="4/4" aria-hidden="true"></canvas>
+                <figcaption>Фа, фа♯, соль♭, соль♮ первой октавы. Сыграй их подряд. Фа♯ и соль♭ занимают разные места на стане и звучат на одной чёрной клавише.</figcaption>
+              </figure>
+              <button type="button" class="button requires-js" data-score-example="alteration-example">Послушать четыре ноты</button>
+              <p class="exercise"><strong>На бумаге и клавишах.</strong> При одном фа-диезе в ключе запиши в одном такте фа♮¹, фа¹, фа², а после тактовой черты — фа¹. Какие клавиши прозвучат?</p>
+              <details><summary>Ответ</summary><p>Фа¹, фа¹, фа♯², фа♯¹. Бекар действует в пределах такта и своей октавы.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>8. Мажор и три вида минора</h3>
+              <p><strong>Лад</strong> — отношения ступеней, которые слышатся вокруг опоры. Первая ступень — <strong>тоника</strong>. <strong>Тональность</strong> называет тонику и лад (например, соль мажор), а <strong>гамма</strong> выкладывает ступени по порядку. В семиступенной гамме каждое буквенное имя используют один раз до возвращения к тонике.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Вид</th><th scope="col">Шаги вверх, в полутонах</th><th scope="col">Пример</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Мажор</th><td>2–2–1–2–2–2–1</td><td>Соль — ля — си — до — ре — ми — фа♯ — соль</td></tr>
+                  <tr><th scope="row">Натуральный минор</th><td>2–1–2–2–1–2–2</td><td>Ля — си — до — ре — ми — фа — соль — ля</td></tr>
+                  <tr><th scope="row">Гармонический минор</th><td>2–1–2–2–1–3–1</td><td>В ля миноре повышается VII: соль♯</td></tr>
+                  <tr><th scope="row">Мелодический минор</th><td>2–1–2–2–2–2–1</td><td>В ля миноре повышаются VI и VII: фа♯ и соль♯</td></tr>
+                </tbody>
+              </table></div>
+              <p>В классическом учебном мелодическом миноре вверх играют повышенные VI и VII, вниз обычно возвращаются к натуральному виду. Повышенная VII — <strong>вводный тон</strong>: от неё до тоники полутон. В гармоническом миноре между VI и повышенной VII получается увеличенная секунда.</p>
+              <p class="exercise"><strong>Построй ре мажор.</strong> Напиши ре, ми, фа, соль, ля, си, до, ре. От ре последовательно отложи шаги формулы и расставь знаки. Проверь в <a href="#scale-title">конструкторе гамм</a>, сыграй и пропой.</p>
+              <details><summary>Ответ</summary><p>Ре — ми — фа♯ — соль — ля — си — до♯ — ре. Если оставить фа белой, от ми до неё получится полутон вместо тона.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>9. Ключевые знаки и квинтовый круг</h3>
+              <p>Диезы добавляются в порядке <span class="formula">фа — до — соль — ре — ля — ми — си</span>, бемоли — в обратном. В диезном мажоре тоника на полутон выше последнего диеза. В бемольном мажоре с двумя и более бемолями тонику показывает предпоследний; при одном бемоле это фа мажор.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Знаков</th><th scope="col">Диезные · мажор / минор</th><th scope="col">Бемольные · мажор / минор</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">0</th><td colspan="2">До мажор / ля минор</td></tr>
+                  <tr><th scope="row">1</th><td>Соль / ми</td><td>Фа / ре</td></tr>
+                  <tr><th scope="row">2</th><td>Ре / си</td><td>Си♭ / соль</td></tr>
+                  <tr><th scope="row">3</th><td>Ля / фа♯</td><td>Ми♭ / до</td></tr>
+                  <tr><th scope="row">4</th><td>Ми / до♯</td><td>Ля♭ / фа</td></tr>
+                  <tr><th scope="row">5</th><td>Си / соль♯</td><td>Ре♭ / си♭</td></tr>
+                  <tr><th scope="row">6</th><td>Фа♯ / ре♯</td><td>Соль♭ / ми♭</td></tr>
+                  <tr><th scope="row">7</th><td>До♯ / ля♯</td><td>До♭ / ля♭</td></tr>
+                </tbody>
+              </table></div>
+              <p>Шаг вверх на чистую квинту (7 полутонов) по кругу даёт ещё один диез со стороны до–соль–ре. Шаг вниз даёт ещё один бемоль со стороны до–фа–си♭. <strong>Параллельные</strong> тональности имеют общие ключевые знаки: соль мажор и ми минор. Тоника параллельного минора — VI ступень мажора. <strong>Одноимённые</strong> имеют общую тонику: до мажор и до минор.</p>
+              <p class="exercise"><strong>Аппликатура до мажора.</strong> Вверх на октаву правой: 1–2–3–1–2–3–4–5. Левой: 5–4–3–2–1–3–2–1. Вниз прочитай номера наоборот. Сначала играй каждой рукой отдельно. Для фа мажора правая меняется: 1–2–3–4–1–2–3–4. Пройди переход с си♭ на до медленно.</p>
+              <p class="footnote">Проверка ступени: построй фа мажор и ми гармонический минор. Ответы: в фа мажоре си♭, в ми гармоническом миноре фа♯ и ре♯.</p>
+            </section>
+            <section class="lesson" id="find-key" tabindex="-1">
+              <h3>Как определить тональность пьесы</h3>
+              <p>По ключевым знакам найди пару кандидатов. Затем посмотри, на чём останавливается мелодия, куда приходит бас и как звучит заключительный оборот. В двух примерах при ключе стоит фа♯. Послушай их и найди тонику каждого.</p>
+              <figure class="score" id="find-key-a">
+                <canvas class="requires-js" width="500" height="170" data-score="G4/q A4/q B4/q D5/q | A4/q F#4/q G4/h |" data-bass="G3/w | D3/h G3/h |" data-meter="4/4" data-key-signs="1" aria-hidden="true"></canvas>
+                <figcaption>Пример А. В мелодии соль–ля–си–ре | ля–фа♯–соль, в басу соль | ре–соль.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="find-key-a" data-voice="both">Послушать пример А</button>
+              <figure class="score" id="find-key-b">
+                <canvas class="requires-js" width="500" height="170" data-score="E4/q G4/q F#4/q E4/q | F#4/q D#4/q E4/h |" data-bass="E3/w | B2/h E3/h |" data-meter="4/4" data-key-signs="1" aria-hidden="true"></canvas>
+                <figcaption>Пример Б. В мелодии ми–соль–фа♯–ми | фа♯–ре♯–ми, в басу ми | си–ми.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="find-key-b" data-voice="both">Послушать пример Б</button>
+              <details><summary>Проверить тональности</summary><p><strong>А — соль мажор.</strong> Бас идёт из ре в соль, а вводный фа♯ поднимается в соль. <strong>Б — ми минор.</strong> Бас идёт из си в ми, а ре♯ перед ми служит повышенной VII ступенью. Спой конечную ноту каждого примера и сыграй от неё тоническое трезвучие.</p></details>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-4">Дальше · Интервалы и слух</a>
+            </div>
+          </article>
+
+          <article class="stage" id="step-4" tabindex="-1" aria-labelledby="step-4-title">
+            <header>
+              <p class="kicker">Ступень 4</p>
+              <h2 id="step-4-title">Интервалы и слух</h2>
+              <p>Научись измерять расстояние между звуками, петь ступени и записывать короткие мелодии.</p>
+            </header>
+            <section class="lesson">
+              <h3>10. Как определить интервал</h3>
+              <p>Ноты интервала могут звучать по очереди (мелодический) или вместе (гармонический). Сначала посчитай названия нот, включая оба конца: до–ре–ми = три, значит терция. Затем посчитай полутоны: до–ми = четыре (большая терция), до–ми♭ = три (малая).</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Интервал</th><th scope="col">Полутонов</th><th scope="col">Пример от до</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Чистая прима</th><td>0</td><td>до–до</td></tr>
+                  <tr><th scope="row">Малая / большая секунда</th><td>1 / 2</td><td>до–ре♭ / до–ре</td></tr>
+                  <tr><th scope="row">Малая / большая терция</th><td>3 / 4</td><td>до–ми♭ / до–ми</td></tr>
+                  <tr><th scope="row">Чистая кварта</th><td>5</td><td>до–фа</td></tr>
+                  <tr><th scope="row">Увеличенная кварта / уменьшённая квинта</th><td>6</td><td>до–фа♯ / до–соль♭</td></tr>
+                  <tr><th scope="row">Чистая квинта</th><td>7</td><td>до–соль</td></tr>
+                  <tr><th scope="row">Малая / большая секста</th><td>8 / 9</td><td>до–ля♭ / до–ля</td></tr>
+                  <tr><th scope="row">Малая / большая септима</th><td>10 / 11</td><td>до–си♭ / до–си</td></tr>
+                  <tr><th scope="row">Чистая октава</th><td>12</td><td>до–до следующей октавы</td></tr>
+                </tbody>
+              </table></div>
+              <p>Если поднять нижний звук простого интервала на октаву, получим его обращение: номера в сумме дают 9, чистые остаются чистыми, большие меняются на малые, увеличенные — на уменьшённые. Расширение чистого или большого интервала на полутон при тех же названиях ступеней даёт увеличенный интервал. Сужение чистого или малого даёт уменьшённый.</p>
+              <p class="exercise"><strong>Проверь на клавишах.</strong> Построй от ре малую терцию, чистую квинту и увеличенную кварту. Обрати малую терцию.</p>
+              <details><summary>Ответ</summary><p>Ре–фа, ре–ля, ре–соль♯. Обращение ре–фа — фа–ре следующей октавы, большая секста.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>11. Сольфеджирование и тяготения</h3>
+              <p><strong>Сольфеджировать</strong> — петь по нотам с их названиями, соблюдая высоту и ритм. Цифры ступеней помогают отдельно услышать роль звука: «1–2–3–2–1» в до мажоре — до–ре–ми–ре–до, в ре мажоре — ре–ми–фа♯–ми–ре.</p>
+              <p>В простом тональном контексте I, III и V — устойчивые ступени, звуки тонического трезвучия. Послушай разрешения VII → I и IV → III в до мажоре: си тяготеет к до, фа — к ми. Тяготение зависит от контекста. Для настройки сыграй тонику и гамму, затем убери руки и пропой заданные ступени.</p>
+              <p class="exercise"><strong>Пой и проверяй.</strong> В до мажоре пропой 1–3–5–4–3–2–1 и 1–2–7–1 (VII возьми ниже тоники). Сначала дай себе только до, потом проверь остальные ноты. Если высоко, возьми мелодию октавой ниже.</p>
+            </section>
+            <section class="lesson">
+              <h3>12. Мелодический диктант</h3>
+              <p>На первом прослушивании поймай пульс и напой рисунок. На втором запиши ритм и тактовые черты. На третьем отметь направление мелодии, опорные ноты и шаги между ними. В конце спой по своей записи и сравни. Начни с одного-двух тактов и 3–5 ступеней.</p>
+              <p class="exercise"><strong>Попробуй на слух.</strong> Открой <a href="#dictation-title">мини-диктант</a>, послушай настройку и два такта 4/4. Запиши ритм и ноты. Открой ответ и отметь, где точнее было твоё первое впечатление, а где помог пересчёт.</p>
+              <p class="footnote">Проверка ступени: определи 4 из 5 интервалов из выбранного набора и пропой записанный диктант, сохраняя пульс.</p>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-5">Дальше · Аккорды и гармония</a>
+            </div>
+          </article>
+          <article class="stage" id="step-5" tabindex="-1" aria-labelledby="step-5-title">
+            <header>
+              <p class="kicker">Ступень 5</p>
+              <h2 id="step-5-title">Аккорды и гармония</h2>
+              <p>Собери аккорды из ступеней гаммы и подбери простой аккомпанемент.</p>
+            </header>
+            <section class="lesson">
+              <h3>13. Четыре вида трезвучий</h3>
+              <p>В основном виде <strong>трезвучие</strong> складывается из двух терций. Снизу вверх идут основной звук, терция и квинта. Сыграй от до все четыре вида и послушай, как меняется характер звучания.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Вид</th><th scope="col">Терции снизу вверх</th><th scope="col">От до</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Мажорное</th><td>большая + малая</td><td>до–ми–соль (C)</td></tr>
+                  <tr><th scope="row">Минорное</th><td>малая + большая</td><td>до–ми♭–соль (Cm)</td></tr>
+                  <tr><th scope="row">Уменьшённое</th><td>малая + малая</td><td>до–ми♭–соль♭ (Cdim)</td></tr>
+                  <tr><th scope="row">Увеличенное</th><td>большая + большая</td><td>до–ми–соль♯ (Caug)</td></tr>
+                </tbody>
+              </table></div>
+              <p class="exercise"><strong>Построй от соль.</strong> Сначала выпиши буквенный каркас соль–си–ре. Какие знаки нужны для соль минора и уменьшённого трезвучия от соль?</p>
+              <details><summary>Ответ</summary><p>Соль минор: соль–си♭–ре. Уменьшённое: соль–си♭–ре♭.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>14. Обращения и буквенные обозначения</h3>
+              <p>В <strong>основном виде</strong> в басу основной тон. В первом обращении (секстаккорд, 6) в басу терция, во втором (квартсекстаккорд, 6/4) — квинта. Возьми до–ми–соль и по очереди переноси нижний звук на октаву вверх: ми–соль–до, соль–до–ми.</p>
+              <p>Запись <strong>C/E</strong> в аккомпанементе предлагает аккорд до мажор с ми в басу. Основной тон остаётся до. При смене F → C/E можно оставить общий звук до наверху, а в басу спуститься фа → ми. Такой ход связывает аккорды.</p>
+              <p class="exercise"><strong>За инструментом.</strong> Сыграй F–C/E–Dm. Левой возьми басы фа–ми–ре. Правой оставь общие ноты на месте, где это удобно, а остальные перемести на небольшое расстояние.</p>
+            </section>
+            <section class="lesson">
+              <h3>15. Тоника, субдоминанта и доминанта</h3>
+              <p>В до мажоре главные трезвучия — <strong>I</strong> (тоника, до–ми–соль), <strong>IV</strong> (субдоминанта, фа–ля–до) и <strong>V</strong> (доминанта, соль–си–ре). Если сложить трезвучия по белым клавишам от всех ступеней, получится I–ii–iii–IV–V–vi–vii°. Здесь прописными цифрами отмечены мажорные, строчными — минорные, ° — уменьшённое.</p>
+              <p><strong>Каданс</strong> — гармоническое завершение фразы. V → I (автентический оборот) даёт возвращение к опоре. IV → I — плагальный оборот, остановка на V — половинный каданс, V → vi часто служит прерванным кадансом в мажоре. Сыграй варианты и послушай, какой из них звучит как пауза, а какой как точка.</p>
+              <p class="exercise"><strong>Сделай аккомпанемент.</strong> В 4/4 сыграй по одному такту C–F–G–C. Левой бери бас на первую долю, правой разложи звуки аккорда по четырём четвертям: основной тон, терция, квинта, терция. Повтори в соль мажоре.</p>
+              <details><summary>Проверка</summary><p>В соль мажоре I–IV–V–I — G–C–D–G. В трезвучии D есть фа♯.</p></details>
+              <p class="footnote">Проверка ступени: построй I, IV и V в фа мажоре и подбери близкое расположение аккордов для правой руки.</p>
+            </section>
+            <section class="lesson" id="harmonize" tabindex="-1">
+              <h3>Как подобрать аккорды к мелодии</h3>
+              <p>Найди звуки на сильных долях и длинные ноты. Подбери аккорд, в который входят опорные звуки такта. Проверь короткие ноты между опорами. Например, в ходе до–ре–ми над аккордом C нота ре соединяет два аккордовых звука. Это <strong>проходящая нота</strong>, и под ней можно оставить C.</p>
+              <figure class="score score-wide" id="harmonize-melody" tabindex="0">
+                <canvas class="requires-js" width="650" height="94" data-score="C4/q D4/q E4/q G4/q | F4/q G4/q A4/h | B4/q G4/q D4/q F4/q | E4/w |" data-meter="4/4" aria-hidden="true"></canvas>
+                <figcaption>Сыграй до–ре–ми–соль | фа–соль–ля | си–соль–ре–фа | ми. Ля во втором такте — половинная, последнее ми — целая.</figcaption>
+              </figure>
+              <button type="button" class="button requires-js" data-score-example="harmonize-melody" data-beat-length=".44">Послушать мелодию</button>
+              <p class="exercise"><strong>Подбери гармонию.</strong> Попробуй сыграть одним аккордом на такт. Возьми C, F и G7, то есть I, IV и V7 в до мажоре. Сначала проверь, где звучат тоника и доминанта, потом попробуй изменить бас с помощью обращений.</p>
+              <details>
+                <summary>Сравнить два варианта баса</summary>
+                <p>Один вариант — <strong>C–F–G7–C</strong>. В первом такте ре проходит между до и ми, во втором соль — между фа и ля. В третьем все четыре ноты входят в G7, а последнее фа спускается в ми при возвращении к C.</p>
+                <figure class="score score-wide" id="harmonize-root" tabindex="0">
+                  <canvas class="requires-js" width="650" height="170" data-score="C4/q D4/q E4/q G4/q | F4/q G4/q A4/h | B4/q G4/q D4/q F4/q | E4/w |" data-bass="C3/w | F2/w | G2/w | C3/w |" data-accompaniment="E3/w | A3/w | B3/w | C4/w |; G3/w | C4/w | F3/w | G3/w |" data-meter="4/4" aria-hidden="true"></canvas>
+                  <figcaption>В басу звучат основные тоны до–фа–соль–до. Послушай скачки между ними.</figcaption>
+                </figure>
+                <button type="button" class="button requires-js" data-score-example="harmonize-root" data-voice="both" data-beat-length=".44">Послушать основные виды</button>
+                <figure class="score score-wide" id="harmonize-inversions" tabindex="0">
+                  <canvas class="requires-js" width="650" height="170" data-score="C4/q D4/q E4/q G4/q | F4/q G4/q A4/h | B4/q G4/q D4/q F4/q | E4/w |" data-bass="C3/w | A2/w | B2/w | C3/w |" data-accompaniment="E3/w | F3/w | G3/w | E3/w |; G3/w | C4/w | F3/w | G3/w |" data-meter="4/4" aria-hidden="true"></canvas>
+                  <figcaption>Обращения F/A и G7/B. Бас идёт до–ля–си–до, с поступенным движением в последних трёх тактах.</figcaption>
+                </figure>
+                <button type="button" class="button requires-js" data-score-example="harmonize-inversions" data-voice="both" data-beat-length=".44">Послушать обращения</button>
+              </details>
+            </section>
+            <section class="lesson">
+              <h3>Как читать расширенные обозначения аккордов</h3>
+              <p>Сначала найди основной тон, затем качество аккорда и добавленные или изменённые ступени. Цифры отсчитываются от основного тона. Сравни C7 и Cmaj7. У обоих мажорное трезвучие до–ми–соль, но септима разная: си♭ в первом, си во втором.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Обозначение</th><th scope="col">Звуки от до</th><th scope="col">Как устроен</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Cmaj7</th><td>до–ми–соль–си</td><td>Мажорное трезвучие + большая септима</td></tr>
+                  <tr><th scope="row">C7</th><td>до–ми–соль–си♭</td><td>Мажорное трезвучие + малая септима</td></tr>
+                  <tr><th scope="row">Cm7</th><td>до–ми♭–соль–си♭</td><td>Минорное трезвучие + малая септима</td></tr>
+                  <tr><th scope="row">Cm7♭5 / Cø7</th><td>до–ми♭–соль♭–си♭</td><td>Уменьшённое трезвучие + малая септима</td></tr>
+                  <tr><th scope="row">Cdim7 / C°7</th><td>до–ми♭–соль♭–си𝄫</td><td>Уменьшённое трезвучие + уменьшённая септима</td></tr>
+                  <tr><th scope="row">Csus2 / Csus4</th><td>до–ре–соль / до–фа–соль</td><td>Вместо терции — секунда или кварта</td></tr>
+                  <tr><th scope="row">C6 / Cadd9</th><td>до–ми–соль–ля / до–ми–соль–ре</td><td>Трезвучие с секстой или ноной</td></tr>
+                  <tr><th scope="row">C9</th><td>до–ми–соль–си♭–ре</td><td>C7 с ноной</td></tr>
+                  <tr><th scope="row">C7♭9</th><td>до–ми–соль–си♭–ре♭</td><td>C7 с пониженной ноной</td></tr>
+                </tbody>
+              </table></div>
+              <p>Нона, ундецима и терцдецима (9, 11, 13) — ступени 2, 4 и 6, отсчитанные выше октавы. В реальном расположении звуки можно переносить между октавами. C13 обычно содержит малую септиму и терцдециму. Пианист часто опускает чистую квинту, а также часть расширений. В записи <strong>C/G</strong> соль должна быть в басу, а остальные звуки можно распределить между руками.</p>
+              <p class="exercise"><strong>Попробуй.</strong> Держи до в левой и сыграй правой ми–соль–си, ми–соль–си♭, ми♭–соль–си♭. Затем сыграй Cadd9 и C9. Услышь, что в C9 появляется си♭.</p>
+            </section>
+            <section class="lesson" id="jazz" tabindex="-1">
+              <h3>Первые шаги в джазе</h3>
+              <p>Начни со схемы, которую часто встретишь в джазовых стандартах: <strong>ii–V–I</strong>. В до мажоре это <strong>Dm7–G7–Cmaj7</strong>. Сыграй левой бас ре–соль–до, а правой только терцию и септиму каждого аккорда. Эти звуки называют направляющими голосами: они хорошо показывают качество аккорда и движение гармонии.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Аккорд</th><th scope="col">Левая</th><th scope="col">Правая снизу вверх</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Dm7</th><td>ре</td><td>фа–до</td></tr>
+                  <tr><th scope="row">G7</th><td>соль</td><td>фа–си</td></tr>
+                  <tr><th scope="row">Cmaj7</th><td>до</td><td>ми–си</td></tr>
+                </tbody>
+              </table></div>
+              <button type="button" class="button requires-js" id="play-jazz">Послушать ii–V–I</button>
+              <p>Из Dm7 в G7 фа остаётся, до спускается в си. Из G7 в Cmaj7 фа спускается в ми, си остаётся как большая септима. В до миноре аналогичный оборот — Dm7♭5–G7–Cm. В минорной доминанте можно сыграть G7♭9 (соль–си–ре–фа–ля♭) и услышать, как ля♭ тянется к соль.</p>
+              <p><strong>Компинг</strong> — ритмический аккомпанемент мелодии или солисту. Сначала сыграй аккорды коротко на долях 2 и 4, оставляя между ними место. В свинге пары восьмых часто звучат как «длинная–короткая», а степень неравенства зависит от темпа и стиля. Для первого опыта подели долю на три и сыграй первый и третий импульсы. Для сравнения сыграй ту же мелодию ровными восьмыми, как часто бывает в босса-нове.</p>
+              <p><strong>Импровизация.</strong> Сыграй по такту Dm7 и G7, затем два такта Cmaj7. Начни правой с фа–ля–до на Dm7, си–ре–фа на G7 и ми–соль–си на Cmaj7. На сильной доле приземляйся на звук текущего аккорда. Соединяй фрагменты соседними нотами и повторяй короткие мотивы. Для гаммового подхода здесь подойдут ре дорийский, соль миксолидийский и до ионийский. Все три используют белые клавиши, а роль звука меняется вместе с аккордом.</p>
+              <p><strong>Блюз.</strong> Сыграй 12 тактов в до: C7 C7 C7 C7 | F7 F7 C7 C7 | G7 F7 C7 G7. Каждый символ длится такт. Правой попробуй ноты до–ми♭–фа–соль♭–соль–си♭. Сыграй короткий вопрос, оставь паузу и ответь. В блюзе C7, F7 и G7 могут звучать устойчиво на своих местах; прислушайся к форме и возвращению к C7.</p>
+              <p class="exercise"><strong>За инструментом.</strong> Сыграй ii–V–I с указанными голосами, затем перенеси в фа мажор: Gm7–C7–Fmaj7. Для блюза выбери «Блюзовый этюд» в <a href="#playground">упражнении по нотам</a>, а затем придумай свой ответ на его первую фразу.</p>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-6">Дальше · Партитура и игра</a>
+            </div>
+          </article>
+
+          <article class="stage" id="step-6" tabindex="-1" aria-labelledby="step-6-title">
+            <header>
+              <p class="kicker">Ступень 6</p>
+              <h2 id="step-6-title">Партитура и игра</h2>
+              <p>Соедини две руки, различай знаки исполнения и найди пульс в составном размере.</p>
+            </header>
+            <section class="lesson">
+              <h3>16. Размер 6/8 и триоли</h3>
+              <p>В обычном <strong>6/8</strong> шесть восьмых собираются в две доли по три: <strong>раз</strong>-два-три, <strong>два</strong>-два-три. Доля равна четверти с точкой. В <strong>3/4</strong> те же шесть восьмых группируются по две, давая три доли. 9/8 обычно имеет три доли по три восьмых, 12/8 — четыре.</p>
+              <p><strong>Триоль</strong> — три равные длительности на месте двух того же вида. В 4/4 триоль из восьмых помещается в одну четверть. В 6/8 три обычные восьмые уже составляют долю, для них триольный знак не требуется.</p>
+              <p class="exercise"><strong>Смени группировку.</strong> Сыграй шесть ровных восьмых трижды. Сперва выдели 1-ю, 3-ю и 5-ю, затем 1-ю и 4-ю. Повтори с ритмическим тренажёром в 6/8.</p>
+              <p>В <a href="#rhythm-title">тренажёре ритма</a> сравни первые такты 3/4 и 6/8. Высота и скорость восьмых одинаковы. В 3/4 щелчки совпадают с первой, третьей и пятой восьмыми, в 6/8 — с первой и четвёртой. Рёбра над нотами показывают те же группы. Затем запиши один из <a href="#rhythm-dictation-title">ритмических диктантов</a>.</p>
+            </section>
+            <section class="lesson">
+              <h3>17. Темп, динамика, штрихи и педаль</h3>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Что читаешь</th><th scope="col">Как сыграть</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Andante / Allegro</th><td>Умеренный шаг / оживлённо. ♩ = 72 задаёт 72 четверти в минуту.</td></tr>
+                  <tr><th scope="row">rit. / a tempo</th><td>Постепенно замедлись / вернись к прежнему темпу.</td></tr>
+                  <tr><th scope="row">p, mp, mf, f</th><td>Тихо, умеренно тихо, умеренно громко, громко.</td></tr>
+                  <tr><th scope="row">cresc. / dim.</th><td>Постепенно усиливай / ослабляй звучание.</td></tr>
+                  <tr><th scope="row">Legato / staccato</th><td>Связно / коротко и отделённо (точка у головки, над или под нотой).</td></tr>
+                  <tr><th scope="row">Tenuto / акцент / фермата</th><td>Выдержи ноту / подчеркни атаку / задержись дольше записанного.</td></tr>
+                  <tr><th scope="row">Ped. / звёздочка</th><td>Нажми / отпусти правую педаль. Горизонтальная скоба также может показывать границы педали.</td></tr>
+                </tbody>
+              </table></div>
+              <p>Правая педаль позволяет звукам продолжаться после отпускания клавиш. Для связной смены сыграй новую гармонию, сразу подними педаль, чтобы очистить старую, затем снова нажми. Сначала отработай смену на паре аккордов.</p>
+              <p class="exercise"><strong>Послушай разницу.</strong> Сыграй до–ре–ми связно, затем короткими звуками. Повтори с постепенным усилением. На смене C → G попробуй один раз держать педаль, а второй раз обновить её и сравнить чистоту баса.</p>
+            </section>
+            <section class="lesson">
+              <h3>18. Две руки и навигация по нотам</h3>
+              <p>Знакомясь с пьесой, найди размер, ключевые знаки, затакт, крайние ноты, совпадения рук и места смены позиции. Разбери каждую руку отдельно. Потом соединяй по одной доле или по одному такту, отмечая точки встречи. Если фрагмент часто ломается, замедли его и включи в повтор следующую долю.</p>
+              <figure class="score" id="duet-example">
+                <canvas class="requires-js" width="600" height="170" data-score="E4/q G4/q F4/q D4/q | C4/h E4/q C4/q |" data-bass="C3/h G2/h | C3/w |" data-meter="4/4" aria-hidden="true"></canvas>
+                <figcaption>Верх: ми¹ соль¹ фа¹ ре¹ | до¹ (половинная), ми¹ до¹. Низ: до малой и соль большой (по половинной) | до малой (целая). Остальные ноты верхнего голоса — четверти.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" id="play-piece" data-score-example="duet-example" data-voice="both">Послушать оба голоса</button>
+              <p class="exercise"><strong>Сыграй пример в 4/4.</strong> В первом такте правая рука играет все четыре доли, левая — только первую и третью. Во втором такте руки встречаются на первой доле. Повтори три раза без остановки в медленном темпе.</p>
+              <p>Две точки у двойной черты обозначают репризу. Вольты 1 и 2 — разные окончания при первом и втором проходе. <strong>D.C.</strong> отправляет к началу, <strong>D.S.</strong> — к знаку segno, <strong>Fine</strong> указывает место окончания при соответствующем указании.</p>
+              <p class="footnote">Проверка ступени: сыграй пример сначала без педали, затем тише в басу, сохраняя отчётливую мелодию.</p>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-7">Дальше · Хроматика и лады</a>
+            </div>
+          </article>
+
+          <article class="stage" id="step-7" tabindex="-1" aria-labelledby="step-7-title">
+            <header>
+              <p class="kicker">Ступень 7</p>
+              <h2 id="step-7-title">Хроматика и лады</h2>
+              <p>Различай краску отдельной ноты и смену тонального центра. Послушай, как септаккорд ведёт к разрешению.</p>
+            </header>
+            <section class="lesson">
+              <h3>19. Септаккорды и разрешение</h3>
+              <p>У септаккорда четыре звука, которые можно уложить по терциям. Добавь к G ноту фа: получится <strong>G7</strong> (соль–си–ре–фа), доминантсептаккорд в до мажоре и до миноре. Сыграй тритон си–фа и разреши его в до–ми в мажоре или до–ми♭ в миноре.</p>
+              <p>По басу определяют основной вид (7) и три обращения: <strong>6/5</strong> с терцией в басу, <strong>4/3</strong> с квинтой, <strong>2</strong> с септимой. В G7 отметь, как си поднимается в до, а фа спускается к терции тоники.</p>
+              <p class="exercise"><strong>Сыграй и подпиши.</strong> Сравни Cmaj7 (до–ми–соль–си), C7 (до–ми–соль–си♭), Cm7 (до–ми♭–соль–си♭) и Cdim7 (до–ми♭–соль♭–си𝄫). Си𝄫 — си, пониженное на два полутона. Какие из них содержат малую септиму от до?</p>
+              <details><summary>Ответ</summary><p>C7 и Cm7. В Cmaj7 септима большая, в Cdim7 уменьшённая.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>20. Хроматика, отклонение и модуляция</h3>
+              <p><strong>Диатонические</strong> звуки принадлежат исходному звукоряду. <strong>Хроматический</strong> звук может пройти между двумя соседними ступенями, как фа♯ в ходе фа–фа♯–соль в до мажоре. Хроматическая гамма — все 12 высот октавы по полутонам. Написание ступеней выбирают по тональности и роли звука.</p>
+              <p>В гармоническом ля миноре найди четыре <strong>характерных интервала</strong> с повышенной VII ступенью. Фа–соль♯ образуют увеличенную секунду, до–соль♯ — увеличенную квинту. Их обращения — уменьшённая септима соль♯–фа и уменьшённая кварта соль♯–до. Сыграй пары и веди соль♯ в ля, чтобы услышать тяготение.</p>
+              <p>Сыграй C–D7–G–C. D7 (ре–фа♯–ля–до) звучит как доминанта к G, давая краткое <strong>отклонение</strong> к доминанте до мажора. Такой аккорд обозначают V7/V. Затем сыграй C–Am–D7–G–C–D7–G. Во втором варианте G подтверждается повторным кадансом и может стать новой тоникой. Устойчивая смена тонального центра — <strong>модуляция</strong>; один случайный знак сам по себе её не доказывает.</p>
+              <p><strong>Транспонировать</strong> — перенести всю музыку на другой уровень высоты, сохраняя ритм и интервалы. Фраза до–ре–ми–соль при переносе на тон вверх станет ре–ми–фа♯–ля.</p>
+              <p class="exercise"><strong>Перенеси оборот.</strong> Сыграй C–D7–G–C, затем перенеси его в фа мажор. Подпиши функции и найди хроматическую ноту.</p>
+              <details><summary>Ответ</summary><p>F–G7–C–F. G7 — V7/V, и в нём си-бекар вместо ключевого си♭.</p></details>
+            </section>
+            <section class="lesson">
+              <h3>21. Диатонические лады и пентатоника</h3>
+              <p>Сыграй белые клавиши от ре до ре над басом ре: получишь <strong>дорийский</strong> звукоряд. По сравнению с натуральным ре минором VI ступень здесь выше (си вместо си♭). От соль до соль на белых, с опорой на соль, получится <strong>миксолидийский</strong> звукоряд с пониженной VII относительно соль мажора (фа вместо фа♯). Мажорному звукоряду соответствует ионийский, натуральному минору — эолийский.</p>
+              <p>Остальные диатонические лады на белых: фригийский от ми (пониженная II по сравнению с натуральным минором), лидийский от фа (повышенная IV по сравнению с мажором), локрийский от си (пониженные II и V по сравнению с натуральным минором). В мелодии лад слышится благодаря опоре и характерным ступеням.</p>
+              <p class="exercise"><strong>Импровизируй.</strong> Держи в басу до, а правой сыграй фразу на до–ре–ми–соль–ля. Это мажорная пентатоника (I, II, III, V, VI). Теперь оставь те же звуки и сделай ля опорой. Услышишь параллельную минорную пентатонику.</p>
+              <div class="table-wrap"><table>
+                <thead><tr><th scope="col">Гамма</th><th scope="col">Из чего состоит</th><th scope="col">Как услышать</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Мажорная / минорная пентатоника</th><td>1–2–3–5–6 / 1–♭3–4–5–♭7</td><td>Сыграй до–ре–ми–соль–ля, затем начни с ля и сделай её опорой.</td></tr>
+                  <tr><th scope="row">Мажорная / минорная блюзовая</th><td>1–2–♭3–3–5–6 / 1–♭3–4–♯4–5–♭7</td><td>Сыграй в до. Послушай, как ми♭ ведёт в ми, а фа♯ — в соль.</td></tr>
+                  <tr><th scope="row">Гармонический мажор</th><td>Мажор с пониженной VI ступенью</td><td>Сравни ля и ля♭ в до мажоре. Между ля♭ и си три полутона.</td></tr>
+                  <tr><th scope="row">Джазовый мелодический минор</th><td>Мелодический минор с повышенными VI и VII в обоих направлениях</td><td>В ре сыграй си и до♯ также на спуске.</td></tr>
+                  <tr><th scope="row">Фригийский доминантовый</th><td>V лад гармонического минора, с низкой II и высокой III по сравнению с фригийским</td><td>От ми сыграй ми–фа–соль♯. Эти звуки входят в ля гармонический минор.</td></tr>
+                  <tr><th scope="row">Целотоновая</th><td>Шесть тонов подряд</td><td>Сыграй до–ре–ми–фа♯–соль♯–ля♯–до. Сравни с тяготением си → до в мажоре.</td></tr>
+                  <tr><th scope="row">Октатонические</th><td>Чередование полутона и тона, начиная с любого из них</td><td>Сравни начало до–ре♭–ми♭ и до–ре–ми♭. В джазе вариант «полутон–тон» часто используют над доминантой.</td></tr>
+                  <tr><th scope="row">Хроматическая</th><td>Двенадцать полутонов подряд</td><td>Сыграй все соседние клавиши от до до до, включая чёрные.</td></tr>
+                </tbody>
+              </table></div>
+              <p>Цифры в формулах показывают ступени относительно одноимённого мажора, а ♭ и ♯ — их понижение и повышение. В <a href="#scale-title">конструкторе</a> можно начать с любой ступени выбранного звукоряда. Например, до мажор со II ступени даст ре–ми–фа–соль–ля–си–до–ре. При опоре на ре это дорийский звукоряд.</p>
+              <p class="footnote">Проверка ступени: разреши A7 в ре минор, найди тритон и пропой каждый из его звуков до разрешения.</p>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#step-8">Дальше · Разбор пьесы</a>
+            </div>
+          </article>
+
+          <article class="stage" id="step-8" tabindex="-1" aria-labelledby="step-8-title">
+            <header>
+              <p class="kicker">Ступень 8</p>
+              <h2 id="step-8-title">Разбор пьесы</h2>
+              <p>Примени теорию к музыке, которую собираешься играть. По результату разбора выбери, что стоит потренировать дальше.</p>
+            </header>
+            <section class="lesson">
+              <h3>22. Мотив, фраза, период и форма</h3>
+              <p><strong>Мотив</strong> — короткий узнаваемый оборот. Он может повторяться, менять ритм или переноситься на другую высоту. <strong>Секвенция</strong> — повтор оборота на другой высоте. Пример по ступеням: 1–2–3, затем 2–3–4, затем 3–4–5.</p>
+              <p>Несколько мотивов могут образовать фразу. В простом <strong>периоде</strong> первое предложение звучит как вопрос, второе — как ответ с более определённым кадансом. На уровне целой пьесы ищи разделы: <strong>AB</strong> — два раздела, <strong>ABA</strong> — возвращение первого после середины, <strong>ABACA</strong> — один из вариантов рондо.</p>
+              <div id="period-example">
+                <figure class="score score-wide" tabindex="0">
+                  <canvas class="requires-js" width="650" height="170" data-score="E4/q F4/q G4/h | A4/q G4/q F4/h | E4/q G4/q E4/h | D4/w |" data-bass="C3/w | F3/w | C3/w | G2/w |" data-accompaniment="G3/w | C4/w | G3/w | B3/w |; E3/w | A3/w | E3/w | D3/w |" data-meter="4/4" data-continues aria-hidden="true"></canvas>
+                  <figcaption><strong>Такты 1–4. Вопрос.</strong> Мелодия останавливается на ре над басом соль. Это половинный каданс на V.</figcaption>
+                </figure>
+                <figure class="score score-wide" tabindex="0">
+                  <canvas class="requires-js" width="650" height="170" data-score="E4/q F4/q G4/h | A4/q G4/q F4/h | D4/q F4/q B4/h | C5/w |" data-bass="C3/w | F3/w | G2/w | C3/w |" data-accompaniment="G3/w | C4/w | B3/w | E3/w |; E3/w | A3/w | F3/w | G3/w |" data-meter="4/4" aria-hidden="true"></canvas>
+                  <figcaption><strong>Такты 5–8. Ответ.</strong> Начало повторяется. В конце си поднимается в до, а бас соль переходит в до. Это автентический каданс V7–I.</figcaption>
+                </figure>
+              </div>
+              <button type="button" class="button requires-js" data-score-example="period-example" data-voice="both" data-beat-length=".43">Послушать все восемь тактов</button>
+              <p>Запомни разницу между остановкой и возвращением к тонике. Проверь себя в <a href="#harmony-ear-title">тренажёре кадансов</a>.</p>
+              <p class="exercise"><strong>Слушай с карандашом.</strong> Выбери 8–16 тактов своей пьесы. Найди повторяющийся мотив, проведи границы фраз, отметь две остановки. Послушай, какая сильнее завершает мысль.</p>
+            </section>
+            <section class="lesson">
+              <h3>23. Голоса, фактура и чтение</h3>
+              <p>В фактуре «мелодия и сопровождение» выделяй ведущий голос. В <strong>полифонии</strong> у нескольких голосов есть своя линия. Проследи, где тема переходит в другую руку. Если бас и мелодия приходят на одну долю, вслушайся в их баланс.</p>
+              <p>В <strong>каноне</strong> второй голос вступает позже и повторяет мелодию первого. В этом примере правая рука начинает одна, а левая через такт играет ту же мелодию октавой ниже.</p>
+              <figure class="score score-wide" id="canon-example" tabindex="0">
+                <canvas class="requires-js" width="725" height="170" data-score="C4/q D4/q E4/q G4/q | E4/q D4/q C4/h | G4/q A4/q G4/q E4/q | C4/w | R/w |" data-bass="R/w | C3/q D3/q E3/q G3/q | E3/q D3/q C3/h | G3/q A3/q G3/q E3/q | C3/w |" data-meter="4/4" aria-hidden="true"></canvas>
+                <figcaption>Тема начинается с до–ре–ми–соль. Она вступает сверху в первом такте, снизу — во втором. На последнем такте остаётся левая рука.</figcaption>
+              </figure>
+              <div class="controls requires-js">
+                <button type="button" class="button" data-score-example="canon-example" data-voice="upper" data-beat-length=".46">Верхний голос</button>
+                <button type="button" class="button" data-score-example="canon-example" data-voice="lower" data-beat-length=".46">Нижний голос</button>
+                <button type="button" class="button" data-score-example="canon-example" data-voice="both" data-beat-length=".46">Оба голоса</button>
+              </div>
+              <p class="exercise"><strong>Вступи вторым голосом.</strong> Включи верхний голос и на «раз» второго такта спой начало темы. Потом послушай оба голоса и проверь момент вступления.</p>
+              <p class="exercise"><strong>Спой один голос.</strong> Изучи оба голоса примера из шестой ступени. Сыграй бас и пропой верхний голос. Затем сыграй верхний голос и пропой бас, при необходимости перенеси его в удобную октаву. В пьесе с несколькими голосами выдели карандашом линии, которые держатся дольше других.</p>
+              <p>Для чтения с листа возьми незнакомый лёгкий фрагмент. До игры проверь размер, ключи, знаки и позицию рук. Сыграй один проход в пульсе. После него назови конкретное затруднение: «не увидел смену ключа», «потерял счёт на паузе», «запаздывает левая».</p>
+            </section>
+            <section class="lesson">
+              <h3>24. Итоговый практикум</h3>
+              <ol>
+                <li>На незнакомых 8–16 тактах найди ключи, размер, знаки, возможную тонику и фразы. Проверь тональность по опорам и завершению.</li>
+                <li>Пропой первые два такта с названиями нот. Прохлопай сложный ритм и прочитай обе руки в медленном темпе.</li>
+                <li>Построй гамму пьесы и её главные трезвучия. Найди в нотах оборот, где слышится доминанта и разрешение.</li>
+                <li>Запиши исполнение. Прослушай один раз только ради пульса, ещё раз — ради баланса голосов. Исправь два конкретных места.</li>
+                <li>Перенеси короткий мотив в соседнюю удобную тональность. Придумай к нему свой ответ и подбери бас или аккорды.</li>
+              </ol>
+              <p class="exercise"><strong>Фрагмент для самопроверки.</strong> Если пьесы под рукой нет, возьми нотный пример из шестой ступени. Назови размер, определи гармонии по мелодии и басу, затем перенеси в соль мажор.</p>
+              <details><summary>Образец разбора</summary><p>Размер 4/4. Бас до → соль → до, а фа и ре над соль подсказывают доминантовую гармонию с септимой. В соль мажоре верхний голос: си¹ ре² до² ля¹ | соль¹ (половинная), си¹ соль¹. В басу соль малой, ре малой (половинные) | соль малой (целая).</p></details>
+            </section>
+            <div class="stage-foot">
+              <div class="requires-js"><label class="stage-check"><input type="checkbox"> Ступень пройдена</label></div>
+              <a href="#practice">К тренажёрам</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell notation" id="notation" aria-labelledby="notation-title">
+      <h2 class="section-title" id="notation-title">Словарь нотных знаков</h2>
+      <p class="section-intro">Найди незнакомый знак и проверь, как его читать, в <a href="#notation-example">разборе двух тактов</a>.</p>
+      <div class="notation-grid">
+        <section class="tool notation-group" aria-labelledby="notation-pitch-title">
+          <h3 id="notation-pitch-title">Ключи, высота и размер</h3>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Что означает</th></tr></thead>
+            <tbody>
+              <tr id="notation-treble"><th scope="row"><span class="notation-term"><canvas class="requires-js" width="48" height="47" data-notation-symbol="treble" aria-hidden="true"></canvas>Скрипичный ключ</span></th><td>Указывает соль первой октавы (G4) на второй линии снизу.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="48" height="47" data-notation-symbol="bass" aria-hidden="true"></canvas>Басовый ключ</span></th><td>Указывает фа малой октавы (F3) на четвёртой линии снизу, между двумя точками ключа.</td></tr>
+              <tr id="notation-meter"><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">4/4</span> Размер</span></th><td>Верхнее число задаёт количество длительностей в такте, нижнее — их вид. В 4/4 помещаются четыре четверти, в 6/8 — шесть восьмых.</td></tr>
+              <tr id="notation-sharp"><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">♯</span> Диез</span></th><td>Повышает ноту на полутон. Фа♯ — клавиша на полутон выше фа.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">♭</span> Бемоль</span></th><td>Понижает ноту на полутон. Си♭ — клавиша на полутон ниже си.</td></tr>
+              <tr id="notation-natural"><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">♮</span> Бекар</span></th><td>Отменяет повышение или понижение. Например, после фа♯ знак ♮ возвращает обычное фа.</td></tr>
+              <tr id="notation-accidentals"><th scope="row">Ключевые и случайные знаки</th><td>Знаки сразу после ключа действуют на ноты с этим названием во всех октавах. Случайный знак перед нотой действует в её октаве до тактовой черты или до следующего знака при этой же ноте.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="tool notation-group" aria-labelledby="notation-rhythm-title">
+          <h3 id="notation-rhythm-title">Длительности и паузы</h3>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Что означает</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="w" aria-hidden="true"></canvas>Целая</span></th><td>Четыре четверти. Пустая головка без штиля.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="h" aria-hidden="true"></canvas>Половинная</span></th><td>Две четверти. Пустая головка со штилем.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="q" aria-hidden="true"></canvas>Четверть</span></th><td>Одна четвертная доля. Закрашенная головка со штилем.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="e" aria-hidden="true"></canvas>Восьмая</span></th><td>Половина четверти. Один флажок или одно ребро в группе.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="s" aria-hidden="true"></canvas>Шестнадцатая</span></th><td>Четыре шестнадцатые составляют одну четверть. Два флажка или два ребра в группе.</td></tr>
+              <tr id="notation-dot"><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="dq" aria-hidden="true"></canvas>Точка справа</span></th><td>Прибавляет половину исходной длительности. Четверть с точкой равна трём восьмым.</td></tr>
+              <tr id="notation-rest"><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-q" aria-hidden="true"></canvas>Четвертная пауза</span></th><td>Одна четверть тишины. Продолжай считать пульс.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-e" aria-hidden="true"></canvas>Восьмая пауза</span></th><td>Половина четверти тишины.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-w" aria-hidden="true"></canvas>Целая пауза</span></th><td>Висит под линией. Длится четыре четверти, а сама в такте может обозначать целый такт тишины и в других размерах.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-h" aria-hidden="true"></canvas>Половинная пауза</span></th><td>Лежит на линии. Длится две четверти.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">⌒</span> Связующая лига</span></th><td>Дуга между соседними нотами одной высоты. Нажми клавишу один раз и сложи длительности обеих нот.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="tool notation-group" aria-labelledby="notation-playing-title">
+          <h3 id="notation-playing-title">Темп, динамика и штрихи</h3>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Как сыграть</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">♩ = 72</th><td>Играй в темпе 72 четверти в минуту.</td></tr>
+              <tr><th scope="row"><i>rit.</i> / <i>a tempo</i></th><td>Постепенно замедлись / вернись к прежнему темпу.</td></tr>
+              <tr><th scope="row"><i>pp</i> · <i>p</i> · <i>mp</i> · <i>mf</i> · <i>f</i> · <i>ff</i></th><td>Очень тихо, тихо, умеренно тихо, умеренно громко, громко, очень громко.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">&lt;</span> Крещендо</span></th><td>Расходящиеся линии или <i>cresc.</i> — постепенно усиливай звук.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">&gt;</span> Диминуэндо</span></th><td>Сходящиеся линии или <i>dim.</i> — постепенно ослабляй звук.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">⌒</span> Лига фразы</span></th><td>Дуга над или под группой нот показывает, какие звуки объединить во фразу. Между нотами разной высоты она часто указывает играть связно.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">•</span> Стаккато</span></th><td>Точка над или под нотой — сыграй коротко и отделённо.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">—</span> Тенуто</span></th><td>Короткая черта над или под нотой — выдержи её полную длительность.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">&gt;</span> Акцент</span></th><td>Короткий знак у одной ноты — подчеркни её атаку.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-fermata" aria-hidden="true"></span> Фермата</span></th><td>Дуга с точкой. Задержи ноту или паузу дольше записанной длительности.</td></tr>
+              <tr><th scope="row"><i>Ped.</i> / *</th><td>Нажми правую педаль у <i>Ped.</i> и отпусти её у звёздочки.</td></tr>
+              <tr><th scope="row">Цифры 1–5</th><td>Указывают пальцы рядом с нотами. 1 — большой, 2 — указательный, 3 — средний, 4 — безымянный, 5 — мизинец.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="tool notation-group" aria-labelledby="notation-order-title">
+          <h3 id="notation-order-title">Такты и повторы</h3>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Куда идти дальше</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">|</span> Тактовая черта</span></th><td>Отделяет такты. Следующую долю считай как «раз».</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">‖: &nbsp; :‖</span> Реприза</span></th><td>У черты с точками слева вернись к черте с точками справа. Если открывающей репризы нет, повтори от начала.</td></tr>
+              <tr><th scope="row">Вольты 1 и 2</th><td>Скобки над тактами показывают разные окончания. В первый раз сыграй первую вольту, после повтора перейди сразу ко второй.</td></tr>
+              <tr><th scope="row"><i>D.C.</i> / <i>D.S.</i></th><td>Вернись к началу (<i>Da capo</i>) или к знаку segno (<i>Dal segno</i>).</td></tr>
+              <tr><th scope="row"><i>Fine</i></th><td>Остановись здесь после возврата по указанию <i>D.C. al Fine</i> или <i>D.S. al Fine</i>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="tool notation-group notation-example" id="ornaments" aria-labelledby="ornaments-title">
+        <h3 id="ornaments-title">Мелизмы и дополнительные знаки</h3>
+        <table>
+          <thead><tr><th scope="col">Знак</th><th scope="col">Как читать</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="notation-term"><i class="notation-glyph" aria-hidden="true">tr</i> Трель</span></th><td>Быстрое чередование основной ноты с верхней соседней. Начальная нота зависит от стиля. В аудиопримере трель на ми начинается с фа.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="mordent" aria-hidden="true"></canvas> Верхний мордент</span></th><td>Основная нота, верхняя соседняя и снова основная. В примере это ми–фа–ми.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="grace" aria-hidden="true"></canvas> Короткий форшлаг</span></th><td>Маленькая перечёркнутая нота перед основной. В этом варианте быстро сыграй ре, затем задержись на ми.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="arpeggio" aria-hidden="true"></canvas> Арпеджиато</span></th><td>Волнистая линия слева от аккорда. Сыграй его звуки по очереди, обычно снизу вверх, и удержи аккорд.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">8va / 8vb</span> Октавный перенос</span></th><td>Под линией 8va над станом играй на октаву выше записи. Указание 8vb под станом означает на октаву ниже. Перенос действует до конца линии.</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Прочитать и послушать мелизмы</summary>
+          <div class="ornament-examples">
+            <div>
+              <figure class="score" id="ornament-trill">
+                <canvas class="requires-js" width="365" height="94" data-score="F4/s E4/s F4/s E4/s F4/s E4/s F4/s E4/s |" data-meter="2/4" aria-hidden="true"></canvas>
+                <figcaption><strong>Трель.</strong> Четыре быстрых пары фа–ми.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="ornament-trill" data-beat-length=".48">Послушать трель</button>
+            </div>
+            <div>
+              <figure class="score" id="ornament-mordent">
+                <canvas class="requires-js" width="365" height="94" data-score="E4/s F4/s E4/dq |" data-meter="2/4" aria-hidden="true"></canvas>
+                <figcaption><strong>Мордент.</strong> Короткие ми–фа, затем долгая нота ми.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="ornament-mordent" data-beat-length=".48">Послушать мордент</button>
+            </div>
+            <div>
+              <figure class="score" id="ornament-grace">
+                <canvas class="requires-js" width="365" height="94" data-score="D4/s E4/s~ E4/dq |" data-meter="2/4" aria-hidden="true"></canvas>
+                <figcaption><strong>Форшлаг.</strong> Короткая ре перед ми, которую удерживает лига.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="ornament-grace" data-beat-length=".48">Послушать форшлаг</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="tool notation-example" id="notation-example" aria-labelledby="notation-example-title">
+        <h3 id="notation-example-title">Как пользоваться словарём</h3>
+        <p>Разбери два такта правой руки. Найди ключ и размер, отметь паузу и скажи, на каких долях нужно играть фа♯.</p>
+        <figure class="score" id="notation-score">
+          <canvas class="requires-js" width="480" height="92" data-score="E4/q F#4/dq G4/e R/q | F4/q F#4/q Fn4/h |" data-meter="4/4" role="img" aria-label="Скрипичный ключ, размер 4/4. Первый такт: четверть ми, четверть фа с диезом и точкой, восьмая соль, четвертная пауза. Второй такт: четверть фа без знака, четверть фа с диезом, половинная фа с бекаром. Все ноты первой октавы."></canvas>
+          <noscript><p>Скрипичный ключ, размер 4/4. Первый такт: четверть ми, фа♯ четверть с точкой, восьмая соль, четвертная пауза. Второй такт: четверть фа без знака, четверть фа♯, половинная фа♮. Все ноты первой октавы.</p></noscript>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="notation-score">Послушать два такта</button>
+        <details>
+          <summary>Проверить разбор</summary>
+          <ol>
+            <li><a href="#notation-treble">Скрипичный ключ</a> ставит соль первой октавы на вторую линию снизу. В размере <a href="#notation-meter">4/4</a> в каждом такте четыре четвертные доли.</li>
+            <li><strong>Первый такт.</strong> На «раз» сыграй ми, на «два» — фа с <a href="#notation-sharp">диезом</a>. Из-за <a href="#notation-dot">точки справа</a> держи фа♯ полторы доли, затем сыграй соль на «и» после «три». На «четыре» выдержи <a href="#notation-rest">четвертную паузу</a>.</li>
+            <li><strong>Второй такт.</strong> На «раз» сыграй обычное фа. <a href="#notation-accidentals">Действие диеза</a> из первого такта закончилось у черты. На «два» новый диез снова повышает фа. На «три» <a href="#notation-natural">бекар</a> отменяет диез, поэтому держи обычное фа до конца счёта «четыре».</li>
+          </ol>
+        </details>
+      </section>
+    </section>
+
+    <section class="tools" id="practice" aria-labelledby="practice-title">
+      <div class="shell">
+        <h2 class="section-title" id="practice-title">Тренажёры</h2>
+        <p class="section-intro">Читай, слушай и сразу проверяй себя.</p>
+        <p class="sound-error" id="sound-error" role="status" hidden>Звук не запустился. Проверь настройки звука в браузере и попробуй снова.</p>
+        <noscript><p>Включи JavaScript, чтобы открыть тренажёры со звуком и ответами.</p></noscript>
+        <section class="tool playground requires-js" id="playground" aria-labelledby="playground-title">
+          <h3 id="playground-title">Сыграй по нотам</h3>
+          <p>Выбери гамму или пьесу. Играй слева направо на MIDI-клавиатуре или на экране. Верная нота исчезает, при ошибке остаётся. Упражнение проверяет высоту и октаву, паузы пропускает.</p>
+          <div class="controls">
+            <label for="practice-kind">Материал <select id="practice-kind"><option value="scale">Гамма</option><option value="piece">Пьеса</option></select></label>
+            <div class="practice-options" id="practice-scale">
+              <label for="practice-mode">Вид <select id="practice-mode"></select></label>
+              <label for="practice-tonic">Тоника <select id="practice-tonic"></select></label>
+              <label for="practice-degree">Стартовая ступень <select id="practice-degree"></select></label>
+            </div>
+            <div class="practice-options" id="practice-repertoire" hidden>
+              <label for="practice-piece">Пьеса
+                <select id="practice-piece">
+                  <option value="answer">Вопрос и ответ</option>
+                  <option value="joy">Бетховен · К радости (тема)</option>
+                  <option value="blues">Блюзовый этюд</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="button primary" id="start-practice">Начать</button>
+            <button type="button" class="button" id="listen-practice">Послушать пример</button>
+          </div>
+          <div class="controls">
+            <label class="finger-option"><input id="show-fingers" type="checkbox"> Показывать аппликатуру</label>
+            <label for="practice-hand" id="practice-hand-control" hidden>Рука
+              <select id="practice-hand"><option value="right">Правая</option><option value="left">Левая</option></select>
+            </label>
+          </div>
+          <figure class="score practice-score">
+            <canvas id="practice-score" width="560" height="109" role="img" aria-label="Ноты упражнения"></canvas>
+          </figure>
+          <div id="practice-progress" class="practice-progress"></div>
+          <div id="finger-advice" class="finger-advice" aria-live="polite" hidden></div>
+          <output id="practice-feedback" class="feedback" aria-live="polite"></output>
+          <div class="controls midi-controls">
+            <button class="button" type="button" id="midi-connect">Подключить MIDI</button>
+            <label class="midi-audio"><input type="checkbox" id="midi-sound" checked> Звук MIDI на странице</label>
+            <output id="midi-status" role="status">Подключи клавиатуру по USB и разреши доступ в браузере.</output>
+          </div>
+          <details class="full-piano" id="full-piano">
+            <summary>Полная клавиатура · 88 клавиш</summary>
+            <div class="key-scroll" id="key-scroll">
+              <div class="keys full-keys" id="full-keys" role="group" aria-label="Полная клавиатура от ля субконтроктавы до до пятой октавы"></div>
+            </div>
+            <div class="piano-hint">A0–C8 · Последняя нота <output id="full-key-sound">—</output></div>
+          </details>
+        </section>
+        <div class="tool-grid requires-js">
+          <section class="tool" aria-labelledby="reading-title">
+            <h3 id="reading-title">Нота на стане</h3>
+            <p>Определи название ноты. Октава появится в ответе.</p>
+            <div class="controls">
+              <label for="clef">Ключ <select id="clef"><option value="treble">Скрипичный</option><option value="bass">Басовый</option></select></label>
+              <button class="button" type="button" id="new-note">Новая нота</button>
+            </div>
+            <canvas id="reading-score" width="320" height="94" role="img" aria-label="Нота для определения"></canvas>
+            <div class="choices" id="note-choices" role="group" aria-label="Варианты ответа"></div>
+            <output class="feedback" id="note-feedback" aria-live="polite"></output>
+          </section>
+
+          <section class="tool" aria-labelledby="scale-title">
+            <h3 id="scale-title">Конструктор гамм</h3>
+            <p>Выбери тонику и вид гаммы. Посмотри на знаки при ключе и перед нотами, затем послушай гамму.</p>
+            <div class="controls">
+              <label for="tonic">Тоника <select id="tonic"></select></label>
+              <label for="mode">Вид <select id="mode"></select></label>
+              <label for="scale-degree">Стартовая ступень <select id="scale-degree"></select></label>
+            </div>
+            <div class="score scale-score" aria-hidden="true">
+              <div><span>Вверх</span><canvas id="scale-up" width="520" height="109"></canvas></div>
+              <div><span>Вниз</span><canvas id="scale-down" width="520" height="109"></canvas></div>
+            </div>
+            <output class="feedback" id="scale-result" aria-live="polite"></output>
+            <div class="controls">
+              <button class="button primary" type="button" id="play-scale">Сыграть гамму</button>
+              <button class="button" type="button" id="practice-this-scale">Тренировать гамму</button>
+            </div>
+          </section>
+
+          <section class="tool" aria-labelledby="ear-title">
+            <h3 id="ear-title">Интервалы на слух</h3>
+            <p>Выбери порядок звучания. Пропой оба звука и определи интервал.</p>
+            <div class="controls">
+              <label for="interval-set">Набор <select id="interval-set"><option value="basic">Терции, квинта, октава</option><option value="full">От секунды до октавы</option></select></label>
+              <label for="interval-order">Звуки <select id="interval-order"><option value="up">Снизу вверх</option><option value="down">Сверху вниз</option><option value="together">Одновременно</option></select></label>
+              <button class="button primary" type="button" id="new-interval">Новый интервал</button>
+              <button class="button" type="button" id="repeat-interval" disabled>Повторить</button>
+            </div>
+            <div class="choices" id="interval-choices" role="group" aria-label="Варианты ответа"></div>
+            <output class="feedback" id="interval-feedback" aria-live="polite"></output>
+          </section>
+
+          <section class="tool" aria-labelledby="harmony-ear-title">
+            <h3 id="harmony-ear-title">Аккорды и кадансы на слух</h3>
+            <p id="harmony-ear-guide">Определи вид трезвучия. Три звука прозвучат одновременно.</p>
+            <div class="controls">
+              <label for="harmony-ear-kind">Задание <select id="harmony-ear-kind"><option value="triad">Трезвучие</option><option value="cadence">Каданс</option></select></label>
+              <button class="button primary" type="button" id="new-harmony-ear">Новый пример</button>
+              <button class="button" type="button" id="repeat-harmony-ear" disabled>Повторить</button>
+            </div>
+            <div class="choices" id="harmony-ear-choices" role="group" aria-label="Варианты ответа"></div>
+            <output class="feedback" id="harmony-ear-feedback" aria-live="polite"></output>
+          </section>
+
+          <section class="tool" aria-labelledby="rhythm-title">
+            <h3 id="rhythm-title">Ритм и счёт</h3>
+            <p>Щелчки показывают доли, а ноты звучат поверх них. Сначала посчитай вслух, затем прохлопай рисунок.</p>
+            <div class="controls">
+              <label for="meter">Размер <select id="meter"><option>4/4</option><option>2/4</option><option>3/4</option><option>6/8</option></select></label>
+              <button class="button primary" type="button" id="play-rhythm">Послушать</button>
+            </div>
+            <canvas id="rhythm-score" width="480" height="94" aria-hidden="true"></canvas>
+            <p class="table-note" id="rhythm-text"></p>
+          </section>
+
+          <section class="tool" aria-labelledby="rhythm-dictation-title">
+            <h3 id="rhythm-dictation-title">Ритмический диктант</h3>
+            <p>Перед рисунком прозвучит один такт щелчков. Запиши два такта на одной высоте и сравни с ответом.</p>
+            <div class="controls">
+              <label for="rhythm-dictation">Размер <select id="rhythm-dictation"><option>2/4</option><option>3/4</option><option>6/8</option></select></label>
+              <button class="button primary" type="button" id="play-rhythm-dictation">Послушать</button>
+            </div>
+            <details id="rhythm-dictation-answer">
+              <summary>Ответ в нотах</summary>
+              <canvas id="rhythm-dictation-score" width="480" height="98" aria-hidden="true"></canvas>
+              <p id="rhythm-dictation-text"></p>
+            </details>
+          </section>
+
+          <section class="tool" aria-labelledby="dictation-title">
+            <h3 id="dictation-title">Мини-диктант</h3>
+            <p>Два такта в до мажоре, 4/4. Перед мелодией прозвучат до–ми–соль–до и четыре щелчка. Запиши ноты и ритм, затем сравни с ответом.</p>
+            <div class="controls">
+              <label for="dictation">Мелодия <select id="dictation"><option value="0">Первая</option><option value="1">Вторая</option><option value="2">Третья</option></select></label>
+              <button class="button primary" type="button" id="play-dictation">Послушать</button>
+            </div>
+            <details id="dictation-answer">
+              <summary>Ответ в нотах</summary>
+              <canvas id="dictation-score" width="480" height="94" aria-hidden="true"></canvas>
+              <p id="dictation-text"></p>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell references" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title" class="section-title">Источники</h2>
+      <p>В основу курса легли последовательность тем из программ ДМШ и подход пособий для взрослых, где чтение и технику изучают за инструментом. Порядок тем адаптирован для самостоятельной работы. В тренажёр вошли авторские примеры и учебное переложение темы Бетховена.</p>
+      <ol>
+        <li><a href="https://1dmsh.ru/download/dpp-solf..pdf">Первая детская музыкальная школа города Кирова, «Сольфеджио», 8-летний курс (2019)</a>. Распределение тем по годам и формы самостоятельной работы.</li>
+        <li><a href="https://art-college.ru/upload/medialibrary/%D0%94%D0%9E%D0%9F%20%28%D0%90%D0%BD%D0%BD%D0%B0%20%D0%93%D1%83%D1%80%D1%8C%D0%B5%D0%B2%D0%BD%D0%B0%29/%D0%A0%D0%9F%20%D0%A1%D0%BE%D0%BB%D1%8C%D1%84%D0%B5%D0%B4%D0%B6%D0%B8%D0%BE%20%D1%81%D0%BE%20%D1%81%D1%80%D0%BE%D0%BA%D0%BE%D0%BC%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%207%288%29%20%D0%BB%D0%B5%D1%82.pdf">Череповецкое училище искусств им. В. В. Верещагина, рабочая программа «Сольфеджио» (2018)</a>. Методика пения, слухового анализа и диктанта.</li>
+        <li>Ю. В. Фролова, «Сольфеджио» для младших и средних классов. <a href="https://en.fenixbooks.ru/catalog/uchebnaya_i_metodicheskaya_literatura/dopolnitelnoe_obrazovanie_dlya_detey/muzyka_/solfedzhio/solfedzhio-smart-posobie-1-klass/">Пособие для 1 класса</a> · <a href="https://en.fenixbooks.ru/catalog/uchebnaya_i_metodicheskaya_literatura/dopolnitelnoe_obrazovanie_dlya_detey/muzyka_/solfedzhio/solfedzhio-smart-posobie-4-klass/">Пособие для 4 класса</a>.</li>
+        <li><a href="https://www.musica.ru/product/solfedzhio-7-klass-interaktivnoe-posobie">Г. А. Жуковская, «Сольфеджио», 7 класс</a>, на основе учебника для 7–8 классов. Лады, хроматика и работа с музыкальными примерами.</li>
+        <li><a href="https://pianoadventures.com/product/adult-piano-adventures-all-in-one-course-book-1/">Нэнси и Рэндалл Фейбер, Adult Piano Adventures, Book 1</a> и <a href="https://www.alfred.com/collections/alfreds-basic-piano-library-adult-courses">Alfred’s Basic Adult All-in-One Course</a>. Чтение, техника и аккорды в курсе для взрослых.</li>
+        <li><a href="https://www.abrsm.org/sites/default/files/2024-01/music-theory-syllabus-outline-grades-1-5-from-2020.pdf">ABRSM Music Theory, уровни 1–5</a> и <a href="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory, версия 2</a>. Нотация, интервалы, гармония и форма.</li>
+        <li>Обозначения, джазовые обороты, расположение голосов и ритм в Open Music Theory. <a href="https://viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/">Chord Symbols</a> · <a href="https://viva.pressbooks.pub/openmusictheory/part/jazz/">Jazz</a></li>
+        <li>Строение звукорядов и аппликатура гамм. <a href="https://viva.pressbooks.pub/openmusictheory/chapter/collections/">Open Music Theory</a> · <a href="https://uwf.edu/media/university-of-west-florida/colleges/cassh/departments/music/pdfs/PianoProficiencyRequirements_06052020.pdf">University of West Florida</a></li>
+        <li>Тема «К радости» из финала Девятой симфонии. <a href="https://www.loc.gov/item/2021668114/">Партитура Бетховена в Библиотеке Конгресса</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell"><span>Клавир · Учебное пособие</span><a href="#top">К началу страницы</a></div>
+  </footer>
+  <script>
+    'use strict';
+
+    const byId = (id) => document.getElementById(id);
+    const letters = 'CDEFGAB';
+    const syllables = ['до', 'ре', 'ми', 'фа', 'соль', 'ля', 'си'];
+    const semitones = [0, 2, 4, 5, 7, 9, 11];
+    const marks = { '#': '♯', '##': '𝄪', b: '♭', bb: '𝄫', n: '♮', '': '' };
+    const alteration = { '#': 1, '##': 2, b: -1, bb: -2, n: 0, '': 0 };
+    const duration = { w: 4, h: 2, q: 1, dq: 1.5, e: .5, s: .25 };
+    const durationNames = { w: 'целая', h: 'половинная', q: 'четверть', dq: 'четверть с точкой', e: 'восьмая', s: 'шестнадцатая' };
+    const pitchName = (pitch) => syllables[letters.indexOf(pitch[0])] + marks[pitch.slice(1)];
+    const spelled = (pitch) => pitch[0] + marks[pitch.slice(1)];
+    const pick = (items) => items[Math.floor(Math.random() * items.length)];
+    const midiOf = (pitch, octave) => 12 * (octave + 1) + semitones[letters.indexOf(pitch[0])]
+      + alteration[pitch.slice(1)];
+
+    // A physical key and each exercise share the same tuning. Exercises use
+    // a separate output so that a new example can stop the previous one.
+    let audio;
+    let exampleOutput;
+    let exampleRequest = 0;
+    let activePreview;
+    let pendingPreview;
+    const exampleVoices = new Set();
+
+    function clearExampleOutput() {
+      exampleOutput?.disconnect();
+      exampleOutput = undefined;
+      exampleVoices.forEach((stop) => stop(audio.currentTime));
+      exampleVoices.clear();
+      if (activePreview) {
+        clearTimeout(activePreview.timer);
+        activePreview.button.textContent = activePreview.label;
+        activePreview = undefined;
+      }
+    }
+
+    function stopExample() {
+      exampleRequest++;
+      pendingPreview = undefined;
+      clearExampleOutput();
+    }
+
+    async function withSound(play, isExample = true) {
+      const request = isExample ? ++exampleRequest : null;
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        audio ??= new Audio();
+        if (audio.state !== 'running') await audio.resume();
+        if (isExample) {
+          if (request !== exampleRequest) return true;
+          clearExampleOutput();
+          exampleOutput = audio.createGain();
+          exampleOutput.connect(audio.destination);
+        }
+        play(audio.currentTime + .025, isExample ? exampleOutput : audio.destination);
+        byId('sound-error').hidden = true;
+        return true;
+      } catch {
+        if (isExample && request !== exampleRequest) return true;
+        if (isExample) clearExampleOutput();
+        byId('sound-error').hidden = false;
+        return false;
+      }
+    }
+
+    function stopPreview(button) {
+      if (activePreview?.button === button || pendingPreview?.button === button) {
+        stopExample();
+        return true;
+      }
+      return false;
+    }
+
+    function togglePreview(button, durationSeconds, play) {
+      if (stopPreview(button)) return;
+      const pending = { button };
+      pendingPreview = pending;
+      withSound((time, output) => {
+        play(time, output);
+        const label = button.textContent;
+        button.textContent = 'Остановить';
+        const timer = setTimeout(clearExampleOutput, (time - audio.currentTime + durationSeconds) * 1000);
+        activePreview = { button, label, timer };
+      }).then(() => {
+        if (pendingPreview === pending) pendingPreview = undefined;
+      });
+    }
+
+    function makeVoice(midi, time, output, partials = [1, 2, 3]) {
+      const envelope = audio.createGain();
+      envelope.gain.setValueAtTime(.0001, time);
+      envelope.connect(output);
+      const isExample = output === exampleOutput;
+      const oscillators = partials.map((partial, index) => {
+        const oscillator = audio.createOscillator();
+        const balance = audio.createGain();
+        balance.gain.value = [1, .28, .11][index];
+        oscillator.frequency.value = 440 * 2 ** ((midi - 69) / 12) * partial;
+        oscillator.connect(balance).connect(envelope);
+        oscillator.start(time);
+        return oscillator;
+      });
+      const stop = (end) => oscillators.forEach((oscillator) => oscillator.stop(end));
+      if (isExample) exampleVoices.add(stop);
+      oscillators[0].onended = () => {
+        envelope.disconnect();
+        if (isExample) exampleVoices.delete(stop);
+      };
+      return { gain: envelope.gain, stop };
+    }
+
+    function tone(midi, time, length, output, volume = .15, partials) {
+      const { gain, stop } = makeVoice(midi, time, output, partials);
+      gain.exponentialRampToValueAtTime(volume, time + .012);
+      gain.exponentialRampToValueAtTime(volume * .37, time + length * .72);
+      gain.exponentialRampToValueAtTime(.0001, time + length + .045);
+      stop(time + length + .05);
+    }
+
+    const click = (time, accent, output) => tone(accent ? 91 : 83, time, .055, output, accent ? .12 : .08, [1]);
+
+    const keyboard = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const keyButtons = new Map();
+    const midiHeld = new Map();
+    const flashes = new Map();
+    const fullPiano = byId('full-piano');
+    const keyScroll = byId('key-scroll');
+
+    function midiLabel(midi) {
+      const pitch = keyboard[midi % 12];
+      return pitchName(pitch) + ' (' + spelled(pitch) + (Math.floor(midi / 12) - 1) + ')';
+    }
+
+    function showPress(midi) {
+      const lit = midiHeld.has(midi) || flashes.has(midi);
+      keyButtons.get(midi)?.forEach((key) => key.classList.toggle('lit', lit));
+    }
+
+    function revealKey(midi, center = false) {
+      if (!fullPiano.open) return;
+      const key = keyButtons.get(midi)?.at(-1);
+      if (!key) return;
+      const left = key.offsetLeft - (key.classList.contains('black-key') ? key.offsetWidth / 2 : 0);
+      const right = left + key.offsetWidth;
+      if (center || left < keyScroll.scrollLeft || right > keyScroll.scrollLeft + keyScroll.clientWidth) {
+        keyScroll.scrollLeft = left - (keyScroll.clientWidth - key.offsetWidth) / 2;
+      }
+    }
+
+    function registerPress(midi) {
+      byId('key-sound').textContent = midiLabel(midi);
+      byId('full-key-sound').textContent = midiLabel(midi);
+      checkPracticeNote(midi);
+    }
+
+    function playCourseKey(midi) {
+      clearTimeout(flashes.get(midi));
+      flashes.set(midi, setTimeout(() => { flashes.delete(midi); showPress(midi); }, 220));
+      showPress(midi);
+      registerPress(midi);
+      withSound((time, out) => tone(midi, time, .55, out), false);
+    }
+
+    function makeKeyboard(container, low, high, whiteTotal, onPress) {
+      const keys = new Map();
+      let whiteCount = 0;
+      for (let midi = low; midi <= high; midi++) {
+        const pitch = keyboard[midi % 12];
+        const octave = Math.floor(midi / 12) - 1;
+        const black = pitch.endsWith('#');
+        const key = document.createElement('button');
+        key.type = 'button';
+        key.className = 'key ' + (black ? 'black-key' : 'white-key');
+        key.dataset.midi = midi;
+        key.setAttribute('aria-label', midiLabel(midi));
+        key.tabIndex = midi === 60 ? 0 : -1;
+        if (black) key.style.left = (100 * whiteCount / whiteTotal) + '%';
+        else whiteCount++;
+        if (pitch === 'C' || midi === low || midi === high) key.textContent = pitch + octave;
+        key.addEventListener('focus', () => {
+          container.querySelector('.key[tabindex="0"]')?.setAttribute('tabindex', '-1');
+          key.tabIndex = 0;
+        });
+        key.addEventListener('click', () => onPress(midi));
+        keys.set(midi, key);
+        container.append(key);
+      }
+      container.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const key = event.target;
+        const destination = {
+          ArrowLeft: key.previousElementSibling, ArrowRight: key.nextElementSibling,
+          Home: container.firstElementChild, End: container.lastElementChild
+        };
+        destination[event.key]?.focus();
+      });
+      return keys;
+    }
+
+    for (const [id, low, high, whiteTotal] of [['keys', 60, 84, 15], ['full-keys', 21, 108, 52]]) {
+      makeKeyboard(byId(id), low, high, whiteTotal, playCourseKey).forEach((key, midi) => {
+        if (!keyButtons.has(midi)) keyButtons.set(midi, []);
+        keyButtons.get(midi).push(key);
+      });
+    }
+
+    function connectPitchComparison(section, low, high, firstNote) {
+      const diagram = section.querySelector('.instrument-scroll');
+      const table = diagram.querySelector('table');
+      const pianoScroll = section.querySelector('.key-scroll');
+      const output = section.querySelector('output');
+      const positions = new Map();
+      table.querySelectorAll('button[data-midi]').forEach((button) => {
+        const midi = Number(button.dataset.midi);
+        if (!positions.has(midi)) positions.set(midi, []);
+        positions.get(midi).push(button);
+      });
+      const piano = makeKeyboard(pianoScroll.querySelector('.keys'), low, high, 22, (midi) => selectNote(midi, 'piano'));
+      piano.forEach((key) => key.setAttribute('aria-pressed', 'false'));
+      let selected = [];
+
+      function visible(button, scroll) {
+        const { left, right } = button.getBoundingClientRect();
+        const bounds = scroll.getBoundingClientRect();
+        return left >= bounds.left && right <= bounds.left + scroll.clientWidth;
+      }
+
+      function center(button, scroll) {
+        const bounds = button.getBoundingClientRect();
+        scroll.scrollLeft += bounds.left - scroll.getBoundingClientRect().left + (bounds.width - scroll.clientWidth) / 2;
+      }
+
+      function selectNote(midi, source) {
+        const matches = positions.get(midi) || [];
+        const key = piano.get(midi);
+        selected.forEach((button) => button.setAttribute('aria-pressed', 'false'));
+        selected = [key, ...matches];
+        selected.forEach((button) => button.setAttribute('aria-pressed', 'true'));
+        const labels = matches.length ? matches.map((button) => button.dataset.position) : ['За пределами показанной раскладки'];
+        output.textContent = [midiLabel(midi), ...labels].join(' · ');
+        if (source === 'piano' && matches.length && !matches.some((button) => visible(button, diagram))) {
+          center(matches[0], diagram);
+        }
+        if (source === 'diagram' && !visible(key, pianoScroll)) center(key, pianoScroll);
+        if (source) withSound((time, out) => tone(midi, time, .55, out), false);
+      }
+
+      table.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-midi]');
+        if (button) selectNote(Number(button.dataset.midi), 'diagram');
+      });
+      table.addEventListener('focusin', (event) => {
+        if (!event.target.matches('button[data-midi]')) return;
+        table.querySelector('button[tabindex="0"]').tabIndex = -1;
+        event.target.tabIndex = 0;
+      });
+      table.addEventListener('keydown', (event) => {
+        if (!event.target.matches('button[data-midi]')) return;
+        const cell = event.target.parentElement;
+        const row = cell.parentElement;
+        const column = cell.cellIndex;
+        const destinations = {
+          ArrowLeft: row.cells[column - 1], ArrowRight: row.cells[column + 1],
+          ArrowUp: row.previousElementSibling?.cells[column], ArrowDown: row.nextElementSibling?.cells[column],
+          Home: row.cells[1], End: row.cells[row.cells.length - 1]
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        destinations[event.key]?.querySelector('button')?.focus();
+      });
+      selectNote(firstNote);
+      requestAnimationFrame(() => {
+        if (!visible(piano.get(firstNote), pianoScroll)) center(piano.get(firstNote), pianoScroll);
+      });
+    }
+
+    function setupGuitar() {
+      const neck = byId('guitar-neck');
+      const openStrings = [64, 59, 55, 50, 45, 40];
+      const lastFret = 12;
+      const columnGroup = document.createElement('colgroup');
+      const header = neck.createTHead().insertRow();
+      for (let fret = -1; fret <= lastFret; fret++) {
+        const column = document.createElement('col');
+        if (fret > 0) {
+          // Frets 1–12 take up 84% of the table and narrow toward the bridge.
+          const width = 168 * (2 ** (-(fret - 1) / 12) - 2 ** (-fret / 12));
+          column.style.width = width + '%';
+        }
+        columnGroup.append(column);
+        const label = document.createElement('th');
+        label.scope = 'col';
+        label.textContent = fret < 0 ? 'Струна' : fret;
+        header.append(label);
+      }
+      neck.prepend(columnGroup);
+
+      const body = neck.createTBody();
+      openStrings.forEach((open, index) => {
+        const row = body.insertRow();
+        row.style.setProperty('--string-width', 1 + index * .23 + 'px');
+        const string = index + 1;
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = string;
+        row.append(heading);
+        for (let fret = 0; fret <= lastFret; fret++) {
+          const midi = open + fret;
+          const pitch = spelled(keyboard[midi % 12]);
+          const button = document.createElement('button');
+          const label = document.createElement('span');
+          label.textContent = fret === 0 ? pitch + (Math.floor(midi / 12) - 1) : pitch;
+          button.type = 'button';
+          button.className = 'guitar-fret';
+          button.tabIndex = string === 2 && fret === 1 ? 0 : -1;
+          button.dataset.string = string;
+          button.dataset.fret = fret;
+          button.dataset.midi = midi;
+          button.dataset.position = fret === 0 ? `${string}-я открытая струна` : `${string}-я струна, ${fret}-й лад`;
+          button.setAttribute('aria-label', `${button.dataset.position}, ${midiLabel(midi)}`);
+          button.setAttribute('aria-pressed', 'false');
+          button.append(label);
+          const cell = row.insertCell();
+          if ((index === 2 && [3, 5, 7, 9].includes(fret)) || (fret === 12 && [1, 3].includes(index))) {
+            cell.setAttribute('data-marker', '');
+          }
+          cell.append(button);
+        }
+      });
+      connectPitchComparison(byId('guitar'), openStrings.at(-1), openStrings[0] + lastFret, 60);
+    }
+    setupGuitar();
+
+    function setupHarmonica() {
+      const table = byId('harmonica-face');
+      const layout = [
+        { label: 'Выдох', breath: 'blow', notes: 'C4 E4 G4 C5 E5 G5 C6 E6 G6 C7' },
+        { label: 'Вдох', breath: 'draw', notes: 'D4 G4 B4 D5 F5 A5 B5 D6 F6 A6' }
+      ];
+      const columns = document.createElement('colgroup');
+      const head = table.createTHead().insertRow();
+      for (let hole = 0; hole <= 10; hole++) {
+        columns.append(document.createElement('col'));
+        const heading = document.createElement('th');
+        heading.scope = 'col';
+        heading.textContent = hole === 0 ? 'Отверстие' : hole;
+        head.append(heading);
+      }
+      table.prepend(columns);
+      const body = table.createTBody();
+      layout.forEach(({ label, breath, notes }) => {
+        const row = body.insertRow();
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = label;
+        row.append(heading);
+        notes.split(' ').forEach((note, index) => {
+          const hole = index + 1;
+          const midi = midiOf(note.slice(0, -1), Number(note.at(-1)));
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'harmonica-note';
+          button.tabIndex = breath === 'blow' && hole === 3 ? 0 : -1;
+          button.dataset.hole = hole;
+          button.dataset.breath = breath;
+          button.dataset.midi = midi;
+          button.dataset.position = `отверстие ${hole}, ${label.toLowerCase()}`;
+          button.setAttribute('aria-label', `${button.dataset.position}, ${midiLabel(midi)}`);
+          button.setAttribute('aria-pressed', 'false');
+          button.textContent = note;
+          row.insertCell().append(button);
+        });
+      });
+      connectPitchComparison(byId('harmonica'), 60, 96, 67);
+    }
+    setupHarmonica();
+    fullPiano.addEventListener('toggle', () => {
+      if (fullPiano.open) revealKey(hintedKey ?? 60, true);
+    });
+    function openFullPianoLink() {
+      if (location.hash !== '#full-piano') return;
+      fullPiano.open = true;
+      fullPiano.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openFullPianoLink);
+    document.querySelector('.piano-link').addEventListener('click', () => { fullPiano.open = true; });
+
+    // Track held notes per input and channel. A release on another channel
+    // or device must not turn off a key that is still held.
+    const midiPorts = new Map();
+    let midiAccess;
+
+    function releaseMidiNote(held, id) {
+      const entry = held.get(id);
+      if (!entry) return;
+      held.delete(id);
+      entry.stop?.();
+      const count = midiHeld.get(entry.note) - 1;
+      if (count) midiHeld.set(entry.note, count);
+      else midiHeld.delete(entry.note);
+      showPress(entry.note);
+    }
+
+    function handleMidi(event, held) {
+      const [status, note, velocity] = event.data;
+      const channel = status & 15;
+      const command = status & 240;
+      const id = channel * 128 + note;
+      if (command === 128 || (command === 144 && velocity === 0)) {
+        releaseMidiNote(held, id);
+        return;
+      }
+      if (command === 176 && [120, 123].includes(note)) {
+        for (const id of held.keys()) {
+          if (Math.floor(id / 128) === channel) releaseMidiNote(held, id);
+        }
+        return;
+      }
+      if (command !== 144 || note === undefined || velocity === undefined) return;
+      releaseMidiNote(held, id);
+      const entry = { note };
+      held.set(id, entry);
+      midiHeld.set(note, (midiHeld.get(note) || 0) + 1);
+      showPress(note);
+      revealKey(note);
+      registerPress(note);
+      if (!byId('midi-sound').checked) return;
+      withSound((time, out) => {
+        if (held.get(id) !== entry || !byId('midi-sound').checked) return;
+        const { gain, stop } = makeVoice(note, time, out);
+        const peak = .023 + .11 * velocity / 127;
+        gain.exponentialRampToValueAtTime(peak, time + .012);
+        gain.exponentialRampToValueAtTime(peak * .35, time + .42);
+        gain.exponentialRampToValueAtTime(.0001, time + 12);
+        entry.stop = () => {
+          const end = Math.max(audio.currentTime, time + .015);
+          if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(end);
+          else gain.cancelScheduledValues(end);
+          gain.setTargetAtTime(.0001, end, .05);
+          stop(end + .3);
+        };
+      }, false);
+    }
+
+    function removeMidiPort(id, close) {
+      const { port, held } = midiPorts.get(id);
+      midiPorts.delete(id);
+      port.onmidimessage = null;
+      for (const noteId of held.keys()) releaseMidiNote(held, noteId);
+      if (close) port.close().catch(() => {});
+    }
+
+    function refreshMidiPorts() {
+      const inputs = [...midiAccess.inputs.values()].filter((port) => port.state === 'connected');
+      for (const [id, { port }] of midiPorts) {
+        if (!inputs.includes(port)) removeMidiPort(id, false);
+      }
+      for (const port of inputs) {
+        if (midiPorts.has(port.id)) continue;
+        const held = new Map();
+        midiPorts.set(port.id, { port, held });
+        port.onmidimessage = (event) => handleMidi(event, held);
+      }
+      byId('midi-status').textContent = inputs.length
+        ? 'MIDI · ' + inputs.map((port) => port.name || 'клавиатура').join(', ')
+        : 'MIDI включён. Подключи клавиатуру, чтобы начать.';
+    }
+
+    const midiButton = byId('midi-connect');
+    if (!navigator.requestMIDIAccess) {
+      midiButton.disabled = true;
+      byId('midi-status').textContent = 'MIDI недоступен в этом окне. Открой страницу в Chrome или Edge.';
+    }
+    midiButton.addEventListener('click', async () => {
+      if (midiAccess) {
+        midiAccess.onstatechange = null;
+        for (const id of midiPorts.keys()) removeMidiPort(id, true);
+        midiAccess = null;
+        midiButton.textContent = 'Подключить MIDI';
+        byId('midi-status').textContent = 'MIDI отключён.';
+        return;
+      }
+      midiButton.disabled = true;
+      byId('midi-status').textContent = 'Ожидаю разрешение MIDI в браузере.';
+      if (byId('midi-sound').checked) withSound(() => {}, false);
+      try {
+        midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+        midiAccess.onstatechange = refreshMidiPorts;
+        midiButton.textContent = 'Отключить MIDI';
+        fullPiano.open = true;
+        refreshMidiPorts();
+      } catch (error) {
+        byId('midi-status').textContent = ['NotAllowedError', 'SecurityError'].includes(error.name)
+          ? 'Браузер не дал доступ к MIDI. Проверь разрешения этой страницы.'
+          : 'Не удалось открыть MIDI. Переподключи клавиатуру и попробуй снова.';
+      } finally {
+        midiButton.disabled = false;
+      }
+    });
+    byId('midi-sound').addEventListener('change', (event) => {
+      if (event.target.checked) {
+        withSound(() => {}, false);
+        return;
+      }
+      for (const { held } of midiPorts.values()) {
+        for (const entry of held.values()) {
+          entry.stop?.();
+          entry.stop = null;
+        }
+      }
+    });
+
+    const stages = [...document.querySelectorAll('article.stage')];
+    const stageLinks = [...document.querySelectorAll('.trail a')];
+    const stageChecks = stages.map((stage) => stage.querySelector('input'));
+    const storageKey = 'klavir-progress-v1';
+    let completed = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(saved)) completed = saved;
+    } catch {
+      // A browser can restrict storage for a local file. Study still works.
+    }
+
+    function reportProgress() {
+      const selected = stages.filter((stage, index) => stageChecks[index].checked).map((stage) => stage.id);
+      byId('progress').firstElementChild.textContent = selected.length + ' из ' + stages.length;
+      stageLinks.forEach((link, index) => {
+        const done = stageChecks[index].checked;
+        link.classList.toggle('done', done);
+        link.firstElementChild.textContent = done ? '✓' : index + 1;
+        link.setAttribute('aria-label', 'Ступень ' + (index + 1) + '. ' + link.lastElementChild.firstChild.textContent + (done ? '. Пройдена.' : ''));
+      });
+      return selected;
+    }
+
+    stageChecks.forEach((checkbox, index) => {
+      checkbox.checked = completed.includes(stages[index].id);
+      checkbox.addEventListener('change', () => {
+        const selected = reportProgress();
+        try { localStorage.setItem(storageKey, JSON.stringify(selected)); }
+        catch { /* Keep the marks for this session. */ }
+      });
+    });
+    reportProgress();
+
+    function showStage(stage, destination) {
+      stages.forEach((item, index) => {
+        item.hidden = item !== stage;
+        if (item === stage) stageLinks[index].setAttribute('aria-current', 'location');
+        else stageLinks[index].removeAttribute('aria-current');
+      });
+      if (destination) {
+        destination.focus({ preventScroll: true });
+        destination.scrollIntoView();
+      }
+    }
+    const hashTarget = () => byId(location.hash.slice(1));
+    const initialStage = hashTarget()?.closest('article.stage');
+    showStage(initialStage || stages[0]);
+    if (initialStage) requestAnimationFrame(() => hashTarget()?.scrollIntoView());
+    window.addEventListener('hashchange', () => {
+      const target = hashTarget();
+      const stage = target?.closest('article.stage');
+      if (stage) showStage(stage, target);
+    });
+
+    let printAnswers = [];
+    byId('print').addEventListener('click', () => window.print());
+    window.addEventListener('beforeprint', () => {
+      printAnswers = [...document.querySelectorAll('.stage details:not([open]), .notation details:not([open])')];
+      printAnswers.forEach((answer) => { answer.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      printAnswers.forEach((answer) => { answer.open = false; });
+    });
+
+    function parseVoice(text) {
+      let beat = 0;
+      return text.trim().split(/\s+/).map((token) => {
+        if (token === '|') return { bar: true, beat };
+        const [note, written] = token.split('/');
+        const value = written.replace(/~$/, '');
+        const event = { beat, value };
+        if (note !== 'R') {
+          event.pitch = note.slice(0, -1);
+          event.octave = Number(note.at(-1));
+          if (written.endsWith('~')) event.tie = true;
+        }
+        beat += duration[value];
+        return event;
+      });
+    }
+
+    function line(ctx, x1, y1, x2, y2, width = 1) {
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function dot(ctx, x, y, size) {
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    const clefPaths = {
+      treble: new Path2D(
+        'M 1 6 C -6 3 -7 -3 -3 -8 C 1 -13 9 -13 13 -7 C 19 2 12 14 2 15 ' +
+        'C -9 16 -19 7 -18 -4 C -17 -15 -5 -23 3 -31 C 8 -36 8 -41 6 -45 ' +
+        'C 3 -44 -1 -38 -1 -32 C -1 -26 1 -15 4 -3 L 10 22 ' +
+        'C 12 30 7 35 1 34 C -4 34 -7 31 -7 27 C -7 23 -2 22 0 25 ' +
+        'C 2 28 0 31 -3 31 C 2 35 10 31 8 23 L 2 -2 ' +
+        'C -1 -15 -4 -25 -4 -32 C -4 -40 0 -48 5 -50 C 10 -48 12 -41 11 -35 ' +
+        'C 10 -26 3 -20 -5 -13 C -12 -7 -15 -2 -14 4 C -13 11 -4 14 3 12 ' +
+        'C 10 10 13 4 10 -1 C 7 -6 1 -6 -2 -2 C -4 1 -3 4 1 6 Z'
+      ),
+      bass: new Path2D(
+        'M -13 0 C -13 -7 -6 -12 2 -11 C 11 -10 15 -4 13 3 ' +
+        'C 11 14 0 22 -11 26 C -2 20 5 11 7 3 C 8 -3 4 -8 -1 -9 ' +
+        'C -5 -10 -10 -7 -11 -3 Z'
+      )
+    };
+
+    const sharpsOnStaff = ['F5', 'C5', 'G5', 'D5', 'A4', 'E5', 'B4'];
+    const flatsOnStaff = ['B4', 'E5', 'A4', 'D5', 'G4', 'C5', 'F4'];
+    const signaturePositions = (count) => (count < 0 ? flatsOnStaff : sharpsOnStaff).slice(0, Math.abs(count));
+
+    function drawStaff(ctx, width, top, clef, meter, keySigns = 0) {
+      const lineGap = 10;
+      for (let i = 0; i < 5; i++) line(ctx, 13, top + i * lineGap, width - 13, top + i * lineGap);
+      ctx.save();
+      ctx.translate(32, top + (clef === 'treble' ? 30 : 10));
+      ctx.fill(clefPaths[clef]);
+      if (clef === 'bass') {
+        dot(ctx, -10, 0, 3.9);
+        dot(ctx, 18, -5, 1.85);
+        dot(ctx, 18, 5, 1.85);
+      }
+      ctx.restore();
+      signaturePositions(keySigns).forEach(([pitch, octave], index) => {
+        const { y } = locationOnStaff({ pitch, octave: Number(octave) - (clef === 'bass' ? 2 : 0) }, top, clef);
+        drawAccidental(ctx, keySigns < 0 ? 'b' : '#', 57 + index * 12, y);
+      });
+      if (meter) {
+        ctx.save();
+        ctx.font = 'bold 26px "Times New Roman", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        meter.split('/').forEach((number, index) => {
+          const { actualBoundingBoxAscent, actualBoundingBoxDescent, actualBoundingBoxLeft, actualBoundingBoxRight } = ctx.measureText(number);
+          const centerY = top + (index * 2 + 1) * lineGap;
+          const x = 67 + Math.abs(keySigns) * 12 + (actualBoundingBoxLeft - actualBoundingBoxRight) / 2;
+          const y = centerY + (actualBoundingBoxAscent - actualBoundingBoxDescent) / 2;
+          ctx.fillText(number, x, y);
+        });
+        ctx.restore();
+      }
+    }
+
+    function locationOnStaff(note, top, clef) {
+      const step = note.octave * 7 + letters.indexOf(note.pitch[0]) - (clef === 'treble' ? 30 : 18);
+      return { step, y: top + 40 - step * 5 };
+    }
+
+    function drawClefComparison(canvas) {
+      const ctx = canvas.getContext('2d');
+      const notes = ['G3', 'A3', 'B3', 'C4', 'D4', 'E4', 'F4'];
+      const trebleTop = 37;
+      const bassTop = 183;
+      const noteX = (index) => 70 + 51 * index;
+      const middleC = noteX(notes.indexOf('C4'));
+      ctx.save();
+      ctx.scale(2, 2);
+      ctx.fillStyle = '#e3edd8';
+      ctx.fillRect(middleC - 19, 25, 38, 204);
+      ctx.strokeStyle = ctx.fillStyle = '#182820';
+      drawStaff(ctx, canvas.width / 2, trebleTop, 'treble');
+      drawStaff(ctx, canvas.width / 2, bassTop, 'bass');
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 17px system-ui, sans-serif';
+      ctx.fillText('Скрипичный ключ', 13, 12);
+      ctx.fillText('Басовый ключ', 13, 154);
+      ctx.textAlign = 'center';
+      notes.forEach(([pitch, octave], index) => {
+        const x = noteX(index);
+        const note = { pitch, octave: Number(octave), value: 'w' };
+        const isMiddleC = x === middleC;
+        ctx.strokeStyle = ctx.fillStyle = isMiddleC ? '#285b47' : '#182820';
+        drawNote(ctx, note, x, trebleTop, 'treble');
+        drawNote(ctx, note, x, bassTop, 'bass');
+        ctx.fillStyle = isMiddleC ? '#285b47' : '#182820';
+        ctx.font = 'bold 18px system-ui, sans-serif';
+        ctx.fillText(pitchName(pitch), x, 120);
+        ctx.font = '16px system-ui, sans-serif';
+        ctx.fillText(pitch + octave, x, 140);
+      });
+      ctx.restore();
+    }
+
+    function drawHead(ctx, x, y, open) {
+      ctx.beginPath();
+      ctx.ellipse(x, y, 6.4, 4.25, -.27, 0, 2 * Math.PI);
+      if (open) {
+        ctx.fillStyle = '#f4f7f1';
+        ctx.fill();
+        ctx.fillStyle = '#182820';
+        ctx.lineWidth = 1.45;
+        ctx.stroke();
+      } else ctx.fill();
+    }
+
+    function drawRest(ctx, x, top, value) {
+      if (value === 'h' || value === 'w') {
+        ctx.fillRect(x - 5, top + (value === 'h' ? 15 : 10), 10, 5);
+        return;
+      }
+      if (value === 'q') {
+        ctx.save();
+        ctx.translate(x, top + 8);
+        ctx.lineWidth = 1.8;
+        ctx.stroke(new Path2D('M -2 0 L 4 9 L -1 15 L 4 23 C -5 19 -5 25 1 29'));
+        ctx.restore();
+      } else {
+        dot(ctx, x - 3, top + 16, 2.5);
+        line(ctx, x - 2, top + 18, x + 4, top + 13, 1.5);
+        line(ctx, x + 4, top + 13, x - 2, top + 32, 1.6);
+        if (value === 's') {
+          dot(ctx, x - 6, top + 24, 2.5);
+          line(ctx, x - 5, top + 26, x + 1, top + 22, 1.5);
+        }
+      }
+    }
+
+    function drawAccidental(ctx, sign, x, y) {
+      ctx.font = '22px "Cambria Math", "Segoe UI Symbol", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(marks[sign], x, y + 7);
+    }
+
+    const flagPath = new Path2D('M 0 0 C 1 6 11 8 7 18 C 8 10 2 11 0 7 Z');
+
+    function drawNote(ctx, note, x, top, clef, beam) {
+      if (!note.pitch) { drawRest(ctx, x, top, note.value); return; }
+      const { step, y } = locationOnStaff(note, top, clef);
+      if (note.finger) {
+        ctx.save();
+        ctx.fillStyle = '#285b47';
+        ctx.font = 'bold 14px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(note.finger, x, Math.max(12, Math.min(top - 7, y - 11)));
+        ctx.restore();
+      }
+      const sign = note.sign ?? note.pitch.slice(1);
+      if (sign) drawAccidental(ctx, sign, x - 15, y);
+      for (let ledger = -2; ledger >= step; ledger -= 2) {
+        line(ctx, x - 10, top + 40 - ledger * 5, x + 10, top + 40 - ledger * 5);
+      }
+      for (let ledger = 10; ledger <= step; ledger += 2) {
+        line(ctx, x - 10, top + 40 - ledger * 5, x + 10, top + 40 - ledger * 5);
+      }
+      drawHead(ctx, x, y, ['h', 'w'].includes(note.value));
+      if (note.value === 'w') return;
+      const up = beam ? beam.up : step < 4;
+      const stemX = x + (up ? 5.7 : -5.7);
+      const tipY = beam?.y ?? y + (up ? -27 : 27);
+      line(ctx, stemX, y, stemX, tipY, 1.5);
+      if (note.value === 'dq') dot(ctx, x + 12, y - (step % 2 === 0 ? 5 : 0), 1.65);
+      if ((note.value === 'e' || note.value === 's') && !beam) {
+        ctx.save();
+        ctx.translate(stemX, tipY);
+        ctx.scale(1, up ? 1 : -1);
+        ctx.fill(flagPath);
+        if (note.value === 's') {
+          ctx.translate(0, 7);
+          ctx.fill(flagPath);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawNotationSymbol(canvas) {
+      const ctx = canvas.getContext('2d');
+      const { notationSymbol: symbol } = canvas.dataset;
+      ctx.strokeStyle = ctx.fillStyle = '#182820';
+      if (symbol === 'treble' || symbol === 'bass') {
+        ctx.scale(.53, .53);
+        drawStaff(ctx, canvas.width / .53, 21, symbol);
+      } else if (symbol.startsWith('rest-')) {
+        const value = symbol.slice(5);
+        if (value === 'w' || value === 'h') {
+          line(ctx, 2, 13, 26, 13);
+          line(ctx, 2, 23, 26, 23);
+          drawRest(ctx, 14, 3, value);
+        } else {
+          drawRest(ctx, 14, -2, value);
+        }
+      } else if (symbol === 'mordent' || symbol === 'arpeggio') {
+        ctx.lineWidth = 1.7;
+        ctx.stroke(new Path2D(symbol === 'mordent'
+          ? 'M 2 20 L 6 15 L 10 20 L 14 15 L 18 20 L 22 15 L 26 18'
+          : 'M 14 4 Q 19 7 14 10 T 14 16 T 14 22 T 14 28 T 14 34'));
+      } else if (symbol === 'grace') {
+        ctx.translate(5, 6);
+        ctx.scale(.7, .7);
+        drawNote(ctx, { pitch: 'G', octave: 4, value: 'e' }, 10, 0, 'treble');
+        line(ctx, 9, 17, 24, 8, 1.7);
+      } else {
+        drawNote(ctx, { pitch: 'G', octave: 4, value: symbol }, 10, -1, 'treble');
+      }
+    }
+
+    const tiesTo = (note, next) => note.tie && next?.pitch === note.pitch && next?.octave === note.octave;
+
+    function drawVoice(ctx, notes, top, clef, meter, atX, doubleStaff, continues) {
+      const beats = new Map();
+      const subdivision = meter === '6/8' ? 1.5 : 1;
+      notes.filter((note) => !note.hidden && note.pitch && ['e', 's'].includes(note.value)).forEach((note) => {
+        const group = Math.floor(note.beat / subdivision);
+        if (!beats.has(group)) beats.set(group, []);
+        beats.get(group).push(note);
+      });
+      const beams = new Map();
+      function beamGroup(group) {
+        if (group.length < 2) return;
+        const positions = group.map((note) => locationOnStaff(note, top, clef).y);
+        const up = positions.reduce((sum, y) => sum + y, 0) / positions.length > top + 20;
+        const y = up ? Math.min(...positions) - 26 : Math.max(...positions) + 26;
+        const offset = up ? 5.7 : -5.7;
+        const first = atX(group[0].beat) + offset;
+        const last = atX(group.at(-1).beat) + offset;
+        line(ctx, first, y, last, y, 3.5);
+        group.forEach((note, index) => {
+          if (note.value !== 's') return;
+          const previous = group[index - 1];
+          const next = group[index + 1];
+          const x = atX(note.beat) + offset;
+          const secondaryY = y + (up ? 6 : -6);
+          if (next?.value === 's') line(ctx, x, secondaryY, atX(next.beat) + offset, secondaryY, 3.5);
+          else if (previous?.value !== 's') line(ctx, x, secondaryY, x + (next ? 8 : -8), secondaryY, 3.5);
+        });
+        group.forEach((note) => beams.set(note, { up, y }));
+      }
+      beats.forEach((notesInBeat) => {
+        let group = [];
+        notesInBeat.forEach((note) => {
+          const previous = group.at(-1);
+          if (previous && previous.beat + duration[previous.value] !== note.beat) {
+            beamGroup(group);
+            group = [];
+          }
+          group.push(note);
+        });
+        beamGroup(group);
+      });
+      notes.forEach((note, index) => {
+        if (note.hidden) return;
+        if (!note.bar) {
+          drawNote(ctx, note, atX(note.beat), top, clef, beams.get(note));
+          const next = notes[index + (notes[index + 1]?.bar ? 2 : 1)];
+          if (tiesTo(note, next) && !next.hidden) {
+            const position = locationOnStaff(note, top, clef);
+            const direction = (beams.get(note)?.up ?? position.step < 4) ? 1 : -1;
+            const y = position.y + direction * 6;
+            const left = atX(note.beat) + 5;
+            const right = atX(next.beat) - 5;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(left, y);
+            ctx.quadraticCurveTo((left + right) / 2, y + direction * 12, right, y);
+            ctx.stroke();
+          }
+          return;
+        }
+        const final = index === notes.length - 1;
+        const x = atX(note.beat) - (final ? 13 : 26);
+        line(ctx, x, top, x, top + (doubleStaff ? 118 : 40));
+        if (final && !continues) line(ctx, x + 4, top, x + 4, top + (doubleStaff ? 118 : 40), 2.7);
+      });
+    }
+
+    function drawScore(canvas, upper, meter, lower, clef = 'treble') {
+      const ctx = canvas.getContext('2d');
+      const { width, height } = canvas;
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = ctx.fillStyle = '#182820';
+      const top = 23;
+      const end = upper.at(-1).beat;
+      const keySigns = Number(canvas.dataset.keySigns || 0);
+      const start = (meter ? 101 : 78) + Math.abs(keySigns) * 12;
+      const continues = canvas.hasAttribute('data-continues');
+      const bars = upper.slice(0, -1).filter((note) => note.bar);
+      const spacing = end ? (width - start - 13 - 14 * bars.length) / end : 0;
+      const atX = (beat) => end ? start + spacing * beat + 14 * bars.filter((bar) => bar.beat <= beat).length : width * .53;
+      drawStaff(ctx, width, top, clef, meter, keySigns);
+      if (lower) {
+        drawStaff(ctx, width, top + 78, 'bass', meter, keySigns);
+        line(ctx, 13, top, 13, top + 118, 1.8);
+        ctx.lineWidth = 1.9;
+        ctx.stroke(new Path2D('M 11 23 C -1 42 12 72 3 82 C 12 92 -1 122 11 141'));
+        drawVoice(ctx, scoreAccidentals(lower, keySigns), top + 78, 'bass', meter, atX, false, continues);
+      }
+      drawVoice(ctx, scoreAccidentals(upper, keySigns), top, clef, meter, atX, Boolean(lower), continues);
+    }
+
+    function scoreAccidentals(notes, keySigns) {
+      if (!keySigns) return notes;
+      const keyLetters = signaturePositions(keySigns).map(([pitch]) => pitch);
+      const keySign = keySigns < 0 ? 'b' : '#';
+      const local = new Map();
+      return notes.map((note) => {
+        if (note.bar) local.clear();
+        if (!note.pitch) return note;
+        const letter = note.pitch[0];
+        const position = letter + note.octave;
+        const actual = note.pitch.slice(1).replace('n', '');
+        const expected = local.get(position) ?? (keyLetters.includes(letter) ? keySign : '');
+        local.set(position, actual);
+        return { ...note, sign: actual === expected ? '' : actual || 'n' };
+      });
+    }
+
+    function playVoice(notes, time, beatLength, out, volume = .15) {
+      const events = notes.filter((note) => !note.bar);
+      for (let index = 0; index < events.length; index++) {
+        const note = events[index];
+        if (!note.pitch) continue;
+        let length = 0;
+        while (tiesTo(events[index], events[index + 1])) {
+          length += duration[events[index].value];
+          index++;
+        }
+        length += duration[events[index].value] * .86;
+        tone(midiOf(note.pitch, note.octave), time + note.beat * beatLength, length * beatLength, out, volume);
+      }
+    }
+
+    function playScaleNotes(notes, time, out, spacing) {
+      notes.forEach((note, index) => tone(note.midi, time + index * spacing, spacing * .9, out));
+    }
+
+    drawClefComparison(byId('clef-comparison'));
+    document.querySelectorAll('[data-notation-symbol]').forEach(drawNotationSymbol);
+    document.querySelectorAll('[data-score]').forEach((canvas) => {
+      const bass = canvas.dataset.bass;
+      drawScore(canvas, parseVoice(canvas.dataset.score), canvas.dataset.meter, bass && parseVoice(bass));
+    });
+    document.querySelectorAll('[data-score-example]').forEach((button) => {
+      const canvases = [...byId(button.dataset.scoreExample).querySelectorAll('canvas[data-score]')];
+      const voice = button.dataset.voice;
+      let end = 0;
+      const systems = canvases.map(({ dataset: { score, bass, accompaniment } }) => {
+        const upper = parseVoice(score);
+        const lower = bass ? parseVoice(bass) : [];
+        const inner = accompaniment ? accompaniment.split(';').map(parseVoice) : [];
+        const offset = end;
+        end += Math.max(upper.at(-1).beat, lower.at(-1)?.beat ?? 0);
+        return { offset, upper, lower, inner };
+      });
+      const beatLength = Number(button.dataset.beatLength || .73);
+      button.addEventListener('click', () => {
+        togglePreview(button, end * beatLength, (time, out) => {
+          systems.forEach(({ offset, upper, lower, inner }) => {
+            const start = time + offset * beatLength;
+            if (voice !== 'lower') playVoice(upper, start, beatLength, out);
+            if (voice === 'lower' || voice === 'both') playVoice(lower, start, beatLength, out, voice === 'both' ? .1 : .15);
+            if (voice === 'both') inner.forEach((notes) => playVoice(notes, start, beatLength, out, .05));
+          });
+        });
+      });
+    });
+    const jazzPreview = byId('play-jazz');
+    jazzPreview.addEventListener('click', () => togglePreview(jazzPreview, 7.2, (time, out) => {
+      const voicings = [[50, 65, 72], [43, 65, 71], [48, 64, 71]];
+      voicings.forEach(([bass, thirdOrSeventh, top], index) => {
+        const start = time + index * 2.4;
+        tone(bass, start, 2.2, out, .12);
+        for (const beat of [.6, 1.8]) {
+          tone(thirdOrSeventh, start + beat, .23, out, .09);
+          tone(top, start + beat, .23, out, .09);
+        }
+      });
+    }));
+
+    function makeChoices(container, options, onPick) {
+      container.replaceChildren(...options.map((label, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button';
+        button.textContent = label;
+        button.addEventListener('click', () => onPick(index));
+        return button;
+      }));
+    }
+
+    function feedback(id, message, incorrect = false) {
+      const output = byId(id);
+      output.textContent = message;
+      output.classList.toggle('incorrect', incorrect);
+    }
+
+    let readingNote;
+    function nextReadingNote() {
+      const clef = byId('clef').value;
+      const start = clef === 'treble' ? 28 : 16;
+      const positions = Array.from({ length: 13 }, (_, index) => start + index);
+      readingNote = pick(positions.filter((position) => position !== readingNote));
+      const note = { beat: 0, pitch: letters[readingNote % 7], octave: Math.floor(readingNote / 7), value: 'q' };
+      drawScore(byId('reading-score'), [note], null, null, clef);
+      const bottom = clef === 'treble' ? 30 : 18;
+      const step = readingNote - bottom;
+      const position = step === -2 ? 'на первой добавочной линии снизу'
+        : step === 10 ? 'на первой добавочной линии сверху'
+        : step === -1 ? 'под первой линией'
+        : step === 9 ? 'над пятой линией'
+        : step % 2 === 0 ? 'на линии № ' + (step / 2 + 1)
+        : 'в промежутке № ' + Math.ceil(step / 2);
+      byId('reading-score').setAttribute('aria-label', 'Нота ' + position + '. Линии считаются снизу вверх.');
+      feedback('note-feedback', '');
+    }
+    makeChoices(byId('note-choices'), syllables, (answer) => {
+      const correct = readingNote % 7;
+      const note = syllables[correct] + ' (' + letters[correct] + Math.floor(readingNote / 7) + ')';
+      if (correct === answer) feedback('note-feedback', 'Верно. Это ' + note + '.');
+      else feedback('note-feedback', 'Попробуй ещё раз. Начни от опорной ноты ключа.', true);
+    });
+    byId('new-note').addEventListener('click', nextReadingNote);
+    byId('clef').addEventListener('change', nextReadingNote);
+    nextReadingNote();
+
+    const majorKeys = 'Cb Gb Db Ab Eb Bb F C G D A E B F# C#'.split(' ');
+    const minorKeys = 'Ab Eb Bb F C G D A E B F# C# G# D# A#'.split(' ');
+    const commonTonics = 'C C# D Eb E F F# G Ab A Bb B'.split(' ');
+    const romanDegrees = 'I II III IV V VI VII VIII IX X XI XII'.split(' ');
+    const scaleGroups = [
+      ['Мажор и минор', {
+        major: { name: 'Мажор · ионийский', intervals: [0, 2, 4, 5, 7, 9, 11], signature: 'major' },
+        minor: { name: 'Натуральный минор · эолийский', intervals: [0, 2, 3, 5, 7, 8, 10], signature: 'minor' },
+        harmonic: { name: 'Гармонический минор', intervals: [0, 2, 3, 5, 7, 8, 11], signature: 'minor' },
+        melodic: { name: 'Мелодический минор', intervals: [0, 2, 3, 5, 7, 9, 11], signature: 'minor', down: 'minor' },
+        jazzMinor: { name: 'Джазовый мелодический минор', intervals: [0, 2, 3, 5, 7, 9, 11], signature: 'minor' },
+        harmonicMajor: { name: 'Гармонический мажор', intervals: [0, 2, 4, 5, 7, 8, 11], signature: 'major' }
+      }],
+      ['Лады', {
+        dorian: { name: 'Дорийский', intervals: [0, 2, 3, 5, 7, 9, 10], signature: 'major', relative: 1 },
+        phrygian: { name: 'Фригийский', intervals: [0, 1, 3, 5, 7, 8, 10], signature: 'major', relative: 2 },
+        lydian: { name: 'Лидийский', intervals: [0, 2, 4, 6, 7, 9, 11], signature: 'major', relative: 3 },
+        mixolydian: { name: 'Миксолидийский', intervals: [0, 2, 4, 5, 7, 9, 10], signature: 'major', relative: 4 },
+        locrian: { name: 'Локрийский', intervals: [0, 1, 3, 5, 6, 8, 10], signature: 'major', relative: 6 },
+        phrygianDominant: { name: 'Фригийский доминантовый', intervals: [0, 1, 4, 5, 7, 8, 10], signature: 'minor', relative: 4 }
+      }],
+      ['Пентатоника и блюз', {
+        pentMajor: { name: 'Мажорная пентатоника', intervals: [0, 2, 4, 7, 9], letters: [0, 1, 2, 4, 5], signature: 'major' },
+        pentMinor: { name: 'Минорная пентатоника', intervals: [0, 3, 5, 7, 10], letters: [0, 2, 3, 4, 6], signature: 'minor' },
+        bluesMajor: { name: 'Мажорная блюзовая', intervals: [0, 2, 3, 4, 7, 9], letters: [0, 1, 2, 2, 4, 5], signature: 'major' },
+        bluesMinor: { name: 'Минорная блюзовая', intervals: [0, 3, 5, 6, 7, 10], letters: [0, 2, 3, 3, 4, 6], signature: 'minor' }
+      }],
+      ['Симметричные гаммы', {
+        chromatic: { name: 'Хроматическая', intervals: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
+        wholeTone: { name: 'Целотоновая', intervals: [0, 2, 4, 6, 8, 10] },
+        diminishedHalf: { name: 'Октатоническая · полутон–тон', intervals: [0, 1, 3, 4, 6, 7, 9, 10], letters: [0, 1, 2, 2, 3, 4, 5, 6] },
+        diminishedWhole: { name: 'Октатоническая · тон–полутон', intervals: [0, 2, 3, 5, 6, 8, 9, 11], letters: [0, 1, 2, 3, 3, 4, 5, 6] }
+      }]
+    ];
+    const scales = Object.assign({}, ...scaleGroups.map(([, group]) => group));
+    const descendingChromatic = 'C Db D Eb E F Gb G Ab A Bb B'.split(' ');
+
+    function drawScaleScore(canvas, notes, keySigns, skipped = 0) {
+      const ctx = canvas.getContext('2d');
+      const { width, height } = canvas;
+      const top = 40;
+      const clef = 'treble';
+      const sign = keySigns < 0 ? 'b' : '#';
+      const signature = signaturePositions(keySigns);
+      const firstNote = 78 + 12 * signature.length;
+      const spacing = (width - 28 - firstNote) / (notes.length - 1);
+      ctx.clearRect(0, 0, width, height);
+      ctx.strokeStyle = ctx.fillStyle = '#182820';
+      drawStaff(ctx, width, top, clef, null, keySigns);
+      const signedLetters = signature.map(([pitch]) => pitch);
+      const localSigns = new Map();
+      notes.forEach((note, index) => {
+        if (index < skipped) return;
+        const position = note.pitch[0] + note.octave;
+        const expected = localSigns.get(position) ?? (signedLetters.includes(note.pitch[0]) ? sign : '');
+        const actual = note.pitch.slice(1);
+        const accidental = actual === expected ? '' : actual || 'n';
+        localSigns.set(position, actual);
+        drawNote(ctx, { ...note, value: 'w', sign: accidental }, firstNote + index * spacing, top, clef);
+      });
+    }
+
+    function spellScaleNote(letter, midi) {
+      const natural = letters[letter % 7];
+      const octave = 4 + Math.floor(letter / 7);
+      const delta = midi - midiOf(natural, octave);
+      return { pitch: natural + (delta < 0 ? 'b' : '#').repeat(Math.abs(delta)), octave, midi };
+    }
+
+    function keysInMode(mode) {
+      const { signature, relative = 0 } = scales[mode];
+      if (!signature) return commonTonics;
+      const parents = signature === 'minor' ? minorKeys : majorKeys;
+      const interval = scales[signature].intervals[relative];
+      return parents.map((pitch) => spellScaleNote(letters.indexOf(pitch[0]) + relative, midiOf(pitch, 4) + interval).pitch);
+    }
+
+    function buildScale(root, mode, degree = 0) {
+      const rootMidi = midiOf(root, 4);
+      const rootLetter = letters.indexOf(root[0]);
+      const build = (type, downward = false) => scales[type].intervals.map((interval, index) => {
+        const midi = rootMidi + interval;
+        if (type === 'chromatic' && index) {
+          const pitch = (downward ? descendingChromatic : keyboard)[midi % 12];
+          return { pitch, octave: Math.floor(midi / 12) - 1, midi };
+        }
+        return spellScaleNote(rootLetter + (scales[type].letters?.[index] ?? index), midi);
+      });
+      const up = build(mode);
+      const down = build(scales[mode].down || mode, true);
+      const shift = up[degree].midi >= 72 ? 1 : 0;
+      function rotate(notes) {
+        return Array.from({ length: notes.length + 1 }, (_, index) => {
+          const position = degree + index;
+          const note = notes[position % notes.length];
+          const octaveOffset = Math.floor(position / notes.length) - shift;
+          return { ...note, octave: note.octave + octaveOffset, midi: note.midi + 12 * octaveOffset };
+        });
+      }
+      return {
+        ascending: rotate(up),
+        descending: rotate(down).reverse(),
+        keySigns: scales[mode].signature ? keysInMode(mode).indexOf(root) - 7 : 0
+      };
+    }
+
+    const descentStart = (up, down) => Number(up.at(-1).midi === down[0].midi);
+
+    let scaleNotes;
+    const scalePreview = byId('play-scale');
+    function updateScale() {
+      stopPreview(scalePreview);
+      const { ascending, descending, keySigns } = buildScale(byId('tonic').value, byId('mode').value, Number(byId('scale-degree').value));
+      const names = (notes) => notes.map((note) => spelled(note.pitch)).join(' – ');
+      byId('scale-result').textContent = 'Вверх: ' + names(ascending) + '. Вниз: ' + names(descending) + '.';
+      drawScaleScore(byId('scale-up'), ascending, keySigns);
+      drawScaleScore(byId('scale-down'), descending, keySigns);
+      scaleNotes = [...ascending, ...descending.slice(descentStart(ascending, descending))];
+    }
+
+    function populateModes(select) {
+      select.replaceChildren(...scaleGroups.map(([label, group]) => {
+        const options = document.createElement('optgroup');
+        options.label = label;
+        options.append(...Object.entries(group).map(([value, scale]) => new Option(scale.name, value)));
+        return options;
+      }));
+    }
+    function populateTonics(tonic, mode) {
+      const available = keysInMode(mode);
+      const previous = tonic.value;
+      tonic.replaceChildren(...available.map((key) => new Option(pitchName(key) + ' (' + spelled(key) + ')', key)));
+      tonic.value = available.includes(previous) ? previous : available.includes('C') ? 'C' : available[7];
+    }
+    function populateDegrees(select, root, mode) {
+      const previous = select.value;
+      const notes = buildScale(root, mode).ascending.slice(0, -1);
+      select.replaceChildren(...notes.map(({ pitch }, index) => new Option(romanDegrees[index] + ' · ' + pitchName(pitch), index)));
+      select.value = Number(previous) < notes.length && previous !== '' ? previous : '0';
+    }
+    function updateScaleDegrees() {
+      populateDegrees(byId('scale-degree'), byId('tonic').value, byId('mode').value);
+      updateScale();
+    }
+    function updateTonics() {
+      populateTonics(byId('tonic'), byId('mode').value);
+      updateScaleDegrees();
+    }
+    populateModes(byId('mode'));
+    byId('mode').addEventListener('change', updateTonics);
+    byId('tonic').addEventListener('change', updateScaleDegrees);
+    byId('scale-degree').addEventListener('change', updateScale);
+    scalePreview.addEventListener('click', () => {
+      const notes = scaleNotes;
+      togglePreview(scalePreview, notes.length * .32, (time, out) => playScaleNotes(notes, time, out, .32));
+    });
+    updateTonics();
+
+    const practicePieces = {
+      answer: [
+        'C4/q D4/q E4/q G4/q | E4/h D4/h |',
+        'E4/q F4/q G4/q E4/q | D4/h R/h |',
+        'C4/q E4/q G4/q E4/q | F4/h E4/h |',
+        'D4/q E4/q D4/q B3/q | C4/w |'
+      ],
+      joy: [
+        'E4/q E4/q F4/q G4/q | G4/q F4/q E4/q D4/q |',
+        'C4/q C4/q D4/q E4/q | E4/dq D4/e D4/h |',
+        'E4/q E4/q F4/q G4/q | G4/q F4/q E4/q D4/q |',
+        'C4/q C4/q D4/q E4/q | D4/dq C4/e C4/h |'
+      ],
+      blues: [
+        'C4/q Eb4/e F4/e Gb4/q G4/q | Bb4/q G4/q F4/h |',
+        'C4/q Eb4/e F4/e G4/q Bb4/q | G4/h Eb4/q R/q |',
+        'F4/q G4/q Bb4/q C5/q | Bb4/dq G4/e F4/h |',
+        'C4/q Eb4/q G4/q Bb4/q | C5/h Bb4/q R/q |',
+        'G4/q Bb4/q C5/q D5/q | C5/q Bb4/q F4/h |',
+        'C5/q Bb4/e G4/e Gb4/q F4/q | Eb4/q C4/q G4/h |'
+      ]
+    };
+    const pieceFingers = {
+      answer: ['123532', '34532', '135343', '23212'],
+      joy: ['33455432', '1123322', '33455432', '1123211'],
+      blues: ['13123531', '1312532', '1245421', '123454', '1234321', '54321215']
+    };
+    const defaultFingers = ['12312345', '54321321'];
+    const majorFingers = {
+      1: ['23123412', '32143213'], 3: ['31234123', '32143213'],
+      5: ['12341234', '54321321'], 6: ['23412312', '43213214'],
+      8: ['34123123', '32143213'], 10: ['41231234', '32143213'],
+      11: ['12312345', '43214321']
+    };
+    const minorFingers = {
+      ...majorFingers,
+      1: ['34123123', '32143213'], 3: ['31234123', '21432132'],
+      6: ['34123123', '43213214'], 10: ['41231234', '21321432']
+    };
+    const chromaticFingers = {
+      right: '231312313131',
+      left: '131321313132'
+    };
+    const fingerNames = ['', 'большой', 'указательный', 'средний', 'безымянный', 'мизинец'];
+    const isBlack = (midi) => keyboard[midi % 12].endsWith('#');
+
+    // A possible fingering for rotated or uncommon scales. Prefer neighbouring
+    // fingers, comfortable spans and a thumb crossing onto a white key.
+    function suggestedFingers(notes, hand) {
+      const ordered = hand === 'right' ? notes : [...notes].reverse();
+      const fingers = [1, 2, 3, 4, 5];
+      const keyCost = (finger, midi) => isBlack(midi) ? (finger === 1 ? 6 : finger === 5 ? 1 : 0) : 0;
+      let choices = fingers.map((finger) => ({ fingers: [finger], cost: keyCost(finger, ordered[0].midi) }));
+      for (let index = 1; index < ordered.length; index++) {
+        const midi = ordered[index].midi;
+        const distance = Math.abs(midi - ordered[index - 1].midi);
+        choices = fingers.map((finger) => {
+          let best = { cost: Infinity };
+          for (const path of choices) {
+            const previous = path.fingers.at(-1);
+            const reach = finger - previous;
+            let movement = 8 + distance;
+            if (reach > 0) movement = Math.abs(distance - reach * 1.5) * .45 + Math.max(0, distance - reach * 3);
+            else if (finger === 1 && previous > 1 && previous < 5) movement = 1.5 + Math.max(0, distance - 2);
+            const cost = path.cost + movement + keyCost(finger, midi);
+            if (cost < best.cost) best = { fingers: [...path.fingers, finger], cost };
+          }
+          return best;
+        });
+      }
+      const result = choices.reduce((best, path) => path.cost < best.cost ? path : best).fingers;
+      return hand === 'left' ? result.reverse() : result;
+    }
+
+    function scaleFingering(notes, mode, degree, descending = false) {
+      if (mode === 'chromatic') {
+        return notes.map(({ midi }) => ({
+          right: Number(chromaticFingers.right[midi % 12]), left: Number(chromaticFingers.left[midi % 12])
+        }));
+      }
+      const ordered = descending ? [...notes].reverse() : notes;
+      const basic = degree === 0 && ['major', 'minor', 'harmonic', 'melodic', 'jazzMinor'].includes(mode);
+      const reference = basic && ((mode === 'major' ? majorFingers : minorFingers)[ordered[0].midi % 12] || defaultFingers);
+      const patterns = ['right', 'left'].map((hand, index) => {
+        const pattern = reference && Array.from(reference[index], Number);
+        const suitable = pattern && pattern.every((finger, index) => finger !== 1 || !isBlack(ordered[index].midi));
+        const numbers = suitable ? pattern : suggestedFingers(ordered, hand);
+        return descending ? numbers.reverse() : numbers;
+      });
+      return notes.map((_, index) => ({ right: patterns[0][index], left: patterns[1][index] }));
+    }
+
+    let practiceRows;
+    let practiceNotes;
+    let practiceCursor;
+    let practiceActive = false;
+    let hintedKey;
+    const listenPractice = byId('listen-practice');
+
+    const noteMidi = (note) => note.midi ?? midiOf(note.pitch, note.octave);
+
+    function showFingerHint(note, hand) {
+      const advice = byId('finger-advice');
+      if (hintedKey !== undefined) {
+        keyButtons.get(hintedKey)?.forEach((key) => { delete key.dataset.finger; });
+      }
+      hintedKey = undefined;
+      const finger = note?.fingers[hand];
+      advice.hidden = !finger;
+      advice.textContent = finger
+        ? (hand === 'right' ? 'Правая рука' : 'Левая рука') + ' · ' + finger + ' — ' + fingerNames[finger]
+        : '';
+      if (finger) {
+        hintedKey = noteMidi(note);
+        keyButtons.get(hintedKey)?.forEach((key) => { key.dataset.finger = finger; });
+        revealKey(hintedKey);
+      }
+    }
+
+    function renderPractice() {
+      const rowIndex = practiceRows.findIndex((row) => practiceCursor < row.end);
+      const index = rowIndex < 0 ? practiceRows.length - 1 : rowIndex;
+      const { notes, start, keySigns, name } = practiceRows[index];
+      let remainingToSkip = practiceCursor - start;
+      const canvas = byId('practice-score');
+      const next = practiceNotes[practiceCursor];
+      const showFingers = byId('show-fingers').checked;
+      const scale = keySigns !== undefined;
+      const hand = scale ? byId('practice-hand').value : 'right';
+      byId('practice-hand-control').hidden = !showFingers || !scale;
+      const written = showFingers ? notes.map((note) => ({ ...note, finger: note.fingers?.[hand] })) : notes;
+      if (scale) drawScaleScore(canvas, written, keySigns, remainingToSkip);
+      else {
+        const visible = written.map((note) => {
+          if (!note.pitch || remainingToSkip === 0) return note;
+          remainingToSkip--;
+          return { ...note, hidden: true };
+        });
+        drawScore(canvas, visible, '4/4');
+      }
+      byId('practice-progress').textContent = name + ' · Ноты ' + practiceCursor + ' из ' + practiceNotes.length;
+      showFingerHint(showFingers ? next : undefined, hand);
+      const finger = showFingers && next?.fingers[hand];
+      canvas.setAttribute('aria-label', next
+        ? 'Следующая нота: ' + pitchName(next.pitch) + ' (' + spelled(next.pitch) + next.octave + ')' + (finger ? ', палец ' + finger : '')
+        : 'Все ноты сыграны');
+    }
+
+    function selectPractice() {
+      stopPreview(listenPractice);
+      const scale = byId('practice-kind').value === 'scale';
+      byId('practice-scale').hidden = !scale;
+      byId('practice-repertoire').hidden = scale;
+      if (scale) {
+        const mode = byId('practice-mode').value;
+        const degree = Number(byId('practice-degree').value);
+        const { ascending, descending, keySigns } = buildScale(byId('practice-tonic').value, mode, degree);
+        const withFingers = (notes, down) => {
+          const fingers = scaleFingering(notes, down ? scales[mode].down || mode : mode, degree, down);
+          return notes.map((note, index) => ({ ...note, fingers: fingers[index] }));
+        };
+        practiceRows = [
+          { notes: withFingers(ascending, false), keySigns, name: 'Вверх' },
+          { notes: withFingers(descending, true).slice(descentStart(ascending, descending)), keySigns, name: 'Вниз' }
+        ];
+      } else {
+        const piece = byId('practice-piece').value;
+        practiceRows = practicePieces[piece].map((text, index) => {
+          let finger = 0;
+          const notes = parseVoice(text).map((note) => note.pitch
+            ? { ...note, fingers: { right: Number(pieceFingers[piece][index][finger++]) } }
+            : note);
+          return { notes, name: 'Такты ' + (index * 2 + 1) + '–' + (index * 2 + 2) };
+        });
+      }
+      practiceNotes = [];
+      for (const row of practiceRows) {
+        row.start = practiceNotes.length;
+        practiceNotes.push(...row.notes.filter((note) => note.pitch));
+        row.end = practiceNotes.length;
+      }
+      practiceCursor = 0;
+      practiceActive = false;
+      byId('start-practice').textContent = 'Начать';
+      feedback('practice-feedback', '');
+      renderPractice();
+    }
+
+    function checkPracticeNote(midi) {
+      if (!practiceActive) return;
+      const note = practiceNotes[practiceCursor];
+      const expected = noteMidi(note);
+      if (midi !== expected) {
+        feedback('practice-feedback', midi % 12 === expected % 12
+          ? 'Та же нота в другой октаве. Попробуй ещё раз.'
+          : 'Прозвучала ' + midiLabel(midi) + '. Попробуй ещё раз.', true);
+        return;
+      }
+      practiceCursor++;
+      practiceActive = practiceCursor < practiceNotes.length;
+      feedback('practice-feedback', practiceActive ? '' : 'Готово! Все ноты сыграны в нужном порядке.');
+      renderPractice();
+    }
+
+    byId('start-practice').addEventListener('click', () => {
+      stopPreview(listenPractice);
+      practiceCursor = 0;
+      practiceActive = true;
+      fullPiano.open = true;
+      byId('start-practice').textContent = 'Начать заново';
+      feedback('practice-feedback', 'Сыграй первую ноту.');
+      renderPractice();
+    });
+    listenPractice.addEventListener('click', () => {
+      if (practiceRows[0].keySigns !== undefined) {
+        const notes = practiceNotes;
+        togglePreview(listenPractice, notes.length * .32, (time, out) => playScaleNotes(notes, time, out, .32));
+        return;
+      }
+      const beatLength = .68;
+      const rows = practiceRows;
+      const beats = rows.reduce((sum, row) => sum + row.notes.at(-1).beat, 0);
+      togglePreview(listenPractice, beats * beatLength, (time, out) => {
+        let offset = 0;
+        for (const { notes } of rows) {
+          playVoice(notes, time + offset * beatLength, beatLength, out);
+          offset += notes.at(-1).beat;
+        }
+      });
+    });
+    for (const id of ['practice-kind', 'practice-degree', 'practice-piece']) {
+      byId(id).addEventListener('change', selectPractice);
+    }
+    function updatePracticeDegrees() {
+      populateDegrees(byId('practice-degree'), byId('practice-tonic').value, byId('practice-mode').value);
+      selectPractice();
+    }
+    function updatePracticeTonics() {
+      populateTonics(byId('practice-tonic'), byId('practice-mode').value);
+      updatePracticeDegrees();
+    }
+    populateModes(byId('practice-mode'));
+    byId('practice-mode').addEventListener('change', updatePracticeTonics);
+    byId('practice-tonic').addEventListener('change', updatePracticeDegrees);
+    byId('show-fingers').addEventListener('change', renderPractice);
+    byId('practice-hand').addEventListener('change', renderPractice);
+    byId('practice-this-scale').addEventListener('click', () => {
+      byId('practice-kind').value = 'scale';
+      byId('practice-mode').value = byId('mode').value;
+      populateTonics(byId('practice-tonic'), byId('mode').value);
+      byId('practice-tonic').value = byId('tonic').value;
+      populateDegrees(byId('practice-degree'), byId('tonic').value, byId('mode').value);
+      byId('practice-degree').value = byId('scale-degree').value;
+      selectPractice();
+      location.hash = 'playground';
+      byId('playground').scrollIntoView();
+      byId('start-practice').focus({ preventScroll: true });
+    });
+    updatePracticeTonics();
+
+    const intervalNames = ['', 'Малая секунда', 'Большая секунда', 'Малая терция', 'Большая терция',
+      'Чистая кварта', 'Тритон', 'Чистая квинта', 'Малая секста', 'Большая секста',
+      'Малая септима', 'Большая септима', 'Чистая октава'];
+    let earSizes;
+    let earQuestion;
+    function setupEar() {
+      earQuestion = null;
+      byId('repeat-interval').disabled = true;
+      earSizes = byId('interval-set').value === 'basic' ? [3, 4, 7, 12] : intervalNames.slice(1).map((_, index) => index + 1);
+      makeChoices(byId('interval-choices'), earSizes.map((size) => intervalNames[size]), (answer) => {
+        if (!earQuestion) feedback('interval-feedback', 'Сначала нажми «Новый интервал».');
+        else if (earSizes[answer] === earQuestion.size) {
+          feedback('interval-feedback', 'Верно. ' + intervalNames[earQuestion.size] + ' (' + earQuestion.size + ' полут.).');
+        } else feedback('interval-feedback', 'Попробуй спеть оба звука или послушай ещё раз.', true);
+      });
+      feedback('interval-feedback', '');
+    }
+
+    async function playInterval() {
+      const question = earQuestion;
+      const played = await withSound((time, out) => {
+        const high = question.base + question.size;
+        if (question.order === 'together') {
+          tone(question.base, time, .8, out, .1);
+          tone(high, time, .8, out, .1);
+          return;
+        }
+        const [first, second] = question.order === 'down' ? [high, question.base] : [question.base, high];
+        tone(first, time, .42, out);
+        tone(second, time + .55, .66, out);
+      });
+      if (!played && question === earQuestion) feedback('interval-feedback', 'Звук недоступен. Попробуй воспроизвести ещё раз.', true);
+    }
+    byId('interval-set').addEventListener('change', setupEar);
+    byId('interval-order').addEventListener('change', setupEar);
+    byId('new-interval').addEventListener('click', () => {
+      earQuestion = {
+        base: 56 + Math.floor(Math.random() * 9),
+        size: pick(earSizes.filter((size) => size !== earQuestion?.size)),
+        order: byId('interval-order').value
+      };
+      byId('repeat-interval').disabled = false;
+      feedback('interval-feedback', '');
+      playInterval();
+    });
+    byId('repeat-interval').addEventListener('click', playInterval);
+    setupEar();
+
+    const triadAnswers = ['Мажорное', 'Минорное', 'Уменьшённое', 'Увеличенное'];
+    const triadNotes = [[0, 4, 7], [0, 3, 7], [0, 3, 6], [0, 4, 8]];
+    const cadenceAnswers = ['Половинный · остановка на V', 'Автентический · V–I'];
+    let harmonyQuestion;
+
+    function setupHarmonyEar() {
+      harmonyQuestion = null;
+      byId('repeat-harmony-ear').disabled = true;
+      const cadence = byId('harmony-ear-kind').value === 'cadence';
+      const answers = cadence ? cadenceAnswers : triadAnswers;
+      byId('harmony-ear-guide').textContent = cadence
+        ? 'Послушай окончание фразы и определи, куда пришла гармония.'
+        : 'Определи вид трезвучия в основном виде. Три звука прозвучат одновременно.';
+      makeChoices(byId('harmony-ear-choices'), answers, (answer) => {
+        if (!harmonyQuestion) feedback('harmony-ear-feedback', 'Сначала нажми «Новый пример».');
+        else if (answer === harmonyQuestion.answer) feedback('harmony-ear-feedback', 'Верно. ' + answers[answer] + '.');
+        else feedback('harmony-ear-feedback', cadence ? 'Прислушайся, вернулась ли гармония к первому аккорду.'
+          : 'Послушай ещё раз. Попробуй пропеть звуки по порядку от баса.', true);
+      });
+      feedback('harmony-ear-feedback', '');
+    }
+
+    async function playHarmonyQuestion() {
+      const question = harmonyQuestion;
+      const played = await withSound((time, out) => {
+        const chord = (offsets, at, length) => offsets.forEach((offset) => tone(question.root + offset, time + at, length, out, .07));
+        if (!question.cadence) {
+          chord(triadNotes[question.answer], 0, 1.05);
+          return;
+        }
+        const tonic = [0, 12, 16, 19];
+        chord(tonic, 0, .58);
+        chord([5, 12, 17, 21], .65, .58);
+        chord([7, 11, 14, 19], 1.3, question.answer === 0 ? 1.21 : .58);
+        if (question.answer === 1) chord(tonic, 1.95, .56);
+      });
+      if (!played && question === harmonyQuestion) feedback('harmony-ear-feedback', 'Звук недоступен. Попробуй воспроизвести ещё раз.', true);
+    }
+
+    byId('harmony-ear-kind').addEventListener('change', setupHarmonyEar);
+    byId('new-harmony-ear').addEventListener('click', () => {
+      const cadence = byId('harmony-ear-kind').value === 'cadence';
+      const choices = cadence ? cadenceAnswers : triadAnswers;
+      harmonyQuestion = {
+        cadence,
+        root: (cadence ? 45 : 53) + Math.floor(Math.random() * 10),
+        answer: Math.floor(Math.random() * choices.length)
+      };
+      byId('repeat-harmony-ear').disabled = false;
+      feedback('harmony-ear-feedback', '');
+      playHarmonyQuestion();
+    });
+    byId('repeat-harmony-ear').addEventListener('click', playHarmonyQuestion);
+    setupHarmonyEar();
+
+    const rhythmPatterns = {
+      '2/4': {
+        notes: 'G4/s G4/s G4/s G4/s G4/q | G4/e G4/e~ G4/e R/e |',
+        guide: 'Четыре шестнадцатые и четверть | восьмая, две восьмые под лигой и восьмая пауза. Во втором такте начни связанный звук на «и» после «раз». Он продолжается на «два».'
+      },
+      '3/4': {
+        notes: 'G4/e G4/e G4/e G4/e G4/e G4/e | G4/q G4/q G4/q |',
+        guide: 'В первом такте шесть восьмых собраны в три группы по две. Щелчки приходятся на первую, третью и пятую восьмые.'
+      },
+      '4/4': {
+        notes: 'G4/q G4/e G4/e R/q G4/q | G4/dq G4/e G4/h |',
+        guide: 'Четверть, две восьмые, четвертная пауза, четверть | четверть с точкой, восьмая, половинная.'
+      },
+      '6/8': {
+        notes: 'G4/e G4/e G4/e G4/e G4/e G4/e | G4/q G4/e R/e G4/q |',
+        guide: 'В первом такте те же шесть восьмых, что в 3/4. Они собраны в две группы по три. Щелчки приходятся на первую и четвёртую восьмые.'
+      }
+    };
+
+    const rhythmDictations = {
+      '2/4': {
+        notes: 'G4/q G4/e G4/e | R/e G4/e~ G4/q |',
+        guide: 'Четверть, две восьмые | восьмая пауза, восьмая с лигой в четверть.'
+      },
+      '3/4': {
+        notes: 'G4/dq G4/e G4/q | G4/e G4/e R/q G4/q |',
+        guide: 'Четверть с точкой, восьмая, четверть | две восьмые, четвертная пауза, четверть.'
+      },
+      '6/8': {
+        notes: 'G4/e G4/e G4/e G4/dq | R/e G4/e G4/e G4/q G4/e |',
+        guide: 'Три восьмые, четверть с точкой | восьмая пауза, две восьмые, четверть, восьмая.'
+      }
+    };
+
+    function playRhythmPattern(button, pattern, meter, countInOnly = false) {
+      const voice = parseVoice(pattern.notes);
+      const bars = [0, ...voice.filter((note) => note.bar).map((note) => note.beat)];
+      const length = bars.at(-1);
+      const countIn = countInOnly ? bars[1] : 0;
+      const pulseLength = meter === '6/8' ? 1.5 : 1;
+      const beatLength = .6;
+      togglePreview(button, (countIn + length) * beatLength, (time, out) => {
+        for (let pulse = 0; pulse < (countIn || length); pulse += pulseLength) {
+          click(time + pulse * beatLength, bars.includes(pulse), out);
+        }
+        playVoice(voice, time + countIn * beatLength, beatLength, out, .105);
+      });
+    }
+
+    const rhythmButton = byId('play-rhythm');
+    function updateRhythm() {
+      stopPreview(rhythmButton);
+      const meter = byId('meter').value;
+      byId('rhythm-text').textContent = rhythmPatterns[meter].guide;
+      drawScore(byId('rhythm-score'), parseVoice(rhythmPatterns[meter].notes), meter);
+    }
+    byId('meter').addEventListener('change', updateRhythm);
+    rhythmButton.addEventListener('click', () => {
+      const meter = byId('meter').value;
+      playRhythmPattern(rhythmButton, rhythmPatterns[meter], meter);
+    });
+    updateRhythm();
+
+    const rhythmDictationButton = byId('play-rhythm-dictation');
+    function updateRhythmDictation() {
+      stopPreview(rhythmDictationButton);
+      const meter = byId('rhythm-dictation').value;
+      const { notes, guide } = rhythmDictations[meter];
+      drawScore(byId('rhythm-dictation-score'), parseVoice(notes), meter);
+      byId('rhythm-dictation-text').textContent = guide;
+      byId('rhythm-dictation-answer').open = false;
+    }
+    byId('rhythm-dictation').addEventListener('change', updateRhythmDictation);
+    rhythmDictationButton.addEventListener('click', () => {
+      const meter = byId('rhythm-dictation').value;
+      playRhythmPattern(rhythmDictationButton, rhythmDictations[meter], meter, true);
+    });
+    updateRhythmDictation();
+
+    const dictations = [
+      'C4/q D4/q E4/q G4/q | E4/q D4/q C4/h |',
+      'G4/q E4/e F4/e G4/q E4/q | D4/q E4/q D4/q C4/q |',
+      'C4/dq D4/e E4/q G4/q | F4/e E4/e D4/q C4/h |'
+    ].map(parseVoice);
+    const currentDictation = () => dictations[byId('dictation').value];
+    function updateDictation() {
+      const notes = currentDictation();
+      drawScore(byId('dictation-score'), notes, '4/4');
+      byId('dictation-text').textContent = notes.map((note) => note.bar ? '|'
+        : pitchName(note.pitch) + ' (' + durationNames[note.value] + ')').join(' ');
+      byId('dictation-answer').open = false;
+    }
+    byId('dictation').addEventListener('change', updateDictation);
+    byId('play-dictation').addEventListener('click', () => {
+      const notes = currentDictation();
+      withSound((time, out) => {
+        [60, 64, 67, 72].forEach((midi, index) => tone(midi, time + index * .32, .28, out));
+        const countIn = time + 1.52;
+        const beatLength = .65;
+        for (let index = 0; index < 4; index++) click(countIn + index * beatLength, index === 0, out);
+        playVoice(notes, countIn + 4 * beatLength, beatLength, out);
+      });
+    });
+    updateDictation();
+    document.body.classList.add('ready');
+    if (location.hash === '#full-piano') requestAnimationFrame(openFullPianoLink);
+  </script>
+</body>
+</html>
