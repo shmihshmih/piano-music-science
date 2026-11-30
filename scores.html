@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полные ноты · Клавир</title>
+  <style>
+    :root { color-scheme:light; --ink:#182820; --green:#285b47; --paper:#f9faf6; --line:#d4dfd4; --muted:#4f6256; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,sans-serif; }
+    [hidden] { display:none !important; }
+    a { color:var(--green); text-underline-offset:.22em; }
+    :focus-visible { outline:3px solid #718c24; outline-offset:3px; }
+    button, select { min-height:2.65rem; padding:.4rem .7rem; border:1px solid #9db3a3; border-radius:7px; background:white; color:inherit; font:inherit; cursor:pointer; }
+    .shell { width:min(1120px,calc(100% - 32px)); margin-inline:auto; }
+    .masthead { border-bottom:1px solid var(--line); }
+    .masthead .shell { display:flex; flex-wrap:wrap; gap:.45rem 1.2rem; align-items:center; justify-content:space-between; min-height:3.75rem; padding-block:.5rem; }
+    .brand { color:var(--ink); font:700 1.45rem Georgia,serif; text-decoration:none; }
+    header.work { padding-block:1.55rem 1rem; }
+    h1 { margin:0; font:500 clamp(2rem,5vw,3.35rem)/1.08 Georgia,serif; }
+    .work p { margin:.3rem 0 0; color:var(--muted); }
+    .work .composer { margin:0 0 .35rem; color:var(--green); font-weight:650; }
+    .controls, .movements { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+    .controls { margin-top:1rem; }
+    .controls select { margin-left:.3rem; }
+    .player { position:sticky; top:0; z-index:1; padding:.65rem .85rem; border:1px solid var(--line); border-radius:9px; background:#eef3eb; }
+    .player audio { display:block; width:100%; height:42px; }
+    .movements { margin-top:.5rem; }
+    .movements button { min-height:2.15rem; font-size:.9rem; }
+    .sheet { margin:1rem 0; padding:clamp(.3rem,1.5vw,1rem); overflow:auto; border:1px solid var(--line); border-radius:9px; background:#e6eee3; }
+    .pages { display:grid; gap:1rem; width:var(--zoom,100%); }
+    .pages img { display:block; width:100%; height:auto; scroll-margin-top:7.5rem; background:white; }
+    .credits { margin-block:1rem 2rem; color:var(--muted); font-size:.92rem; }
+    .credits p { margin:.35rem 0; }
+    .error { margin:1rem 0; }
+    @page { margin:10mm; }
+    @media print {
+      body, .sheet { background:white; }
+      .shell { width:100%; }
+      .masthead, .work, .player, .credits { display:none; }
+      .sheet { margin:0; padding:0; border:0; overflow:visible; }
+      .pages { display:block; width:100%; }
+      .pages img { max-height:255mm; object-fit:contain; break-inside:avoid; break-after:page; }
+      .pages img:last-child { break-after:auto; }
+    }
+  </style>
+  <script src="scores.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="index.html">♪ Клавир</a>
+      <a id="back" href="index.html#repertoire">К разбору пьес</a>
+    </div>
+  </header>
+  <main class="shell">
+    <noscript><p>Включи JavaScript для просмотра нот в Клавире. Ссылки на PDF есть в <a href="index.html#repertoire">разделе «Классика»</a>.</p></noscript>
+    <p id="missing" class="error" hidden>Произведение не найдено. <a href="index.html#repertoire">Выбрать пьесу из списка</a>.</p>
+    <article id="work" hidden>
+      <header class="work">
+        <p class="composer" id="composer"></p>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+        <div class="controls">
+          <label>Масштаб <select id="zoom" aria-controls="sheet">
+            <option value="100%">По ширине</option>
+            <option value="125%">125%</option>
+            <option value="150%">150%</option>
+            <option value="200%">200%</option>
+          </select></label>
+          <label id="page-control" hidden>Перейти к странице <select id="page-choice" aria-controls="sheet"></select></label>
+          <button type="button" id="print">Печать / PDF</button>
+          <a id="source-pdf">Открыть полные ноты в источнике</a>
+        </div>
+      </header>
+      <section class="player" aria-label="Прослушивание целиком">
+        <audio id="audio" controls preload="metadata" aria-label="Прослушать произведение целиком"></audio>
+        <div class="movements" id="movements" hidden></div>
+        <p id="audio-error" class="error" role="status" hidden>Аудио недоступно. Проверь, что папка assets сохранена рядом с пособием.</p>
+      </section>
+      <p id="score-error" class="error" role="status" hidden>Не удалось загрузить страницу. Полная партитура доступна по ссылке на источник.</p>
+      <section class="sheet" id="sheet" tabindex="0" aria-label="Полная партитура">
+        <div class="pages" id="pages"></div>
+      </section>
+      <footer class="credits">
+        <p id="edition"></p>
+        <p>Аудио создано из MIDI со звуком <a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">FreePats Upright Piano KW</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
