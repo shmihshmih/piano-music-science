@@ -1,0 +1,65 @@
+.reference-page { padding-bottom: 3rem; }
+.reference-page :is(section[id], .reference-group) { scroll-margin-top: 1rem; }
+.reference-jumps { display: flex; flex-wrap: wrap; gap: .45rem .7rem; margin-top: 1.1rem; }
+.reference-jumps a {
+  color: var(--ink); background: var(--field); border: 1px solid var(--line);
+  text-decoration: none; padding: .35rem .7rem; border-radius: 6px; font-size: .88rem;
+}
+.reference-jumps a:hover { color: var(--accent); border-color: #667653; }
+.reference-routing {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: clamp(.85rem, 2.5vw, 1.65rem);
+}
+.reference-routing h2, .reference-heading h2 {
+  font-size: clamp(1.48rem, 3.2vw, 2.2rem); line-height: 1.16; letter-spacing: -.035em;
+}
+.routing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin-block: .9rem; }
+.routing-grid > div { background: var(--field); border-radius: 7px; padding: .65rem .75rem; }
+.routing-grid dt { color: var(--accent); font-weight: 700; }
+.routing-grid dd { margin: .2rem 0 0; color: var(--muted); font-size: .84rem; }
+.reference-routing > p { color: var(--muted); font-size: .86rem; }
+.reference-routing > p + p { margin-top: .55rem; }
+
+.reference-section { margin-top: 2rem; padding-top: 1.45rem; border-top: 1px solid var(--line); }
+.reference-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .8rem 1.4rem; }
+.reference-heading p { max-width: 65ch; color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+.reference-controls { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem .65rem; }
+.reference-controls label { display: grid; gap: .22rem; color: var(--muted); font-size: .78rem; }
+.reference-controls :is(input, select) {
+  background: var(--field); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 7px; min-height: 40px; padding: .35rem .6rem; font-size: .88rem; max-width: 100%;
+}
+.reference-controls input::placeholder { color: var(--muted); }
+.reference-count { color: var(--accent); font-size: .78rem; min-width: 5.65rem; padding-bottom: .5rem; }
+.reference-source { color: var(--muted); font-size: .81rem; margin-top: 1.15rem; }
+.reference-group { margin-top: 1.3rem; }
+.reference-group h3 { font-size: 1.12rem; margin-bottom: .52rem; }
+.reference-group > p { color: var(--muted); font-size: .86rem; margin-bottom: .55rem; }
+.fx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .62rem; }
+.fx-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .65rem .8rem; }
+.fx-card h4 { margin: 0 0 .23rem; color: var(--accent); font-size: .98rem; }
+.fx-card > p { margin-bottom: .28rem; color: var(--muted); font-size: .86rem; }
+.fx-card > p:last-child { margin-bottom: 0; }
+.fx-card strong { color: var(--ink); }
+.shortcut-list { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.shortcut-row { display: grid; grid-template-columns: minmax(11rem, 27%) minmax(0, 1fr); gap: .3rem 1.25rem; padding: .58rem .8rem; align-items: baseline; }
+.shortcut-row + .shortcut-row { border-top: 1px solid var(--line); }
+.shortcut-row dt { font: .85rem/1.65 ui-monospace, Consolas, monospace; }
+.shortcut-row dd { margin: 0; font-size: .9rem; color: var(--muted); }
+.shortcut-row dd strong { color: var(--ink); }
+.shortcut-row .mode-note { display: block; font-size: .78rem; color: var(--accent); }
+.reference-page kbd {
+  display: inline-block; background: var(--field); color: var(--accent); border-radius: 3px;
+  padding: .03rem .25rem; font: .82em/1.5 ui-monospace, Consolas, monospace; white-space: nowrap;
+}
+.shortcut-row kbd { font-size: .88em; }
+
+@media (max-width: 980px) {
+  .routing-grid, .fx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .reference-controls { width: 100%; }
+  .reference-controls label { width: 100%; }
+  .reference-count { padding-bottom: 0; }
+  .routing-grid, .fx-cards, .shortcut-row { grid-template-columns: minmax(0, 1fr); }
+}

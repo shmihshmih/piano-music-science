@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эффекты и шорткаты SP-404MKII</title>
+  <link rel="stylesheet" href="beats.css">
+  <link rel="stylesheet" href="sp404.css">
+  <script defer src="sp404.js"></script>
+</head>
+<body>
+  <a class="skip" href="#effects">К эффектам</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="home" href="index.html">← К учебнику</a>
+      <nav class="tool-tabs" aria-label="Биты и сэмплер">
+        <a href="beats.html">Паттерны</a>
+        <a href="sp404.html" aria-current="page">SP-404MKII</a>
+      </nav>
+      <a href="#shortcuts">К шорткатам</a>
+    </div>
+  </header>
+
+  <main class="shell reference-page">
+    <header class="page-heading">
+      <h1>Справочник SP-404MKII</h1>
+      <nav class="reference-jumps" aria-label="Разделы справочника">
+        <a href="#routing">Шины и входы</a>
+        <a href="#effects">Эффекты</a>
+        <a href="#shortcuts">Шорткаты</a>
+      </nav>
+    </header>
+
+    <section class="reference-routing" id="routing" aria-labelledby="routing-title">
+      <h2 id="routing-title">Куда направить звук</h2>
+      <dl class="routing-grid">
+        <div><dt>BUS 1 и BUS 2</dt><dd>Эффект на выбранных пэдах. Через <kbd>BUS FX</kbd> выбери шину, затем удерживай <kbd>REMAIN</kbd> и нажми пэд, чтобы переключить маршрутизацию.</dd></div>
+        <div><dt>BUS 3 и BUS 4</dt><dd>Обработка общего выхода после первых двух шин. Здесь удобно слегка сжать микс компрессором или сохранить цепочку в FAVORITE.</dd></div>
+        <div><dt>INPUT FX</dt><dd>Обработка сигнала со входа. Удерживай <kbd>SHIFT</kbd> и нажми <kbd>EXT SOURCE</kbd>, затем нажми <kbd>VALUE</kbd>, чтобы открыть меню с пунктом EFX Type.</dd></div>
+        <div><dt>DRY</dt><dd>Сигнал обходит BUS 1 и BUS 2. Чтобы он прошёл через мастер-эффекты, открой EFX SETTING → OTHER и установи DRY Routing на BUS 3.</dd></div>
+      </dl>
+      <p>В режиме <strong>TYPE A</strong> BUS 1 идёт последовательно в BUS 2. В <strong>TYPE B</strong> обе шины идут параллельно, например для обработки мелодии и барабанов отдельно. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7954343578531723.html">Маршрутизация шин в руководстве Roland</a></p>
+      <p>Чтобы бас приглушался на ударах бочки, в TYPE B отправь бочку на BUS 1, бас на BUS 2. Открой EFX SETTING через <kbd>SHIFT</kbd> + <kbd>PAD 16</kbd> и поверни <kbd>CTRL 3</kbd> до SIDE CHAIN. Выбери BUS 1 как SOURCE и BUS 2 как TARGET. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/564410379565838475.html">Настройка SIDE CHAIN</a></p>
+    </section>
+
+    <section class="reference-section" id="effects" aria-labelledby="effects-title" data-lookup>
+      <header class="reference-heading">
+        <div>
+          <h2 id="effects-title">Эффекты</h2>
+          <p>Удерживай <kbd>MFX</kbd> и поверни <kbd>VALUE</kbd> или <kbd>CTRL 3</kbd>, чтобы выбрать эффект. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7900737178465675.html">Выбор MFX</a></p>
+        </div>
+        <div class="reference-controls" data-controls hidden>
+          <label for="effect-search">Найти эффект
+            <input id="effect-search" type="search" placeholder="Винил или Delay" autocomplete="off" data-search>
+          </label>
+          <label for="effect-category">Категория
+            <select id="effect-category" data-category-select><option value="">Все категории</option></select>
+          </label>
+          <span class="reference-count" data-count role="status"></span>
+        </div>
+      </header>
+      <p class="notice" data-empty hidden>Подходящих эффектов нет. Попробуй другое название или категорию.</p>
+
+      <section class="reference-group" id="fx-filters" aria-labelledby="fx-filters-title">
+        <h3 id="fx-filters-title">Фильтры и динамика</h3>
+        <div class="fx-cards">
+          <article class="fx-card" data-entry data-aliases="фильтр драйв">
+            <h4>Filter+Drive</h4>
+            <p>Срезает верхние частоты, подчёркивает область среза и добавляет перегруз.</p>
+            <p><strong>Когда использовать.</strong> Приглуши соул-сэмпл во вступлении и постепенно открывай фильтр перед вступлением барабанов.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="фильтр свип lpf hpf bpf">
+            <h4>Super Filter</h4>
+            <p>Резко срезает частоты выше, ниже или по обе стороны от выбранной области. Срез можно двигать циклически.</p>
+            <p><strong>Когда использовать.</strong> Поверни CUTOFF с фильтром HPF перед дропом, чтобы постепенно убрать низ.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="изолятор эквалайзер dj eq">
+            <h4>Isolator</h4>
+            <p>Позволяет сильно приглушить или поднять низ, середину и верх независимо.</p>
+            <p><strong>Когда использовать.</strong> Убери низ у уходящего лупа перед тем, как пустить бочку и бас нового.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="эквалайзер eq">
+            <h4>Equalizer</h4>
+            <p>Регулирует уровень низких, средних и высоких частот.</p>
+            <p><strong>Когда использовать.</strong> Освободи место под бас: чуть убери низ у фортепиано или гитарного сэмпла.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="автовах квакушка вау">
+            <h4>Wah</h4>
+            <p>Циклически двигает фильтр, создавая характерный звук «вау».</p>
+            <p><strong>Когда использовать.</strong> Поставь на короткие гитарные аккорды в фанке и синхронизируй движение с темпом.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="sideband filter боковые полосы">
+            <h4>SBF</h4>
+            <p>Выделяет несколько узких участков спектра, придавая звуку металлический оттенок.</p>
+            <p><strong>Когда использовать.</strong> Обработай шумовой сэмпл или снейр, чтобы получить необычную перкуссию.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="компрессор динамика glue">
+            <h4>Compressor</h4>
+            <p>Ослабляет громкие пики и помогает выровнять уровень.</p>
+            <p><strong>Когда использовать.</strong> Слегка сожми барабанную шину, чтобы тихие удары лучше читались рядом с бочкой.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reference-group" id="fx-space" aria-labelledby="fx-space-title">
+        <h3 id="fx-space-title">Эхо и пространство</h3>
+        <div class="fx-cards">
+          <article class="fx-card" data-entry data-aliases="делей дилей эхо темп">
+            <h4>Sync Delay</h4>
+            <p>Повторяет сигнал с интервалом, который можно привязать к BPM.</p>
+            <p><strong>Когда использовать.</strong> Добавь повторы на восьмых к вокальному чопу, чтобы заполнить паузу в хаус-лупе.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="ленточное эхо space echo">
+            <h4>Tape Echo</h4>
+            <p>Имитирует ленточное эхо Roland RE-201 с несколькими головками и дрожанием высоты повторов.</p>
+            <p><strong>Когда использовать.</strong> Отправь в эхо один удар снейра или короткий аккорд для дабового хвоста.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="time control delay делей плавное время">
+            <h4>TimeCtrlDly</h4>
+            <p>Меняет длительность задержки во время звучания. При движении TIME повторы изгибаются по высоте.</p>
+            <p><strong>Когда использовать.</strong> Поверни TIME на затухающем вокале в конце фразы для эффекта протяжки.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="kodama эхо стерео">
+            <h4>Ko-Da-Ma</h4>
+            <p>Создаёт ритмическое эхо с реверберацией. В режиме PAN повторы расходятся по сторонам.</p>
+            <p><strong>Когда использовать.</strong> Заполни паузу после вокальной фразы, оставив в центре место для бочки и баса.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="sp404sx делей дилей эхо">
+            <h4>SX Delay</h4>
+            <p>Воспроизводит задержку SP-404SX. BALANCE задаёт соотношение исходного звука и эха.</p>
+            <p><strong>Когда использовать.</strong> Подмешай короткий повтор клавиш или перкуссии в сухой хип-хоп луп.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="клауд делей ambient эмбиент облако">
+            <h4>Cloud Delay</h4>
+            <p>Наслаивает задержку, смещение высоты и реверберацию.</p>
+            <p><strong>Когда использовать.</strong> Растяни отдельную ноту или аккорд в фон для вступления.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="zanzou эхо хвост стерео">
+            <h4>Zan-Zou</h4>
+            <p>Создаёт шлейф на стереоматериале, обрабатывая разницу между каналами.</p>
+            <p><strong>Когда использовать.</strong> Попробуй на широком синтезаторном пэде в конце брейка.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="ревер реверб реверберация комната">
+            <h4>Reverb</h4>
+            <p>Имитирует отражения звука в пространстве и даёт хвост после удара.</p>
+            <p><strong>Когда использовать.</strong> Добавь короткий хвост снейру для объёма или длинный отдельному вокальному чопу.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="sp404sx ревер реверберация">
+            <h4>SX Reverb</h4>
+            <p>Воспроизводит реверберацию SP-404SX с регулировкой времени и баланса.</p>
+            <p><strong>Когда использовать.</strong> Слегка подмешай к порезанным аккордам, чтобы сгладить резкие окончания сэмплов.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reference-group" id="fx-texture" aria-labelledby="fx-texture-title">
+        <h3 id="fx-texture-title">Винил, кассета и перегруз</h3>
+        <div class="fx-cards">
+          <article class="fx-card" data-entry data-aliases="винил vinyl винилсим sp303 lofi лоу фай">
+            <h4>303 VinylSim</h4>
+            <p>Имитирует Vinyl Simulator SP-303. У него есть компрессия, шум и дрожание высоты.</p>
+            <p><strong>Когда использовать.</strong> Добавь немного COMP и WOW FLUT на соул-сэмпл для винтажного бум-бэпа.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="винил vinyl винилсим sp404sx lofi лоу фай">
+            <h4>404 VinylSim</h4>
+            <p>Имитирует Vinyl Simulator SP-404SX. FREQUENCY меняет частотный характер, а NOISE и WOW FLUT добавляют шум и дрожание высоты.</p>
+            <p><strong>Когда использовать.</strong> Приглуши яркие клавиши и подмешай шум для лоу-фай лупа.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="кассета кассетник лента tape">
+            <h4>Cassette Sim</h4>
+            <p>Имитирует износ кассеты, шипение и нестабильность высоты.</p>
+            <p><strong>Когда использовать.</strong> Добавь лёгкое покачивание высоты на аккорды Rhodes или гитарный луп.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="lofi low fi лоуфай лоу фай">
+            <h4>Lo-fi</h4>
+            <p>Огрубляет тембр по выбранному типу и позволяет дополнительно его отфильтровать.</p>
+            <p><strong>Когда использовать.</strong> Сделай чистый синтезаторный аккорд похожим на сэмпл со старого носителя.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="warm saturator сатурация сатуратор">
+            <h4>WrmSaturator</h4>
+            <p>Добавляет гармоники за счёт перегруза и позволяет скорректировать низ и верх.</p>
+            <p><strong>Когда использовать.</strong> Подними DRIVE понемногу на басе, чтобы его лучше было слышно на маленькой колонке.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="крашер биткраш bitcrusher">
+            <h4>Crusher</h4>
+            <p>Снижает частоту дискретизации, давая грубый цифровой звук.</p>
+            <p><strong>Когда использовать.</strong> Преврати чистый хэт или перкуссию в звонкий, зернистый акцент.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="овердрайв перегруз">
+            <h4>Overdrive</h4>
+            <p>Даёт мягкое искажение при перегрузе сигнала.</p>
+            <p><strong>Когда использовать.</strong> Добавь немного шероховатости партии баса или сухой гитаре.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="дисторшн искажение перегруз">
+            <h4>Distortion</h4>
+            <p>Сильнее искажает форму сигнала и добавляет жёсткие гармоники.</p>
+            <p><strong>Когда использовать.</strong> Попробуй на отдельном басовом слое или снейре для индустриального звучания.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reference-group" id="fx-motion" aria-labelledby="fx-motion-title">
+        <h3 id="fx-motion-title">Движение и высота</h3>
+        <div class="fx-cards">
+          <article class="fx-card" data-entry data-aliases="хорус ширина">
+            <h4>Chorus</h4>
+            <p>Смешивает сигнал с копиями, которые слегка меняют высоту и задержку.</p>
+            <p><strong>Когда использовать.</strong> Расширь монофоническую гитару или сухие клавиши.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="juno хорус аналоговый стерео">
+            <h4>JUNO Chorus</h4>
+            <p>Воссоздаёт характер стереохоруса синтезатора Roland JUNO.</p>
+            <p><strong>Когда использовать.</strong> Добавь ширины длинным синтезаторным аккордам в синтвейве.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="флэнжер флэнгер реактивный">
+            <h4>Flanger</h4>
+            <p>Подмешивает копию с очень короткой меняющейся задержкой и создаёт металлический свип.</p>
+            <p><strong>Когда использовать.</strong> Проведи эффект по хэтам или брейку на последних долях перед переходом.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="фэйзер фейзер фазер">
+            <h4>Phaser</h4>
+            <p>Создаёт движущиеся провалы в спектре за счёт фазового сдвига.</p>
+            <p><strong>Когда использовать.</strong> Поставь на электрическое пианино или гитару для плавного движения в фанке.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="тремоло панорама автопан auto pan">
+            <h4>Tremolo/Pan</h4>
+            <p>Циклически меняет громкость или перемещает звук между левым и правым каналами.</p>
+            <p><strong>Когда использовать.</strong> Поставь PAN на клавиши, чтобы добавить движение по краям микса.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="резонатор тон аккорд">
+            <h4>Resonator</h4>
+            <p>Добавляет до шести настроенных резонансов, которые придают звуку тональный оттенок.</p>
+            <p><strong>Когда использовать.</strong> Подстрой перкуссионный щелчок или шум под тональность бита.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="hyper reso гиперрезонатор">
+            <h4>Hyper-Reso</h4>
+            <p>Выделяет резонансы с привязкой к выбранной ноте и ладу.</p>
+            <p><strong>Когда использовать.</strong> Преврати короткий удар или шум в тональный акцент под бас.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="ring modulation кольцевой модулятор">
+            <h4>Ring Mod</h4>
+            <p>Умножает сигнал на колебание и даёт новые металлические обертоны.</p>
+            <p><strong>Когда использовать.</strong> Обработай один снейр или вокальный слог для перехода в электро.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="hadou волна модуляция">
+            <h4>Ha-Dou</h4>
+            <p>Превращает исходный звук в колышущийся тон с регулируемой модуляцией.</p>
+            <p><strong>Когда использовать.</strong> Сделай из одиночной ноты мягкую подложку для эмбиентного вступления.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="pitch shifter питч шифт транспозиция">
+            <h4>Chromatic PS</h4>
+            <p>Добавляет до двух голосов со сдвигом на заданное число полутонов.</p>
+            <p><strong>Когда использовать.</strong> Сделай из одной ноты сэмпла октавный слой или подстрой её под тональность бита.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reference-group" id="fx-transitions" aria-labelledby="fx-transitions-title">
+        <h3 id="fx-transitions-title">Перебивки и переходы</h3>
+        <div class="fx-cards">
+          <article class="fx-card" data-entry data-aliases="лупер повтор stutter глитч">
+            <h4>DJFX Looper</h4>
+            <p>Зацикливает короткий фрагмент на ходу. Скорость повтора можно менять вплоть до обратного хода.</p>
+            <p><strong>Когда использовать.</strong> Сделай дробь из последнего удара снейра перед сменой паттерна.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="лупер делей перебивка stutter">
+            <h4>DJFX Delay</h4>
+            <p>Совмещает зацикливание с управляемой задержкой. Эхо включается вместе с LOOP SW.</p>
+            <p><strong>Когда использовать.</strong> Подержи короткий ритмический повтор с эхом в конце такта.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="скаттер глитч glitch перестановка">
+            <h4>Scatter</h4>
+            <p>Перестраивает фрагменты звука по ритмическому шаблону.</p>
+            <p><strong>Когда использовать.</strong> Включи на одну долю брейкбита, чтобы получить неровную перебивку.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="падение питча замедление">
+            <h4>Downer</h4>
+            <p>Циклически замедляет звук. Параметр PITCH позволяет сохранить исходную высоту.</p>
+            <p><strong>Когда использовать.</strong> Пусти короткое падение баса перед паузой в драм-н-бейсе.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="toguro циклическое изменение скорости">
+            <h4>To-Gu-Ro</h4>
+            <p>Циклически меняет скорость воспроизведения, громкость и фильтрацию.</p>
+            <p><strong>Когда использовать.</strong> Используй на последнем такте синтезаторного лупа для ритмического раскачивания.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="tape stop стоп торможение пластинка">
+            <h4>Stopper</h4>
+            <p>Замедляет звук до остановки, как при выключении проигрывателя.</p>
+            <p><strong>Когда использовать.</strong> Поставь в конец куплета перед паузой или дропом.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="слайсер ритмическая нарезка gate">
+            <h4>Slicer</h4>
+            <p>Прерывает звук по заданному ритмическому рисунку.</p>
+            <p><strong>Когда использовать.</strong> Преврати протяжный аккорд в пульсирующий рисунок для хауса.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="backspin обратная прокрутка винил">
+            <h4>Back Spin</h4>
+            <p>Прокручивает недавний звук назад, имитируя резкий поворот пластинки.</p>
+            <p><strong>Когда использовать.</strong> Коротко включи перед запуском следующего паттерна или в конце сета.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="reference-group" id="fx-input" aria-labelledby="fx-input-title">
+        <h3 id="fx-input-title">Только INPUT FX</h3>
+        <div class="fx-cards">
+          <article class="fx-card" data-entry data-aliases="автотюн автопитч коррекция высоты вокал">
+            <h4>Auto Pitch</h4>
+            <p>Корректирует высоту входного голоса по выбранной тональности и позволяет менять форманты.</p>
+            <p><strong>Когда использовать.</strong> Запиши вокальный сэмпл с выраженной коррекцией. Подними AT PITCH, чтобы усилить её.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="вокодер робот вокал">
+            <h4>Vocoder</h4>
+            <p>Переносит артикуляцию голоса на синтезированный тон.</p>
+            <p><strong>Когда использовать.</strong> Запиши роботизированную фразу для электро или синтвейва.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="гармония дабл вокал бэк вокал">
+            <h4>Harmony</h4>
+            <p>Добавляет к входному голосу транспонированные голоса.</p>
+            <p><strong>Когда использовать.</strong> Сделай бэк-вокал или гармонический ответ на основной вокальный чоп.</p>
+          </article>
+          <article class="fx-card" data-entry data-aliases="guitar гитара усилитель ампсим">
+            <h4>Gt Amp Sim</h4>
+            <p>Имитирует гитарный усилитель для сигнала со входа.</p>
+            <p><strong>Когда использовать.</strong> Подключи гитару и запиши рифф с нужным характером усилителя сразу в пэд.</p>
+          </article>
+        </div>
+      </section>
+
+      <p class="reference-source">Названия и параметры сверены с руководством версии 5.50. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7973569178547851.html">Список эффектов Roland</a> · <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7904935578470283.html">INPUT FX</a></p>
+    </section>
+
+    <section class="reference-section" id="shortcuts" aria-labelledby="shortcuts-title" data-lookup>
+      <header class="reference-heading">
+        <div>
+          <h2 id="shortcuts-title">Словарь шорткатов</h2>
+          <p>Если кнопки соединены знаком «+», удерживай первые и нажми последнюю. Ручку поверни, если это указано в описании. Стрелка показывает порядок действий.</p>
+        </div>
+        <div class="reference-controls" data-controls hidden>
+          <label for="shortcut-search">Найти команду
+            <input id="shortcut-search" type="search" placeholder="TR-REC или SHIFT 9" autocomplete="off" data-search>
+          </label>
+          <label for="shortcut-category">Задача
+            <select id="shortcut-category" data-category-select><option value="">Все задачи</option></select>
+          </label>
+          <span class="reference-count" data-count role="status"></span>
+        </div>
+      </header>
+      <p class="notice" data-empty hidden>Подходящих команд нет. Попробуй название кнопки или функции.</p>
+
+      <section class="reference-group" id="keys-record" aria-labelledby="keys-record-title">
+        <h3 id="keys-record-title">Запись и нарезка</h3>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="input setting микрофон гитара эффекты входа">
+            <dt><kbd>SHIFT</kbd> + <kbd>EXT SOURCE</kbd></dt>
+            <dd><strong>Настройки входа</strong><p>Открывает INPUT SETTING. Нажми VALUE, чтобы перейти к INPUT FX.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="sbs looper буфер лупер">
+            <dt><kbd>SHIFT</kbd> + <kbd>VALUE</kbd></dt>
+            <dd><strong>Назначение MARK</strong><p>Переключает функцию кнопки MARK между Skip Back и Looper.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="skip back sbs буфер">
+            <dt><kbd>MARK</kbd> → <kbd>REC</kbd> → <kbd>свободный пэд</kbd></dt>
+            <dd><strong>Сохранить сыгранное задним числом</strong><p>Достаёт последние звуки из буфера Skip Back и сохраняет их в пэд.</p><span class="mode-note">MARK в режиме SBS, в буфере есть звук</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="chop чоп нарезать">
+            <dt><kbd>SHIFT</kbd> + <kbd>START/END</kbd></dt>
+            <dd><strong>Нарезка по маркерам</strong><p>Открывает CHOP для выбранного сэмпла. Фрагменты можно разложить по отдельным пэдам.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="sample merge склеить слой">
+            <dt><kbd>SHIFT</kbd> + <kbd>RESAMPLE</kbd></dt>
+            <dd><strong>Объединить сэмплы</strong><p>Открывает SAMPLE MERGE для объединения сэмплов в один.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="sound generator синус noise">
+            <dt><kbd>SHIFT</kbd> + <kbd>RECORD SETTING</kbd></dt>
+            <dd><strong>Генератор звука</strong><p>Открывает SOUND GENERATOR MODE. Можно начать с синусоиды или шума и записать результат в пэд.</p></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="reference-group" id="keys-pads" aria-labelledby="keys-pads-title">
+        <h3 id="keys-pads-title">Сэмплы и пэды</h3>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="chromatic питч ноты транспозиция">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 4</kbd></dt>
+            <dd><strong>Хроматический режим</strong><p>Позволяет сыграть один сэмпл на пэдах с разной высотой.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="fixed velocity громкость">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 1</kbd></dt>
+            <dd><strong>Фиксированная сила удара</strong><p>Включает фиксированное velocity 127.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="16 velocity динамика">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 2</kbd></dt>
+            <dd><strong>16 уровней силы удара</strong><p>Раскладывает один сэмпл по пэдам с разной силой удара.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad select silent тихий выбор">
+            <dt><kbd>VALUE</kbd> + <kbd>пэд</kbd></dt>
+            <dd><strong>Выбрать пэд без запуска</strong><p>Выбирает сэмпл без звука. При включённом PATTERN SELECT так же выбирается паттерн.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="attack hold release ADSR">
+            <dt><kbd>SHIFT</kbd> + <kbd>PITCH/SPEED</kbd></dt>
+            <dd><strong>Огибающая громкости</strong><p>Открывает ENVELOPE с настройками атаки, удержания и затухания.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="one shot ваншот">
+            <dt><kbd>VALUE</kbd> + <kbd>GATE</kbd></dt>
+            <dd><strong>Воспроизвести сэмпл целиком</strong><p>Переключает One-shot для выбранного пэда.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="ping pong зацикливание">
+            <dt><kbd>SHIFT</kbd> + <kbd>LOOP</kbd></dt>
+            <dd><strong>Петля вперёд и назад</strong><p>Включает Ping-Pong Loop для выбранного сэмпла.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="bank gate удержание">
+            <dt><kbd>SHIFT</kbd> + <kbd>GATE</kbd></dt>
+            <dd><strong>GATE для всего банка</strong><p>Включает или выключает GATE у всех сэмплов банка.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="темп sync растяжение">
+            <dt><kbd>SHIFT</kbd> + <kbd>BPM SYNC</kbd></dt>
+            <dd><strong>Синхронизация всего банка</strong><p>Включает или выключает BPM SYNC у всех сэмплов банка.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad link слои layer">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 7</kbd></dt>
+            <dd><strong>Запуск нескольких пэдов вместе</strong><p>Открывает PAD LINK. Пэды одной группы запускаются от нажатия любого из них.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="mute group choke хет хэт">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 8</kbd></dt>
+            <dd><strong>Пэды, которые заглушают друг друга</strong><p>Открывает MUTE GROUP. Удобно, чтобы закрытый хэт обрывал открытый.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="exchange swap обмен">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 5</kbd></dt>
+            <dd><strong>Поменять пэды местами</strong><p>Открывает EXCHANGE для обмена содержимым двух пэдов с сэмплами или паттернами.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="init param reset">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 6</kbd></dt>
+            <dd><strong>Сброс настроек сэмпла</strong><p>Открывает INIT PARAM для выбранного пэда.</p></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="reference-group" id="keys-patterns" aria-labelledby="keys-patterns-title">
+        <h3 id="keys-patterns-title">Паттерны и TR-REC</h3>
+        <p>Для нового паттерна нажми <kbd>PATTERN SELECT</kbd> → <kbd>REC</kbd> → свободный пэд. На экране подготовки переключись на TR-REC кнопкой <kbd>REMAIN</kbd> и нажми <kbd>REC</kbd>. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7921805978489483.html">Запись в TR-REC</a></p>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="metronome click">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 9</kbd></dt>
+            <dd><strong>Метроном</strong><p>Включает или выключает щелчок записи.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="count in счет">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 10</kbd></dt>
+            <dd><strong>Отсчёт перед записью</strong><p>Настраивает COUNT-IN перед сэмплированием или записью паттерна.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="tap tempo тап">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 11</kbd></dt>
+            <dd><strong>Настучать темп</strong><p>Нажимай пэд в долю, чтобы задать BPM.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="tr rec пошаговый секвенсор">
+            <dt><kbd>SHIFT</kbd> + <kbd>REC</kbd></dt>
+            <dd><strong>Перейти к пошаговой записи</strong><p>Открывает TR-REC для играющего паттерна.</p><span class="mode-note">При воспроизведении паттерна</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="undo отмена">
+            <dt><kbd>SHIFT</kbd> + <kbd>PATTERN SELECT</kbd></dt>
+            <dd><strong>Отменить последний ввод</strong><p>Отменяет только что записанные ноты.</p><span class="mode-note">Во время записи паттерна</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad sample select">
+            <dt><kbd>SUB PAD</kbd> + <kbd>пэд</kbd></dt>
+            <dd><strong>Выбрать звук для шагов</strong><p>Выбирает бочку, хэт или другой сэмпл для ввода в шаги.</p><span class="mode-note">В TR-REC</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad silent select">
+            <dt><kbd>VALUE</kbd> + <kbd>SUB PAD</kbd> + <kbd>пэд</kbd></dt>
+            <dd><strong>Выбрать звук для шагов тихо</strong><p>Выбирает сэмпл без воспроизведения.</p><span class="mode-note">В TR-REC</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="bpm tempo">
+            <dt><kbd>SHIFT</kbd> + <kbd>CTRL 1</kbd></dt>
+            <dd><strong>Темп паттерна</strong><p>Поверни CTRL 1, чтобы изменить BPM.</p><span class="mode-note">В TR-REC при вводе шагов</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="shuffle swing свинг размер time signature">
+            <dt><kbd>SHIFT</kbd> + <kbd>CTRL 2</kbd></dt>
+            <dd><strong>Шаффл паттерна</strong><p>Поверни CTRL 2, чтобы сдвинуть слабые доли. На экране подготовки до записи эта же комбинация задаёт размер.</p><span class="mode-note">В TR-REC при вводе шагов</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="start substep timing сдвиг тайминг">
+            <dt><kbd>SHIFT</kbd> + <kbd>CTRL 3</kbd></dt>
+            <dd><strong>Сдвиг начала звука на шаге</strong><p>Поверни CTRL 3, чтобы изменить START. При значении, отличном от 0%, SUBSTEP недоступен.</p><span class="mode-note">В TR-REC при вводе шагов</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="delete clear удалить шаги">
+            <dt><kbd>DEL</kbd> + <kbd>A/F</kbd></dt>
+            <dd><strong>Очистить такт выбранного пэда</strong><p>Удаляет записанные шаги выбранного звука в текущем такте.</p><span class="mode-note">В TR-REC</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="delete clear удалить такт">
+            <dt><kbd>DEL</kbd> + <kbd>B/G</kbd></dt>
+            <dd><strong>Очистить такт всех пэдов</strong><p>Удаляет шаги всех звуков в текущем такте.</p><span class="mode-note">В TR-REC</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="motion automation автоматизация">
+            <dt><kbd>ROLL</kbd> + <kbd>CTRL 1–3</kbd></dt>
+            <dd><strong>Записать движение ручки в шаги</strong><p>Удерживай ROLL и поверни нужную ручку, чтобы записать её движение в шаги.</p><span class="mode-note">В TR-REC, режим TRIG</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="reference-group" id="keys-effects" aria-labelledby="keys-effects-title">
+        <h3 id="keys-effects-title">Эффекты и шины</h3>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="mfx list effect выбор">
+            <dt><kbd>MFX</kbd> + <kbd>VALUE</kbd></dt>
+            <dd><strong>Выбрать эффект</strong><p>Удерживай MFX и поверни VALUE или CTRL 3. Отпусти MFX, чтобы включить выбранный эффект.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="mfx list 17 page">
+            <dt><kbd>MFX</kbd> + <kbd>DJFX LOOPER</kbd></dt>
+            <dd><strong>Открыть MFX с № 17</strong><p>Переключает быстрый выбор эффектов пэдами на страницу с № 17.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="mfx list 33 page">
+            <dt><kbd>MFX</kbd> + <kbd>ISOLATOR</kbd></dt>
+            <dd><strong>Открыть MFX с № 33</strong><p>Переключает быстрый выбор эффектов пэдами на страницу с № 33.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="efx setting sidechain сайдчейн favorite routing">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 16</kbd></dt>
+            <dd><strong>Настройки эффектов</strong><p>Открывает EFX SETTING с настройками шин, SIDE CHAIN и избранного.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad bus routing шина пэда">
+            <dt><kbd>REMAIN</kbd> + <kbd>пэд</kbd></dt>
+            <dd><strong>Направить пэд в эффект</strong><p>Переключает пэд между шиной, выбранной через BUS FX, и DRY.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="bank bus routing">
+            <dt><kbd>REMAIN</kbd> + <kbd>кнопка банка</kbd></dt>
+            <dd><strong>Назначить шину целому банку</strong><p>Меняет маршрутизацию всех сэмплов выбранного банка.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="вход микрофон input bus routing">
+            <dt><kbd>REMAIN</kbd> + <kbd>EXT SOURCE</kbd></dt>
+            <dd><strong>Направить внешний вход на шину</strong><p>Переключает маршрутизацию сигнала с INPUT и LINE IN между BUS 1, BUS 2 и DRY.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="edit mfx screen">
+            <dt><kbd>REMAIN</kbd> + <kbd>MFX</kbd></dt>
+            <dd><strong>Оставить экран эффекта открытым</strong><p>Фиксирует экран редактирования эффекта для работы с параметрами.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="swap bus">
+            <dt><kbd>REMAIN</kbd> + <kbd>BUS FX</kbd></dt>
+            <dd><strong>Поменять эффекты шин местами</strong><p>Меняет местами эффекты BUS 1 и BUS 2 вместе с их параметрами.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="effect grab momentary fx">
+            <dt><kbd>VALUE</kbd> + <kbd>кнопка эффекта</kbd></dt>
+            <dd><strong>Включить эффект на время нажатия</strong><p>Запускает EFFECT GRAB. Удерживай VALUE и кнопку эффекта, например DJFX LOOPER, для короткой перебивки.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="master bypass bus 3 4">
+            <dt><kbd>VALUE</kbd> + <kbd>BUS FX</kbd></dt>
+            <dd><strong>Обойти мастер-эффекты</strong><p>Временно обходит обработку BUS 3 и BUS 4.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="mute bus send хвост">
+            <dt><kbd>SHIFT</kbd> + <kbd>BUS FX</kbd></dt>
+            <dd><strong>Оставить хвост эффекта</strong><p>MUTE BUS временно убирает подачу исходного сигнала на шину. На выходе остаётся обработанный звук, например хвост эха.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="save fx parameter">
+            <dt><kbd>SHIFT</kbd> + <kbd>MARK</kbd></dt>
+            <dd><strong>Сохранить параметры эффектов</strong><p>Сохраняет основные настройки текущих эффектов BUS 1 и BUS 2.</p><span class="mode-note">Удерживай MARK не менее 3 секунд</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="reference-group" id="keys-live" aria-labelledby="keys-live-title">
+        <h3 id="keys-live-title">Живая игра и мониторинг</h3>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="roll set дробь ратчет хэт">
+            <dt><kbd>SHIFT</kbd> + <kbd>ROLL</kbd></dt>
+            <dd><strong>Интервал повтора</strong><p>Открывает ROLL SET, чтобы задать скорость повторов.</p><span class="mode-note">В режиме сэмплов</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad mute заглушить">
+            <dt><kbd>SHIFT</kbd> + <kbd>REVERSE</kbd> + <kbd>пэд</kbd></dt>
+            <dd><strong>Приглушить пэд</strong><p>Переключает Pad Mute, чтобы убрать или вернуть звук пэда на ходу.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad mute mode latch">
+            <dt><kbd>SHIFT</kbd> + <kbd>REVERSE</kbd> + <kbd>REMAIN</kbd></dt>
+            <dd><strong>Зафиксировать режим Pad Mute</strong><p>Включает режим, в котором можно приглушать пэды без удержания SHIFT и REVERSE.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pause">
+            <dt><kbd>SHIFT</kbd> + <kbd>HOLD</kbd></dt>
+            <dd><strong>Пауза сэмпла</strong><p>Приостанавливает воспроизводимый сэмпл.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="stop all">
+            <dt><kbd>SHIFT</kbd> + <kbd>EXIT</kbd></dt>
+            <dd><strong>Остановить все сэмплы</strong><p>Останавливает воспроизведение всех активных сэмплов.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="live mode сценический режим">
+            <dt><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd></dt>
+            <dd><strong>Live Mode</strong><p>Отключает кнопки записи и редактирования, чтобы не нажать их случайно на выступлении.</p><span class="mode-note">Удерживай REMAIN не менее 3 секунд</span></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="cue phones предпрослушивание">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 3</kbd></dt>
+            <dd><strong>Баланс в наушниках</strong><p>Открывает CUE для настройки сигнала мониторинга на выходе PHONES.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="gain уровень входа громкость">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 12</kbd></dt>
+            <dd><strong>Уровни сигнала</strong><p>Открывает вкладку GAIN в системных настройках.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="bank volume">
+            <dt><kbd>SHIFT</kbd> + <kbd>кнопка банка</kbd></dt>
+            <dd><strong>Громкость банка</strong><p>Позволяет изменить общий уровень выбранного банка.</p></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="reference-group" id="keys-files" aria-labelledby="keys-files-title">
+        <h3 id="keys-files-title">Проекты, банки и файлы</h3>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="project switch">
+            <dt><kbd>SHIFT</kbd> + <kbd>SUB PAD</kbd></dt>
+            <dd><strong>Выбрать проект</strong><p>Открывает SELECT PROJECT.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="import export sd wav">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 14</kbd></dt>
+            <dd><strong>Импорт и экспорт</strong><p>Открывает меню IMPORT/EXPORT для работы с файлами.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="utility настройки">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 13</kbd></dt>
+            <dd><strong>Системное меню</strong><p>Открывает UTILITY MENU.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="pad setting sensitivity color">
+            <dt><kbd>SHIFT</kbd> + <kbd>PAD 15</kbd></dt>
+            <dd><strong>Настройки пэдов</strong><p>Открывает PAD SETTING, где можно менять чувствительность и цвета шин.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="bank protect блокировка">
+            <dt><kbd>SHIFT</kbd> + <kbd>COPY</kbd></dt>
+            <dd><strong>Защитить банк</strong><p>Открывает BANK PROTECT, чтобы защитить банк от копирования, перезаписи при редактировании и удаления.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="copy bank дублировать">
+            <dt><kbd>COPY</kbd> + <kbd>EXIT</kbd></dt>
+            <dd><strong>Копировать банк</strong><p>Копирует все сэмплы или все паттерны из одного банка в другой в зависимости от текущего режима.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="delete bank удалить стереть">
+            <dt><kbd>DEL</kbd> + <kbd>EXIT</kbd></dt>
+            <dd><strong>Очистить банк</strong><p>Удаляет все сэмплы или все паттерны выбранного банка в зависимости от режима.</p></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="reference-group" id="keys-dj" aria-labelledby="keys-dj-title">
+        <h3 id="keys-dj-title">DJ Mode</h3>
+        <p>Нажми кнопки банков <kbd>D/I</kbd> и <kbd>E/J</kbd> одновременно, чтобы войти в DJ Mode. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/7937626778510219.html">Работа в DJ Mode</a></p>
+        <dl class="shortcut-list">
+          <div class="shortcut-row" data-entry data-aliases="cue marker pad метка">
+            <dt><kbd>SHIFT</kbd> + <kbd>пэд</kbd></dt>
+            <dd><strong>Запуск с метки</strong><p>Запускает сэмпл с позиции соответствующего маркера.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="cue marker маркер">
+            <dt><kbd>SHIFT</kbd> + <kbd>MARK</kbd></dt>
+            <dd><strong>Добавить метку</strong><p>Ставит маркер во время воспроизведения.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="cue marker edit маркер">
+            <dt><kbd>SHIFT</kbd> + <kbd>START/END</kbd></dt>
+            <dd><strong>Редактировать метки</strong><p>Открывает редактирование маркеров во время воспроизведения.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="dj bus fx канал routing">
+            <dt><kbd>REMAIN</kbd> + <kbd>PAD 14</kbd> / <kbd>PAD 16</kbd></dt>
+            <dd><strong>Шина канала</strong><p>Пэд 14 меняет шину CH1, пэд 16 — CH2. Порядок переключения BUS 1 → BUS 2 → DRY.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="dj roll size loop">
+            <dt><kbd>SHIFT</kbd> + <kbd>ROLL</kbd></dt>
+            <dd><strong>Длина повтора</strong><p>Задаёт ROLL SIZE от четверти такта до двух тактов. Выбери длину до запуска повтора.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="dj roll loop ch1 ch2">
+            <dt><kbd>ROLL</kbd> + <kbd>PAD 13</kbd> / <kbd>PAD 15</kbd></dt>
+            <dd><strong>Зациклить фрагмент канала</strong><p>Пэд 13 включает повтор для CH1, пэд 15 — для CH2.</p></dd>
+          </div>
+          <div class="shortcut-row" data-entry data-aliases="dj mixer fx">
+            <dt><kbd>MARK</kbd></dt>
+            <dd><strong>Экран эффектов или микшера</strong><p>Переключает отображение EFX и MIXER.</p></dd>
+          </div>
+        </dl>
+      </section>
+
+      <p class="reference-source">Названия кнопок и условия выполнения сверены с руководством версии 5.50. <a href="https://static.roland.com/manuals/sp-404mk2_reference_v550/en-US/8003085978583947.html">Список шорткатов Roland</a></p>
+    </section>
+  </main>
+</body>
+</html>
