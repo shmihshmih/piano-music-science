@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Барабанные паттерны для SP-404MKII</title>
+  <link rel="stylesheet" href="beats.css">
+  <script defer src="beats.js"></script>
+</head>
+<body>
+  <a class="skip" href="#patterns">К паттернам</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="home" href="index.html">← К учебнику</a>
+      <a href="#sampler">Как ввести на SP-404MKII</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="page-heading">
+      <p class="device">SP-404MKII</p>
+      <h1>Барабанные паттерны</h1>
+      <p>Выбери жанр, послушай рисунок и перенеси шаги в TR-REC.</p>
+    </header>
+
+    <noscript><p class="notice">Включи JavaScript для выбора жанра, просмотра сетки и прослушивания.</p></noscript>
+    <section class="workspace" id="patterns" aria-label="Барабанные сетки по жанрам" hidden>
+      <aside class="genres">
+        <h2>Жанры</h2>
+        <div id="genre-list"></div>
+        <label class="genre-picker" for="genre-select">Жанр
+          <select id="genre-select"></select>
+        </label>
+      </aside>
+
+      <article class="pattern" aria-labelledby="genre-title">
+        <header class="pattern-heading">
+          <div>
+            <h2 id="genre-title"></h2>
+            <p id="genre-description"></p>
+          </div>
+          <p class="tempo-range" id="genre-range"></p>
+        </header>
+
+        <div class="transport">
+          <button type="button" class="play" id="play" aria-pressed="false">▶ Слушать</button>
+          <label for="tempo">Темп, BPM
+            <input id="tempo" type="number" inputmode="numeric" min="40" max="200" step="1" value="92">
+          </label>
+          <label for="swing">Свинг плеера, % пары
+            <input id="swing" type="number" inputmode="numeric" min="50" max="70" step="1" value="56" aria-describedby="swing-hint">
+          </label>
+          <span class="playing-position" id="playing-position"></span>
+        </div>
+        <p class="hint" id="swing-hint">50% даёт ровные шестнадцатые. Большее значение задерживает второй шаг в каждой паре.</p>
+        <p class="notice" id="sound-error" role="status" hidden></p>
+
+        <section class="sequencer" aria-labelledby="sequencer-title">
+          <div class="sequencer-heading">
+            <h3 id="sequencer-title">Сетка 4/4</h3>
+            <div class="bar-buttons" role="group" aria-label="Такт на экране">
+              <button type="button" data-bar="0" aria-pressed="true">Такт 1</button>
+              <button type="button" data-bar="1" aria-pressed="false">Такт 2</button>
+            </div>
+          </div>
+          <div class="grid-scroll" tabindex="0" aria-label="Пошаговая сетка, можно прокрутить вправо">
+            <table class="grid" aria-describedby="grid-help">
+              <thead>
+                <tr class="beats">
+                  <th rowspan="2" scope="col">Звук / пэд</th>
+                  <th colspan="4" scope="colgroup">Доля 1</th>
+                  <th colspan="4" scope="colgroup">Доля 2</th>
+                  <th colspan="4" scope="colgroup">Доля 3</th>
+                  <th colspan="4" scope="colgroup">Доля 4</th>
+                </tr>
+                <tr id="steps"></tr>
+              </thead>
+              <tbody id="drum-grid"></tbody>
+            </table>
+          </div>
+          <div class="grid-footer">
+            <p id="grid-help"><span class="hit-key" aria-hidden="true">●</span> Удар <span class="ghost-key" aria-hidden="true">◌</span> Тихий удар <span class="rest-key" aria-hidden="true">·</span> Пауза. Нажми на шаг, чтобы его изменить.</p>
+            <button type="button" class="text-button" id="reset">Сбросить рисунок</button>
+          </div>
+        </section>
+
+        <section class="preset-notes" aria-labelledby="preset-title">
+          <h3 id="preset-title">На SP-404MKII</h3>
+          <dl class="settings">
+            <div><dt>BPM</dt><dd id="sampler-bpm"></dd></div>
+            <div><dt>Размер</dt><dd>4/4</dd></div>
+            <div><dt>LENGTH</dt><dd>2 такта</dd></div>
+            <div><dt>Режим</dt><dd>TR-REC</dd></div>
+            <div><dt>SHUFFLE для старта</dt><dd id="sampler-shuffle"></dd></div>
+          </dl>
+          <p id="genre-kit"></p>
+          <p id="genre-tip"></p>
+          <p class="hint" id="genre-reference" hidden><a></a></p>
+          <p class="hint">SHUFFLE указан в единицах Roland. В плеере свинг измеряется отдельно в процентах длительности пары шестнадцатых.</p>
+        </section>
+
+        <details class="step-sheet">
+          <summary>Список шагов для переноса</summary>
+          <textarea id="step-sheet" readonly rows="14" aria-label="Барабанные шаги обоих тактов" spellcheck="false"></textarea>
+          <div class="copy-controls">
+            <button type="button" id="copy">Копировать шаги</button>
+            <span id="copy-result" role="status"></span>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <section class="sampler" id="sampler" aria-labelledby="sampler-title">
+      <h2 id="sampler-title">Как ввести паттерн на SP-404MKII</h2>
+      <ol>
+        <li>Разложи отдельные сэмплы по пэдам банка. Например, бочку на 1, снейр или клэп на 2, закрытый и открытый хэты на 3 и 4, перкуссию на 5.</li>
+        <li>Нажми <kbd>PATTERN SELECT</kbd>, затем <kbd>REC</kbd> и выбери свободный пэд паттерна. Нажми <kbd>REMAIN</kbd> для перехода в TR-REC. Ручками <kbd>CTRL 1</kbd>, <kbd>CTRL 2</kbd> и <kbd>CTRL 3</kbd> задай BPM, <strong>LENGTH 2</strong> и SHUFFLE. Размер <strong>4/4</strong> задаётся через <kbd>SHIFT</kbd> + <kbd>CTRL 2</kbd>.</li>
+        <li>Ещё раз нажми <kbd>REC</kbd>. Удерживая <kbd>SUB PAD</kbd>, выбери пэд с нужным сэмплом. Отпусти <kbd>SUB PAD</kbd> и нажми пэды с номерами шагов этой строки. Например, 5 и 13 означают вторую и четвёртую доли. Для тихого удара уменьши <strong>VELOCITY</strong> ручкой <kbd>CTRL 3</kbd> перед вводом шага и верни уровень для следующего обычного удара.</li>
+        <li>Ручкой <kbd>VALUE</kbd> перейди ко второму такту. Заполни его по сетке, затем нажми <kbd>EXIT</kbd>, чтобы закончить запись. Паттерн сохранится на выбранном пэде.</li>
+      </ol>
+      <p class="sources"><a href="https://static.roland.com/manuals/sp-404mk2_reference_v500/en-US/7921805978489483.html">Руководство Roland по TR-REC</a></p>
+      <p class="hint">Темпы и рисунки на странице — отправные точки для собственных битов. <a href="https://learningmusic.ableton.com/make-beats/tempo-and-genre.html">Ableton о темпах жанров</a> · <a href="https://www.attackmagazine.com/technique/beat-dissected/uk-drill/">Attack Magazine о UK Drill</a> · <a href="https://www.musicradar.com/how-to/uk-garage-tutorial">MusicRadar о UK Garage</a> · <a href="https://www.musicradar.com/news/beat-building-how-to-produce-a-reggaeton-beat">MusicRadar о реггетоне</a> · <a href="https://app.dnbacademy.net/learn/drum-and-bass-drum-patterns">DnB Academy о двухшаговом рисунке</a> · <a href="https://plastic.audio/drum-patterns/afrobeats/">Plastic о Afrobeats</a></p>
+    </section>
+  </main>
+</body>
+</html>

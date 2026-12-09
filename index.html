@@ -156,6 +156,10 @@
     .repertoire article { margin-top:1rem; }
     .repertoire ol { margin-block:.85rem; padding-left:1.4rem; }
     .repertoire li + li { margin-top:.35rem; }
+    .exercise-route { margin-bottom:1rem; }
+    .exercise-route-levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem 1.5rem; }
+    .exercise-route-levels h4 { margin:0; color:var(--green); }
+    .exercise-route-levels ol { margin-block:.4rem 0; }
     canvas { display:block; max-width:100%; height:auto; }
     figcaption, .table-note { font-size:.9rem; color:var(--muted); }
     .footnote { font-size:.92rem; color:var(--muted); }
@@ -220,7 +224,7 @@
     }
     @media print {
       body { background:white; color:black; font-size:10.5pt; }
-      .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .repertoire button, .repertoire-links, .tools, footer { display:none !important; }
+      .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .repertoire button, .repertoire-links, .practice-tempo, .tools, footer { display:none !important; }
       .shell { width:100%; }
       .course { margin:0; }
       .course-grid { display:block; }
@@ -260,7 +264,10 @@
         <a href="#piano">Пианино</a>
         <a href="#notation">Словарь</a>
         <a href="#practice">Тренажёры</a>
+        <a href="#piano-exercises">Практика игры</a>
         <a href="#repertoire">Классика</a>
+        <a href="#music-workshop">Мастерская</a>
+        <a href="beats.html">Биты · SP-404MKII</a>
         <a href="#sources">Источники</a>
       </nav>
       <div class="requires-js progress"><span id="progress" role="status"><strong>0 из 8</strong> пройдено</span></div>
@@ -1131,9 +1138,346 @@
       </div>
     </section>
 
+    <section class="shell repertoire" id="piano-exercises" aria-labelledby="piano-exercises-title">
+      <h2 class="section-title" id="piano-exercises-title">Практика игры на пианино</h2>
+      <p class="section-intro">Выбери одно упражнение на нужный навык и сыграй его за инструментом. Затем попробуй тот же приём в пьесе. Цифры у нот обозначают пальцы, от большого (1) до мизинца (5).</p>
+      <nav class="tool exercise-route" id="piano-exercise-route" aria-labelledby="piano-exercise-route-title">
+        <h3 id="piano-exercise-route-title">Маршрут от простого к сложному</h3>
+        <p>Начни в медленном темпе и переходи к следующему упражнению, когда получается сохранить ровный пульс.</p>
+        <div class="exercise-route-levels">
+          <section aria-labelledby="exercise-level-start">
+            <h4 id="exercise-level-start">Первые шаги</h4>
+            <ol>
+              <li><a href="#two-hand-rhythm">Восьмые против четвертей</a></li>
+              <li><a href="#czerny-practice-11">Черни № 11 · четверти</a></li>
+              <li><a href="#sight-reading-a">Чтение с листа в до мажоре</a></li>
+              <li><a href="#czerny-practice-12">Черни № 12 · восьмые и четверти</a></li>
+              <li><a href="#two-hand-articulation">Легато и стаккато двумя руками</a></li>
+            </ol>
+          </section>
+          <section aria-labelledby="exercise-level-middle">
+            <h4 id="exercise-level-middle">Следующий уровень</h4>
+            <ol start="6">
+              <li><a href="#sight-reading-b">Чтение с листа в соль мажоре</a></li>
+              <li><a href="#chord-inversion-practice">Обращения аккордов</a></li>
+              <li><a href="#triad-arpeggio-practice">Арпеджио до мажор</a></li>
+              <li><a href="#melody-balance-practice">Мелодия и тихое сопровождение</a></li>
+              <li><a href="#waltz-bass-practice">Бас и два аккорда вальса</a></li>
+              <li><a href="#pedal-change-practice">Смена педали</a></li>
+            </ol>
+          </section>
+          <section aria-labelledby="exercise-level-advanced">
+            <h4 id="exercise-level-advanced">Упражнения посложнее</h4>
+            <ol start="12">
+              <li><a href="#hanon-practice-1">Ганон № 1 · ровные шестнадцатые</a></li>
+              <li><a href="#hanon-practice-2">Ганон № 2 · скачок и спуск</a></li>
+              <li><a href="#hanon-practice-3">Ганон № 3 · смена направления</a></li>
+              <li><a href="#burgmuller-candeur">Бургмюллер · La Candeur</a></li>
+              <li><a href="#burgmuller-pastorale">Бургмюллер · La Pastorale</a></li>
+            </ol>
+          </section>
+        </div>
+      </nav>
+      <div class="tool requires-js practice-tempo">
+        <div class="controls">
+          <label for="piano-tempo">Долей в минуту
+            <select id="piano-tempo">
+              <option value="40">40</option>
+              <option value="48">48</option>
+              <option value="56" selected>56</option>
+              <option value="64">64</option>
+              <option value="72">72</option>
+              <option value="84">84</option>
+              <option value="96">96</option>
+            </select>
+          </label>
+          <label for="piano-metronome-meter">Размер метронома
+            <select id="piano-metronome-meter">
+              <option value="2/4">2/4</option>
+              <option value="3/4">3/4</option>
+              <option value="4/4" selected>4/4</option>
+              <option value="6/8">6/8</option>
+            </select>
+          </label>
+          <button type="button" class="button" id="piano-metronome">Метроном на 8 тактов</button>
+          <label><input type="checkbox" id="piano-count-in" checked> Отсчёт и щелчки при прослушивании</label>
+        </div>
+        <p class="footnote">При прослушивании размер берётся из нот. Первый такт щелчков даёт время приготовиться. В 6/8 щелчок приходится на каждую группу из трёх восьмых.</p>
+      </div>
+      <nav class="repertoire-links" aria-label="Упражнения за инструментом">
+        <a href="#two-hand-rhythm">Координация</a>
+        <a href="#two-hand-articulation">Штрихи</a>
+        <a href="#sight-reading-practice">Чтение с листа</a>
+        <a href="#triad-arpeggio-practice">Арпеджио</a>
+        <a href="#waltz-bass-practice">Скачки левой</a>
+        <a href="#melody-balance-practice">Баланс рук</a>
+        <a href="#pedal-change-practice">Педаль</a>
+        <a href="#chord-inversion-practice">Обращения</a>
+        <a href="#hanon-preparatory">Ганон</a>
+        <a href="#czerny-five-finger">Черни</a>
+        <a href="#burgmuller-candeur">La Candeur</a>
+        <a href="#burgmuller-pastorale">La Pastorale</a>
+      </nav>
+
+      <article class="tool" id="two-hand-rhythm" aria-labelledby="two-hand-rhythm-title">
+        <h3 id="two-hand-rhythm-title">Восьмые против четвертей</h3>
+        <p>Проговори «раз-и, два-и». На «раз» и «два» руки играют вместе. На «и» добавляется нота только той руки, у которой восьмые.</p>
+        <figure class="score score-wide" id="two-hand-rhythm-notes" tabindex="0">
+          <canvas class="requires-js" width="555" height="186" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="C5/e/1 D5/e/2 E5/e/3 D5/e/2 | C5/q/1 E5/q/3 |"
+            data-bass="C3/q/5 G3/q/1 | C3/e/5 D3/e/4 E3/e/3 G3/e/1 |"></canvas>
+          <figcaption>В первом такте восьмые у правой, во втором — у левой.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="two-hand-rhythm-notes" data-voice="both">Обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="two-hand-rhythm-notes" data-voice="upper">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="two-hand-rhythm-notes" data-voice="lower">Левая рука</button>
+        </div>
+        <ol>
+          <li>Простучи ритм обеими руками по крышке или столу. Начни с одного такта. Затем сыграй его на клавишах и присоедини второй.</li>
+          <li>Повтори оба такта три раза подряд. Сохраняй один и тот же счёт при смене рук.</li>
+        </ol>
+        <p>Попробуй так же заранее отметить, где ноты рук совпадают. <a href="#petzold-minuet">Первые два такта менуэта Петцольда</a></p>
+      </article>
+
+      <article class="tool" id="two-hand-articulation" aria-labelledby="two-hand-articulation-title">
+        <h3 id="two-hand-articulation-title">Связно одной рукой, коротко другой</h3>
+        <p>Точка над или под нотой означает стаккато. Отпусти эту клавишу раньше и дай руке приготовиться к следующей доле.</p>
+        <figure class="score score-wide" id="two-hand-articulation-notes" tabindex="0">
+          <canvas class="requires-js" width="560" height="186" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="C5/q/1 D5/q/2 | E5/q!/3 D5/q!/2 | C5/h/1 |"
+            data-bass="C3/q!/5 D3/q!/4 | E3/q/3 D3/q/4 | C3/h/5 |"></canvas>
+          <figcaption>Связывай ноты между долями там, где нет точек. Последнее до держи обеими руками две доли.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="two-hand-articulation-notes" data-voice="both">Послушать пример</button>
+        <ol>
+          <li>Сыграй первый такт несколько раз. Проверь, что на первой доле левая уже отпустила клавишу, а правая ещё держит её.</li>
+          <li>Во втором такте поменяй штрихи местами и сохрани тот же темп.</li>
+        </ol>
+        <p>Перенеси навык на длинную фразу правой поверх отдельных звуков левой. <a href="#tchaikovsky-old-french-song">Старинная французская песенка</a></p>
+      </article>
+
+      <article class="tool" id="sight-reading-practice" aria-labelledby="sight-reading-practice-title">
+        <h3 id="sight-reading-practice-title">Четыре такта с листа</h3>
+        <p>Перед первым проходом проверь размер, ключевые знаки и первые ноты обеих рук. Сыграй в медленном пульсе, продолжая со следующей доли, если промахнёшься. После прохода включи пример и проверь себя.</p>
+        <h4>До мажор · 3/4</h4>
+        <figure class="score score-wide" id="sight-reading-a" tabindex="0">
+          <canvas class="requires-js" width="685" height="186" aria-hidden="true" data-meter="3/4" data-key-signs="0"
+            data-score="C5/q E5/q D5/q | E5/e F5/e G5/h | R/q F5/q D5/q | C5/dh |"
+            data-bass="C3/dh | C3/q G3/h | G3/q D3/h | C3/dh |"></canvas>
+          <figcaption>В третьем такте правая пропускает первую долю, левая играет.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="sight-reading-a" data-voice="both">Послушать пример</button>
+
+        <h4>Соль мажор · 2/4</h4>
+        <figure class="score score-wide" id="sight-reading-b" tabindex="0">
+          <canvas class="requires-js" width="685" height="186" aria-hidden="true" data-meter="2/4" data-key-signs="1"
+            data-score="G4/q A4/e B4/e | D5/q C5/q | B4/e A4/e G4/e F#4/e | G4/h |"
+            data-bass="G3/h | D3/h | D3/q G3/q | G3/h |"></canvas>
+          <figcaption>В третьем такте фа♯ определяется знаком при ключе.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="sight-reading-b" data-voice="both">Послушать пример</button>
+        <details>
+          <summary>Аппликатура после первого прохода</summary>
+          <p>В до мажоре правой сыграй до–ре–ми–фа–соль пальцами 1–2–3–4–5. Левой возьми до пятым, ре четвёртым, соль первым.</p>
+          <p>В соль мажоре начни с первого пальца на соль в обеих руках. В первых двух тактах правой сыграй соль–ля–си–до–ре пальцами 1–2–3–4–5. После до во втором такте перенеси кисть, чтобы сыграть си–ля–соль–фа♯ пальцами 4–3–2–1 и закончить на соль вторым пальцем. Левой возьми ре четвёртым, соль первым.</p>
+        </details>
+        <p>Возьми четыре такта, которые ты ещё не играл, и сделай один проход в пульсе. <a href="#tchaikovsky-old-french-song">Старинная французская песенка</a></p>
+      </article>
+
+      <article class="tool" id="triad-arpeggio-practice" aria-labelledby="triad-arpeggio-practice-title">
+        <h3 id="triad-arpeggio-practice-title">Арпеджио до мажор</h3>
+        <p>Сыграй ноты трезвучия по одной в пределах октавы. На подъёме правой используй 1–2–3–5, левой — 5–3–2–1.</p>
+        <figure class="score score-wide" id="triad-arpeggio-notes" tabindex="0">
+          <canvas class="requires-js" width="620" height="186" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="C4/e/1 E4/e/2 G4/e/3 C5/e/5 | G4/e/3 E4/e/2 C4/q/1 |"
+            data-bass="C3/e/5 E3/e/3 G3/e/2 C4/e/1 | G3/e/2 E3/e/3 C3/q/5 |"></canvas>
+          <figcaption>Подъём, затем спуск. Сыграй сначала каждой рукой отдельно.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="triad-arpeggio-notes" data-voice="both">Послушать пример</button>
+        <ol>
+          <li>Переноси кисть вслед за звуками. Доведи каждый палец до нужной клавиши и отпусти предыдущую ноту при переходе.</li>
+          <li>Соедини руки. Сохраняй одинаковый интервал времени между звуками, особенно при развороте с верхнего до.</li>
+        </ol>
+        <p>Посмотри, как разложенный аккорд становится основой целой фразы. <a href="#bach-prelude">Прелюдия до мажор Баха</a></p>
+      </article>
+
+      <article class="tool" id="waltz-bass-practice" aria-labelledby="waltz-bass-practice-title">
+        <h3 id="waltz-bass-practice-title">Бас и два аккорда вальса</h3>
+        <p>Левая рука играет бас на «раз» и аккорды на «два» и «три». Для начала поставь темп 48 и выбери 3/4 в метрономе.</p>
+        <figure class="score score-wide" id="waltz-bass-notes" tabindex="0">
+          <canvas class="requires-js" width="690" height="153" aria-hidden="true" data-meter="3/4" data-key-signs="0" data-clef="bass" data-continues
+            data-score="C2/q/5 G3+C4+E4/q/531 G3+C4+E4/q/531 | G2/q/5 G3+B3+D4/q/531 G3+B3+D4/q/531 | C2/q/5 G3+C4+E4/q/531 G3+C4+E4/q/531 |"></canvas>
+          <figcaption>Три такта для левой руки.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="waltz-bass-notes">Послушать пример</button>
+        <ol>
+          <li>После баса отпусти клавишу и сразу перенеси кисть к аккорду. Взглядом заранее найди его нижнюю ноту — соль.</li>
+          <li>Добавь второй и третий такты и вернись к началу. Пусть аккорды звучат легче баса, а расстояние между долями остаётся одинаковым.</li>
+        </ol>
+        <p>Сыграй первые два полных такта левой так же, затем добавь правую. <a href="#chopin-waltz-a-minor">Вальс Шопена ля минор</a></p>
+      </article>
+
+      <article class="tool" id="melody-balance-practice" aria-labelledby="melody-balance-practice-title">
+        <h3 id="melody-balance-practice-title">Мелодия поверх тихого сопровождения</h3>
+        <p>Правая ведёт фразу, левая поддерживает её двумя мягкими созвучиями на «раз» и «три».</p>
+        <figure class="score score-wide" id="melody-balance-notes" tabindex="0">
+          <canvas class="requires-js" width="760" height="186" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/h/3 D5/q/2 C5/q/1 | D5/h/2 E5/q/3 G5/q/5 | E5/h/3 D5/q/2 C5/q/1 | C5/w/1 |"
+            data-bass="C3+G3/q/51 R/q C3+G3/q/51 R/q | B2+G3/q/51 R/q B2+G3/q/51 R/q | F3+A3/q/31 R/q F3+A3/q/31 R/q | C3+G3/h/51 R/h |"></canvas>
+          <figcaption>Мелодия начинается с ми. Держи половинную ноту, пока мягко играешь сопровождение.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="melody-balance-notes" data-voice="both" data-bass-volume=".05">Послушать пример</button>
+        <ol>
+          <li>Напой верхний голос и сыграй его одной правой. Затем сыграй левую так тихо, чтобы все её ноты всё равно прозвучали.</li>
+          <li>Соедини руки. Послушай, сможешь ли ты напевать мелодию и различать её на протяжении всей фразы.</li>
+        </ol>
+        <p>В первом такте выдели верхнее фа над уже звучащим аккордом. <a href="#tchaikovsky-october">Октябрь Чайковского</a></p>
+      </article>
+
+      <article class="tool" id="pedal-change-practice" aria-labelledby="pedal-change-practice-title">
+        <h3 id="pedal-change-practice-title">Смена педали вместе с гармонией</h3>
+        <p>Сначала сыграй четыре аккорда без педали. Затем на первой гармонии нажми правую педаль сразу после клавиш.</p>
+        <figure class="score score-wide" id="pedal-change-notes" tabindex="0">
+          <canvas class="requires-js" width="650" height="186" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="G4+C5+E5/h/125 G4+B4+D5/h/135 | A4+C5+F5/h/125 G4+C5+E5/h/125 |"
+            data-bass="C3/h/5 G2/h/5 | F2/h/5 C3/h/5 |"></canvas>
+          <figcaption>Аккорды меняются на первой и третьей долях. Меняй педаль сразу после взятия новой гармонии.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="pedal-change-notes" data-voice="both">Послушать пример</button>
+        <ol>
+          <li>На смене аккорда возьми новые клавиши, сразу подними педаль и снова нажми, пока пальцы ещё держат новый аккорд.</li>
+          <li>Сравни чистую смену с одним проходом, где педаль удерживается два аккорда. Послушай, остаётся ли прежний бас под новым.</li>
+        </ol>
+        <p>Попробуй менять педаль при каждом новом басе. <a href="#gymnopedie">Гимнопедия № 1 Сати</a></p>
+      </article>
+
+      <article class="tool" id="chord-inversion-practice" aria-labelledby="chord-inversion-practice-title">
+        <h3 id="chord-inversion-practice-title">Смена аккордов в одной позиции</h3>
+        <p>Правая играет C–F–G–C с обращениями, левая добавляет основные звуки аккордов.</p>
+        <figure class="score score-wide" id="chord-inversion-notes" tabindex="0">
+          <canvas class="requires-js" width="660" height="186" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="C4+E4+G4/w/135 | C4+F4+A4/w/135 | B3+D4+G4/w/135 | C4+E4+G4/w/135 |"
+            data-bass="C3/w/5 | F3/w/2 | G3/w/1 | C3/w/5 |"></canvas>
+          <figcaption>Во втором такте до находится внизу аккорда F, в третьем соль находится наверху аккорда G.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="chord-inversion-notes" data-voice="both">Послушать пример</button>
+        <ol>
+          <li>Первый переход сыграй только правой. Сохрани до под первым пальцем, а ми–соль смени на фа–ля.</li>
+          <li>Сыграй весь круг вместе с басом. При повторе сократи каждый аккорд до двух долей, сохраняя тот же темп.</li>
+        </ol>
+        <p>Попробуй сыграть аккорды под заданной мелодией с такими же близкими положениями правой руки. <a href="#harmonize">Подбор аккомпанемента</a></p>
+      </article>
+
+      <article class="tool" id="hanon-preparatory" aria-labelledby="hanon-preparatory-title">
+        <h3 id="hanon-preparatory-title">Шарль-Луи Ганон · № 1–3</h3>
+        <p>Первые два такта каждого упражнения. Руки играют один рисунок в октаву. Начни с № 1 в темпе 40–48 и отработай перенос в начало второго такта.</p>
+        <h4>№ 1</h4>
+        <figure class="score score-wide" id="hanon-practice-1" tabindex="0">
+          <canvas class="requires-js" width="800" height="224" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-clef="bass" data-continues
+            data-score="C3/s/1 E3/s/2 F3/s/3 G3/s/4 A3/s/5 G3/s/4 F3/s/3 E3/s/2 | D3/s/1 F3/s/2 G3/s/3 A3/s/4 B3/s/5 A3/s/4 G3/s/3 F3/s/2 |"
+            data-bass="C2/s/5 E2/s/4 F2/s/3 G2/s/2 A2/s/1 G2/s/2 F2/s/3 E2/s/4 | D2/s/5 F2/s/4 G2/s/3 A2/s/2 B2/s/1 A2/s/2 G2/s/3 F2/s/4 |"></canvas>
+          <figcaption>Ровные шестнадцатые и перенос на соседнюю ступень.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="hanon-practice-1" data-voice="both">Послушать пример</button>
+
+        <h4>№ 2</h4>
+        <figure class="score score-wide" id="hanon-practice-2" tabindex="0">
+          <canvas class="requires-js" width="800" height="224" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-clef="bass" data-continues
+            data-score="C3/s/1 E3/s/2 A3/s/5 G3/s/4 F3/s/3 G3/s/4 F3/s/3 E3/s/2 | D3/s/1 F3/s/2 B3/s/5 A3/s/4 G3/s/3 A3/s/4 G3/s/3 F3/s/2 |"
+            data-bass="C2/s/5 E2/s/3 A2/s/1 G2/s/2 F2/s/3 G2/s/2 F2/s/3 E2/s/4 | D2/s/5 F2/s/3 B2/s/1 A2/s/2 G2/s/3 A2/s/2 G2/s/3 F2/s/4 |"></canvas>
+          <figcaption>Скачок от второго звука к верхнему и спокойный спуск.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="hanon-practice-2" data-voice="both">Послушать пример</button>
+
+        <h4>№ 3</h4>
+        <figure class="score score-wide" id="hanon-practice-3" tabindex="0">
+          <canvas class="requires-js" width="800" height="224" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-clef="bass" data-continues
+            data-score="C3/s/1 E3/s/2 A3/s/5 G3/s/4 F3/s/3 E3/s/2 F3/s/3 G3/s/4 | D3/s/1 F3/s/2 B3/s/5 A3/s/4 G3/s/3 F3/s/2 G3/s/3 A3/s/4 |"
+            data-bass="C2/s/5 E2/s/3 A2/s/1 G2/s/2 F2/s/3 E2/s/4 F2/s/3 G2/s/2 | D2/s/5 F2/s/3 B2/s/1 A2/s/2 G2/s/3 F2/s/4 G2/s/3 A2/s/2 |"></canvas>
+          <figcaption>Смена направления на ми в первом такте и на фа во втором.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="hanon-practice-3" data-voice="both">Послушать пример</button>
+        <ol>
+          <li>Сыграй фрагмент каждой рукой отдельно, затем вместе. Проверь, что переход между тактами звучит так же ровно, как ноты внутри группы.</li>
+          <li>В № 2 и № 3 подготовь движение к верхнему звуку заранее. Переходи на следующую скорость, когда можешь сыграть несколько раз с одинаковым пульсом и свободной кистью.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=hanon-preparatory">Полные ноты упражнений № 1–3</a>
+        </div>
+      </article>
+
+      <article class="tool" id="czerny-five-finger" aria-labelledby="czerny-five-finger-title">
+        <h3 id="czerny-five-finger-title">Карл Черни · Op. 599 № 11–12</h3>
+        <p>Правая остаётся в позиции до–соль, левая удерживает аккорд. В этих фрагментах оба стана читаются в скрипичном ключе.</p>
+        <h4>№ 11 · Четверти</h4>
+        <figure class="score score-wide" id="czerny-practice-11" tabindex="0">
+          <canvas class="requires-js" width="620" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-bass-clef="treble" data-continues
+            data-score="C5/q/1 E5/q/3 C5/q/1 E5/q/3 | G5/q/5 E5/q/3 C5/q/1 E5/q/3 |"
+            data-bass="C4+E4+G4/w/421 | C4+E4+G4/w/421 |"></canvas>
+          <figcaption>Такты 1–2. Удерживай аккорд левой четыре доли и мягко повтори его на следующем «раз».</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="czerny-practice-11" data-voice="both" data-bass-volume=".06">Послушать пример</button>
+
+        <h4>№ 12 · Восьмые и четверти</h4>
+        <figure class="score score-wide" id="czerny-practice-12" tabindex="0">
+          <canvas class="requires-js" width="675" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-bass-clef="treble" data-continues
+            data-score="C5/e/1 D5/e/2 E5/e/3 F5/e/4 G5/q/5 G5/q/5 | G5/e/5 F5/e/4 E5/e/3 D5/e/2 C5/q/1 E5/q/3 |"
+            data-bass="C4+E4+G4/w/421 | C4+E4+G4/w/421 |"></canvas>
+          <figcaption>Такты 1–2. Повтори соль пятым пальцем, поднимая клавишу между нажатиями.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="czerny-practice-12" data-voice="both" data-bass-volume=".06">Послушать пример</button>
+        <ol>
+          <li>Возьми аккорд левой пальцами 4–2–1. Сыграй правую поверх него и досчитай каждый такт до четырёх.</li>
+          <li>В № 12 проговаривай «раз-и, два-и, три-и, четыре-и». На третьей и четвёртой долях звучит по одной четверти.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=czerny-five-finger">Полные ноты упражнений № 11–12</a>
+        </div>
+      </article>
+
+      <article class="tool" id="burgmuller-candeur" aria-labelledby="burgmuller-candeur-title">
+        <h3 id="burgmuller-candeur-title">Фридрих Бургмюллер · La Candeur</h3>
+        <p>Op. 100 № 1. В первых двух тактах правая играет короткие фразы по четыре восьмые над долгим аккордом левой.</p>
+        <figure class="score score-wide" id="burgmuller-candeur-exercise" tabindex="0">
+          <canvas class="requires-js" width="790" height="194" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-continues
+            data-score="G5/e/5 E5/e/3 D5/e/2 C5/e/1 G5/e/5 E5/e/3 D5/e/2 C5/e/1 | C6/e/5 A5/e/3 G5/e/2 F5/e/1 C6/e/5 A5/e/3 G5/e/2 F5/e/1 |"
+            data-bass="C3+E3+G3/w/531 | C3+F3+A3/w/521 |"></canvas>
+          <figcaption>Такты 1–2. В начале второго такта смести правую кисть от позиции до–соль к позиции фа–до.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="burgmuller-candeur-exercise" data-voice="both" data-bass-volume=".06">Послушать пример</button>
+        <ol>
+          <li>Сыграй правой по четыре восьмые, слегка освобождая кисть в конце каждой группы.</li>
+          <li>Сохраняй пульс при переходе во второй такт. Затем добавь левую и послушай, остаются ли слышны окончания фраз.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=burgmuller-candeur">Полные ноты и аудио</a>
+        </div>
+      </article>
+
+      <article class="tool" id="burgmuller-pastorale" aria-labelledby="burgmuller-pastorale-title">
+        <h3 id="burgmuller-pastorale-title">Фридрих Бургмюллер · La Pastorale</h3>
+        <p>Op. 100 № 3. Размер 6/8. После двух тактов вступления под мелодию входят мягкие повторяющиеся созвучия.</p>
+        <figure class="score score-wide" id="burgmuller-pastorale-exercise" tabindex="0">
+          <canvas class="requires-js" width="775" height="191" aria-hidden="true" data-meter="6/8" data-key-signs="1" data-continues
+            data-score="D5/dq/2 B4/e/1 D5/e/2 E5/e/3/grace:F#5 | D5/dq/2 G5/e/5 D5/e/3 B4/e/1 |"
+            data-bass="G3+B3+D4/e/531 G3+B3+D4/e/531 G3+B3+D4/e/531 G3+B3+D4/dq/531 | G3+B3+D4/e/531 G3+B3+D4/e/531 G3+B3+D4/e/531 G3+B3+D4/dq/531 |"></canvas>
+          <figcaption>Такты 3–4. Маленькое фа♯ перед ми — форшлаг. Возьми его четвёртым пальцем.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="burgmuller-pastorale-exercise" data-voice="both" data-bass-volume=".058">Послушать пример</button>
+        <ol>
+          <li>Сосчитай в каждом такте «раз-и-а, два-и-а». Левая играет три восьмые на первую долю, а на вторую держит аккорд целую долю.</li>
+          <li>Добавь правую и впиши короткий форшлаг в движение к ми. Проверь, что следующий такт начинается вовремя.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=burgmuller-pastorale">Полные ноты и аудио</a>
+        </div>
+      </article>
+    </section>
+
     <section class="shell repertoire" id="repertoire" aria-labelledby="repertoire-title">
       <h2 class="section-title" id="repertoire-title">Классика для фортепиано</h2>
-      <p class="section-intro">Десять произведений с разбором и учебными фрагментами. На отдельной странице можно открыть всю партитуру, увеличить ноты и послушать произведение целиком.</p>
+      <p class="section-intro">32 произведения, написанные для фортепиано или клавира. В разборах показаны такты и отдельные голоса из партитур с учебной аппликатурой. Полные ноты открываются на странице произведения.</p>
       <nav class="repertoire-links" aria-label="Произведения">
         <a href="#petzold-minuet">Менуэт</a>
         <a href="#bach-prelude">Прелюдия Баха</a>
@@ -1145,6 +1489,28 @@
         <a href="#traumerei">Грёзы</a>
         <a href="#chopin-nocturne">Ноктюрн Шопена</a>
         <a href="#clair-de-lune">Лунный свет</a>
+        <a href="#tchaikovsky-old-french-song">Старинная французская песенка</a>
+        <a href="#schumann-wild-horseman">Смелый наездник</a>
+        <a href="#burgmuller-arabesque">Арабеска Бургмюллера</a>
+        <a href="#bach-invention">Инвенция Баха</a>
+        <a href="#satie-gnossienne">Гноссиенна № 1</a>
+        <a href="#mozart-sonata-facile">Соната Моцарта K. 545</a>
+        <a href="#beethoven-pathetique">Патетическая соната</a>
+        <a href="#grieg-march-of-the-dwarfs">Шествие гномов</a>
+        <a href="#chopin-minute-waltz">Вальс-минутка</a>
+        <a href="#debussy-arabesque">Первая арабеска Дебюсси</a>
+        <a href="#tchaikovsky-october">Октябрь</a>
+        <a href="#heller-fluttering-leaves">Fluttering Leaves</a>
+        <a href="#mayer-etude-15">Этюд Майера</a>
+        <a href="#rachmaninoff-italian-polka">Итальянская полька</a>
+        <a href="#griboyedov-waltz">Вальс Грибоедова</a>
+        <a href="#czerny-etude-35">Этюд Черни</a>
+        <a href="#chopin-waltz-c-sharp-minor">Вальс до-диез минор</a>
+        <a href="#chopin-waltz-a-minor">Вальс ля минор</a>
+        <a href="#villoldo-el-choclo">El Choclo</a>
+        <a href="#chopin-fantaisie-impromptu">Фантазия-экспромт</a>
+        <a href="#dvorak-slavonic-dance-2">Славянский танец Дворжака</a>
+        <a href="#joplin-the-entertainer">The Entertainer</a>
       </nav>
 
       <article class="tool" id="petzold-minuet" aria-labelledby="petzold-title">
@@ -1152,13 +1518,13 @@
         <p>BWV Anh. 114, из «Нотной тетради Анны Магдалены Бах». Удобное начало для игры двумя руками в размере 3/4.</p>
         <figure class="score score-wide" id="petzold-score" tabindex="0">
           <canvas class="requires-js" width="715" height="197" aria-hidden="true" data-meter="3/4" data-key-signs="1" data-continues
-            data-score="D5/q/5 G4/e/1 A4/e/2 B4/e/3 C5/e/4 | D5/q/5 G4/q/1 G4/q/1 | E5/q/3 C5/e/1 D5/e/2 E5/e/3 F#5/e/4 | G5/q/5 G4/q/1 G4/q/1 |"
+            data-score="D5/q/5 G4/e/1 A4/e/2 B4/e/3 C5/e/4 | D5/q/5 G4/q/1 G4/q/1 | E5/q/4 C5/e/2/mordent:B4 D5/e/1 E5/e/2 F#5/e/3 | G5/q/4 G4/q/1 G4/q/1 |"
             data-bass="G3+B3+D4/h/531 A3/q/4 | B3/dh/3 | C4/dh/2 | B3/dh/3 |"></canvas>
-          <figcaption>Такты 1–4. Фа♯ указан при ключе. Мордент в третьем такте добавь после освоения основной мелодии.</figcaption>
+          <figcaption>Такты 1–4. Фа♯ указан при ключе. Перечёркнутый мордент в третьем такте звучит как быстрое до–си–до.</figcaption>
         </figure>
         <button type="button" class="button requires-js" data-score-example="petzold-score" data-voice="both" data-beat-length=".62">Послушать фрагмент</button>
         <ol>
-          <li>Правая рука начинает с ре² пятым пальцем. Перенеси руку на соль¹ большим и поднимись по соседним клавишам до до². Перед третьим тактом смести руку вверх, чтобы сыграть ми² третьим и сразу найти до² большим.</li>
+          <li>Правая рука начинает с ре² пятым пальцем. Перенеси руку на соль¹ большим и поднимись по соседним клавишам до до². В третьем такте сыграй ми² четвёртым, затем до–си–до пальцами 2–1–2. После мордента перенеси большой палец на ре и доиграй подъём.</li>
           <li>Левой возьми соль–си–ре пальцами 5–3–1 одновременно и держи две доли. На «три» сыграй ля четвёртым. Во втором такте нажми си и держи весь такт.</li>
           <li>Соедини первые два такта без педали со счётом «раз, два, три». Сохраняй лёгкость на второй и третьей долях. Затем добавь такты 3–4 и прочитай следующую фразу по полным нотам.</li>
         </ol>
@@ -1209,6 +1575,7 @@
           <a class="button primary" href="scores.html?piece=fur-elise">Полные ноты и аудио</a>
           <a href="https://upload.wikimedia.org/wikipedia/commons/7/7c/IMSLP103834-PMLP14377-F%C3%BCr_Elise%2C_Beethoven-WoO.059%2C_1867.pdf">Полные ноты «К Элизе» · Первое издание, PDF</a>
         </div>
+        <p class="footnote">Рукопись, по которой Людвиг Ноль впервые опубликовал пьесу в 1867 году, утрачена. Локальная партитура набрана по изданию Breitkopf &amp; Härtel 1888 года. <a href="https://www.beethoven.de/en/media/view/5010945952710656/scan/0">Эскизы и справка Beethoven-Haus</a></p>
       </article>
 
       <article class="tool" id="moonlight" aria-labelledby="moonlight-title">
@@ -1354,6 +1721,654 @@
           <a href="https://www.mutopiaproject.org/ftp/DebussyC/L75/debussy_Ste_Bergamesq_Clair/debussy_Ste_Bergamesq_Clair-a4.pdf">PDF · Mutopia</a>
         </div>
       </article>
+
+      <article class="tool" id="tchaikovsky-old-french-song" aria-labelledby="tchaikovsky-old-french-song-title">
+        <h3 id="tchaikovsky-old-french-song-title">Пётр Чайковский · Старинная французская песенка</h3>
+        <p>Соль минор, «Детский альбом», Op. 39 № 16. Короткий затакт ведёт к мелодии, а под ней движется второй голос.</p>
+        <figure class="score score-wide" id="tchaikovsky-old-french-song-example" tabindex="0">
+          <canvas class="requires-js" width="640" height="245" aria-hidden="true" data-meter="2/4" data-key-signs="-2" data-continues
+            data-score="D4/e/1 | G4/e/1 A4/e/2 Bb4/e/3 C5/e/4 | D5/dq/5 D5/e/5 |"
+            data-bass="R/e | G3/h~ | G3/q G3/q/5 |"
+            data-bass-inner="R/e | Bb3/e/3 C4/e/2 D4/e/1 C4/e/2 | Bb3/h/3 |"></canvas>
+          <figcaption>Затакт и такты 1–2. Нижнее соль продолжается через тактовую черту. Последнее ре начинает следующую фразу.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="tchaikovsky-old-french-song-example" data-voice="both" data-beat-length=".86">Послушать фрагмент</button>
+        <ol>
+          <li>Начни правой с ре большим пальцем. Перенеси его на соль и сыграй соль–ля–си♭–до–ре пальцами 1–2–3–4–5.</li>
+          <li>Левой удерживай соль мизинцем и мягко сыграй си♭–до–ре–до пальцами 3–2–1–2. Во втором такте держи си♭ и повтори нижнее соль на вторую долю.</li>
+          <li>Начни со счёта «и — раз-и, два-и». Соедини голоса без педали и сделай верхнюю мелодию чуть громче. По полным нотам найди возвращение начальной фразы после середины.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=tchaikovsky-old-french-song">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/TchaikovskyPI/O39/16OldFrenchSong/16OldFrenchSong-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="schumann-wild-horseman" aria-labelledby="schumann-wild-horseman-title">
+        <h3 id="schumann-wild-horseman-title">Роберт Шуман · Смелый наездник</h3>
+        <p>Ля минор, «Альбом для юношества», Op. 68 № 8. Скачущий характер создают короткие восьмые и две крупные доли в такте.</p>
+        <figure class="score score-wide" id="schumann-wild-horseman-example" tabindex="0">
+          <canvas class="requires-js" width="740" height="225" aria-hidden="true" data-meter="6/8" data-key-signs="0" data-bass-clef="treble" data-continues
+            data-score="E4/e/1 | A4/e/3 E4/e/1 A4/e/3 C5/e/5 A4/e/3 C5/e/5 | E5/e/4 C5/e/2 F5/e/5 E5/e/4 C5/e/2 A4/e/1 |"
+            data-bass="R/e | A3+C4/e/53 R/e R/e A3+C4+E4/e/531 R/e R/e | A3+C4+E4/q/531 A3+D4+F4/e/521 A3+C4+E4/e/531 R/e R/e |"></canvas>
+          <figcaption>Затакт и такты 1–2. В этом фрагменте оба стана в скрипичном ключе. Штрихи указаны в полной партитуре.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="schumann-wild-horseman-example" data-voice="both" data-beat-length=".65">Послушать фрагмент</button>
+        <ol>
+          <li>Правой начни с ми. Держи первую группу в позиции ми–до с пальцами 1, 3 и 5 на ми, ля и до. Ко второму такту перенеси кисть, чтобы взять верхние ми и фа пальцами 4 и 5.</li>
+          <li>Отдельно сыграй левой смену ля–до–ми и ля–ре–фа пальцами 5–3–1 и 5–2–1. Читай цифры от нижнего звука к верхнему.</li>
+          <li>Считай «раз-два-три, два-два-три» и легко отпускай короткие ноты. В среднем разделе по полной партитуре найди момент, когда скачущий рисунок переходит в левую руку.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=schumann-wild-horseman">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/SchumannR/O68/schumann-op68-08-cavalier-sauvage/schumann-op68-08-cavalier-sauvage-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="burgmuller-arabesque" aria-labelledby="burgmuller-arabesque-title">
+        <h3 id="burgmuller-arabesque-title">Фридрих Бургмюллер · Арабеска</h3>
+        <p>Ля минор, Op. 100 № 2. Этюд на ровные шестнадцатые поверх лёгких аккордов.</p>
+        <figure class="score score-wide" id="burgmuller-arabesque-example" tabindex="0">
+          <canvas class="requires-js" width="710" height="204" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-continues
+            data-score="A4/s/1 B4/s/2 C5/s/3 B4/s/2 A4/e/1 R/e | A4/s/1 B4/s/2 C5/s/3 D5/s/4 E5/e/5 R/e |"
+            data-bass="A3+C4+E4/q/531 A3+C4+E4/q/531 | A3+C4+E4/q/531 A3+C4+E4/q/531 |"></canvas>
+          <figcaption>Такты 3–4, вступление правой руки после двух тактов аккордов.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="burgmuller-arabesque-example" data-voice="both" data-beat-length=".69">Послушать фрагмент</button>
+        <ol>
+          <li>Начни обе группы с ля большим пальцем. В первой вернись с до на ля, во второй пройди по пяти соседним клавишам до ми.</li>
+          <li>Левой поставь пальцы 5–3–1 на ля–до–ми. Отдельно сыграй по два коротких аккорда на такт, сохраняя один пульс.</li>
+          <li>Соедини руки медленно. Второй аккорд совпадает с последней нотой группы, после неё у правой восьмая пауза. По полным нотам проверь первую и вторую концовки повторов.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=burgmuller-arabesque">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-02/25EF-02-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="bach-invention" aria-labelledby="bach-invention-title">
+        <h3 id="bach-invention-title">Иоганн Себастьян Бах · Инвенция до мажор</h3>
+        <p>Двухголосная инвенция № 1, BWV 772. Руки по очереди проводят один и тот же мотив.</p>
+        <figure class="score score-wide" id="bach-invention-example" tabindex="0">
+          <canvas class="requires-js" width="910" height="213" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-continues
+            data-score="R/s C4/s/1 D4/s/2 E4/s/3 F4/s/4 D4/s/2 E4/s/3 C4/s/1 G4/e/2 C5/e/4 B4/e/3/prall:C5 C5/e/4 | D5/s/5 G4/s/1 A4/s/2 B4/s/3 C5/s/4 A4/s/2 B4/s/3 G4/s/1 D5/e/2 G5/e/5 F5/e/4/prall:G5 G5/e/5 |"
+            data-bass="R/h R/s C3/s/5 D3/s/4 E3/s/3 F3/s/2 D3/s/4 E3/s/3 C3/s/5 | G3/e/1 G2/e/5 R/q R/s G3/s/5 A3/s/4 B3/s/3 C4/s/2 A3/s/4 B3/s/3 G3/s/5 |"></canvas>
+          <figcaption>Такты 1–2. Мордент над си звучит как си–до–си, а над фа — как фа–соль–фа.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="bach-invention-example" data-voice="both" data-beat-length=".87">Послушать фрагмент</button>
+        <ol>
+          <li>Сыграй правой до–ре–ми–фа–ре–ми–до. Мотив начинается после шестнадцатой паузы. Запомни движение 1–2–3–4–2–3–1.</li>
+          <li>Повтори тот же рисунок левой на октаву ниже пальцами 5–4–3–2–4–3–5. Её первое до вступает через шестнадцатую после начала третьей доли.</li>
+          <li>Соединяй руки от третьей доли первого такта. Сначала чуть выдели вступление левой, затем сыграй оба голоса ровно. Во втором такте найди тот же мотив от соль.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=bach-invention">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/BachJS/BWV772/bach-invention-01/bach-invention-01-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="satie-gnossienne" aria-labelledby="satie-gnossienne-title">
+        <h3 id="satie-gnossienne-title">Эрик Сати · Гноссиенна № 1</h3>
+        <p>Фа минор, Lent. В партитуре нет обозначения размера и регулярных тактовых черт. Повторяющийся бас помогает держать пульс.</p>
+        <figure class="score score-wide" id="satie-gnossienne-example" tabindex="0">
+          <canvas class="requires-js" width="660" height="250" aria-hidden="true" data-key-signs="-4" data-unbarred data-continues
+            data-score="R/q C5/e/2 Eb5/e/4 D5/q/3 C5/q/2 | B4/h/1/grace:C5 B4/h/1/grace:C5 |"
+            data-bass="F2/w/5 | F2/w/5 |"
+            data-bass-inner="R/q Ab3+C4+F4/h/531 Ab3+C4+F4/q/531 | R/q Ab3+C4+F4/h/531 Ab3+C4+F4/q/531 |"></canvas>
+          <figcaption>Начальная фраза. Маленькое до перед каждым си — короткий форшлаг.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="satie-gnossienne-example" data-voice="both" data-beat-length=".76">Послушать фрагмент</button>
+        <ol>
+          <li>Правой сыграй до–ми♭–ре–до пальцами 2–4–3–2, затем два си большим. Когда мелодия получается спокойно, добавь перед каждым си лёгкое до вторым пальцем.</li>
+          <li>Левой возьми низкое фа мизинцем и перенеси кисть на ля♭–до–фа с пальцами 5–3–1. Педаль поможет удержать бас при переносе.</li>
+          <li>Разучи один цикл сопровождения по счёту «раз, два, три, четыре». Бас входит на «раз», аккорд на «два» и «четыре». Затем сыграй мелодию свободнее, сохраняя этот пульс.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=satie-gnossienne">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/SatieE/Gnossienne/no_1/no_1-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="mozart-sonata-facile" aria-labelledby="mozart-sonata-facile-title">
+        <h3 id="mozart-sonata-facile-title">Вольфганг Амадей Моцарт · Соната до мажор</h3>
+        <p>K. 545, I часть, Allegro. Под мелодией звучит альбертиев бас. Звуки аккорда идут в порядке «нижний, верхний, средний, верхний».</p>
+        <figure class="score score-wide" id="mozart-sonata-facile-example" tabindex="0">
+          <canvas class="requires-js" width="730" height="226" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-bass-clef="treble" data-continues
+            data-score="C5/h/1 E5/q/3 G5/q/5 | B4/dq/1 C5/s/2 D5/s/3 C5/q/2 R/q |"
+            data-bass="C4/e/5 G4/e/1 E4/e/3 G4/e/1 C4/e/5 G4/e/1 E4/e/3 G4/e/1 | D4/e/4 G4/e/1 F4/e/2 G4/e/1 C4/e/5 G4/e/1 E4/e/3 G4/e/1 |"></canvas>
+          <figcaption>Такты 1–2. Оба стана в скрипичном ключе. Две шестнадцатые начинаются на середине второй доли второго такта.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="mozart-sonata-facile-example" data-voice="both" data-beat-length=".76">Послушать фрагмент</button>
+        <ol>
+          <li>Правой сыграй до–ми–соль пальцами 1–3–5. К началу второго такта перенеси большой на си. Короткие до и ре сыграй пальцами 2–3 и вернись на до вторым.</li>
+          <li>Левой повторяй до–соль–ми–соль пальцами 5–1–3–1. На ре–соль–фа–соль попробуй 4–1–2–1. Слегка поворачивай предплечье к очередной клавише.</li>
+          <li>Соедини руки, считая восьмые. Короткое ре правой во втором такте звучит между двумя восьмыми левой. Продолжи по партитуре до гаммообразных пассажей.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=mozart-sonata-facile">Ноты и аудио I части</a>
+          <a href="https://www.mutopiaproject.org/ftp/MozartWA/KV545/K545-1/K545-1-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="beethoven-pathetique" aria-labelledby="beethoven-pathetique-title">
+        <h3 id="beethoven-pathetique-title">Людвиг ван Бетховен · Патетическая соната</h3>
+        <p>Op. 13, II часть, Adagio cantabile, ля-бемоль мажор. Мелодия звучит как песня над басом и тихими шестнадцатыми.</p>
+        <figure class="score score-wide" id="beethoven-pathetique-example" tabindex="0">
+          <canvas class="requires-js" width="590" height="203" aria-hidden="true" data-meter="2/4" data-key-signs="-4" data-clef="bass" data-continues
+            data-score="C4/q/4 Bb3/q/3 | Eb4/dq/5 Db4/e/4 |"
+            data-bass="Ab2/q/4 Db3/q/2 | C3/q/1 G2/q/4 |"></canvas>
+          <figcaption>Мелодия и бас тактов 1–2 в басовых ключах. Внутренний голос разучи по полной партитуре.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="beethoven-pathetique-example" data-voice="both" data-beat-length="1.15">Послушать мелодию и бас</button>
+        <ol>
+          <li>Сыграй правой до–си♭–ми♭–ре♭ пальцами 4–3–5–4. На ми♭ с точкой отсчитай три восьмые и перейди на ре♭ на последнюю восьмую такта.</li>
+          <li>Левой выучи опорные ля♭–ре♭–до–соль пальцами 4–2–1–4. Спой верхнюю фразу, пока играешь один бас, затем сыграй обе линии вместе.</li>
+          <li>Добавь шестнадцатые правой по партитуре. В первом такте под до чередуй ля♭ и ми♭, затем под си♭ — соль и ми♭. Сохраняй верхнюю ноту, пока пальцы играют тихий внутренний голос.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=beethoven-pathetique">Ноты и аудио II части</a>
+          <a href="https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-2/pathetique-2-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="grieg-march-of-the-dwarfs" aria-labelledby="grieg-march-of-the-dwarfs-title">
+        <h3 id="grieg-march-of-the-dwarfs-title">Эдвард Григ · Шествие гномов</h3>
+        <p>Ре минор, Op. 54 № 3 из «Лирических пьес». Над ровным шагом баса верхний голос аккордов спускается по полутонам.</p>
+        <figure class="score score-wide" id="grieg-march-of-the-dwarfs-example" tabindex="0">
+          <canvas class="requires-js" width="845" height="230" aria-hidden="true" data-meter="2/4" data-key-signs="-1" data-continues
+            data-score="A4/e/5 D4+F4+D5/e/125 D4+F4+D5/e/125 D4+F4+C#5/e/125 | D4+F4+C#5/e/125 D4+F4+C5/e/125 D4+F4+C5/e/125 D4+F4+B4/e/124 | D4+F4+B4/e/124 D4+F4+Bb4/e/124 D4+F4+Bb4/e/124 D4+F4+A4/e/123 |"
+            data-bass="D2/e/5 A2/e/1 D2/e/5 A2/e/1 | D2/e/5 A2/e/1 D2/e/5 A2/e/1 | D2/e/5 A2/e/1 D2/e/5 A2/e/1 |"></canvas>
+          <figcaption>Такты 3–5. Цифры у аккордов читай снизу вверх. Штрихи указаны в полной партитуре.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="grieg-march-of-the-dwarfs-example" data-voice="both" data-beat-length=".72">Послушать фрагмент</button>
+        <ol>
+          <li>Правой начни с ля пятым пальцем. Затем возьми ре–фа–ре пальцами 1–2–5. Отдельно сыграй верхний голос аккордов от ре вниз через до♯, до, си и си♭ к ля.</li>
+          <li>Левой чередуй ре и ля большой октавы пальцами 5–1. Отпускай каждую клавишу после короткого звука и сохраняй ровный шаг восьмых.</li>
+          <li>Соедини руки тихо и медленно. Правой повторяй ре и фа в каждом аккорде и чуть выделяй верхний звук. По полным нотам добавь вступление и найди певучую середину в ре мажоре.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=grieg-march-of-the-dwarfs">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/GriegE/O54/Troldtog/Troldtog-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="chopin-minute-waltz" aria-labelledby="chopin-minute-waltz-title">
+        <h3 id="chopin-minute-waltz-title">Фридерик Шопен · Вальс-минутка</h3>
+        <p>Ре-бемоль мажор, Op. 64 № 1. Восьмые правой кружатся вокруг четырёх нот, а левая держит вальсовый пульс.</p>
+        <figure class="score score-wide" id="chopin-minute-waltz-example" tabindex="0">
+          <canvas class="requires-js" width="760" height="205" aria-hidden="true" data-meter="3/4" data-key-signs="-5" data-continues
+            data-score="G4/e/1 Ab4/e/2 C5/e/5 Bb4/e/3 G4/e/1 Ab4/e/2 | C5/e/5 Bb4/e/3 G4/e/1 Ab4/e/2 C5/e/5 Bb4/e/3 |"
+            data-bass="Db3/q/5 Ab3+Db4+F4/q/521 Ab3+Db4+F4/q/521 | F3/q/5 Ab3+Db4+F4/q/521 Ab3+Db4+F4/q/521 |"></canvas>
+          <figcaption>Такты 5–6, первое вступление левой руки.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="chopin-minute-waltz-example" data-voice="both" data-beat-length=".57">Послушать фрагмент</button>
+        <ol>
+          <li>Правой повторяй соль–ля♭–до–си♭ пальцами 1–2–5–3. Заметь, что во втором такте первая доля приходится на до, в середине этого рисунка.</li>
+          <li>Левой сыграй бас ре♭ мизинцем и перенеси кисть на ля♭–ре♭–фа пальцами 5–2–1. Во втором такте начни с басового фа. Два аккорда на слабых долях сыграй легко.</li>
+          <li>Сначала медленно соедини руки, отсчитывая три доли. По полной партитуре добавь четыре вступительных такта правой руки и постепенно ускорь всё начало.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=chopin-minute-waltz">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/ChopinFF/O64/chopin_valse_op64_no1/chopin_valse_op64_no1-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="debussy-arabesque" aria-labelledby="debussy-arabesque-title">
+        <h3 id="debussy-arabesque-title">Клод Дебюсси · Первая арабеска</h3>
+        <p>Ми мажор, L. 66 № 1. Триоли мелодии идут поверх ровных восьмых сопровождения.</p>
+        <figure class="score score-wide" id="debussy-arabesque-example" tabindex="0">
+          <canvas class="requires-js" width="895" height="232" aria-hidden="true" data-meter="4/4" data-key-signs="4" data-continues
+            data-score="R/q E5/te/4 F#5/te/5 C#5/te/2 E5/te/5 B4/te/1 C#5/te/3 G#4/te/1 B4/te/3 F#4/te/1 | G#4/te/3 E4/te/1 G#4/te/4 D#4/h/2 C#4/q/1 |"
+            data-bass="E2/e/5 B2/e/3 E3/e/2 G#3/e/1 B3/e/2 G#3/e/1 E3/e/2 B2/e/3 | E2/e/5 C#3/e/3 E3/e/2 G#3/e/1 C#4/e/2 G#3/e/1 E3/e/2 B2/e/3 |"></canvas>
+          <figcaption>Такты 6–7. Цифра 3 у ребра обозначает триоль, остальные цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="debussy-arabesque-example" data-voice="both" data-beat-length=".88">Послушать фрагмент</button>
+        <ol>
+          <li>Разучи правую по группам из трёх. Первые ми–фа♯–до♯ сыграй пальцами 4–5–2. В следующей группе перенеси кисть от ми к си и до♯ пальцами 5–1–3.</li>
+          <li>Левой начни с низкого ми мизинцем. Отработай переход с соль♯ большим на си указательным, перенося кисть вправо. Повтори обратное движение на спуске.</li>
+          <li>Простучи вторую долю шестого такта. Раздели её на шесть равных шагов и простучи правой 1, 3 и 5, а левой — 1 и 4. Соедини одну долю за клавиатурой, затем добавь соседние.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=debussy-arabesque">Полные ноты и аудио</a>
+          <a href="https://www.mutopiaproject.org/ftp/DebussyC/L66/debussy_Arabesque_1/debussy_Arabesque_1-a4.pdf">PDF · Mutopia</a>
+        </div>
+      </article>
+
+      <article class="tool" id="tchaikovsky-october" aria-labelledby="tchaikovsky-october-title">
+        <h3 id="tchaikovsky-october-title">Пётр Чайковский · Октябрь. Осенняя песнь</h3>
+        <p>«Времена года», Op. 37a № 10. Мелодия вступает над уже звучащим аккордом.</p>
+        <figure class="score score-wide" id="tchaikovsky-october-example" tabindex="0">
+          <canvas class="requires-js" width="590" height="224" aria-hidden="true" data-meter="4/4" data-key-signs="-1" data-continues
+            data-score="R/q F5/h/5 E5/q/4 |"
+            data-score-inner="F4+A4/h/13 G4+A4/h/23 |"
+            data-bass="D3+A3+D4/h/521 D3+A3+C#4/h/521 |"></canvas>
+          <figcaption>Первый такт. Верхнее ми связано лигой с ми следующего такта.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="tchaikovsky-october-example" data-voice="both" data-beat-length=".92">Послушать фрагмент</button>
+        <ol>
+          <li>Возьми аккорд левой рукой на первой доле. На второй доле добавь верхнее фа пятым пальцем правой, удерживая фа–ля во внутреннем голосе.</li>
+          <li>На третьей доле смени средние голоса, продолжая держать верхнее фа. На четвёртой доле сыграй ми и веди его в следующий такт.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=tchaikovsky-october">Полные ноты и аудио</a>
+        </div>
+      </article>
+
+      <article class="tool" id="heller-fluttering-leaves" aria-labelledby="heller-fluttering-leaves-title">
+        <h3 id="heller-fluttering-leaves-title">Стефан Геллер · Fluttering Leaves</h3>
+        <p>Этюд си минор, Op. 46 № 11. Восходящее арпеджио переходит из одной руки в другую.</p>
+        <figure class="score score-wide" id="heller-fluttering-leaves-example" tabindex="0">
+          <canvas class="requires-js" width="660" height="225" aria-hidden="true" data-meter="2/4" data-key-signs="2" data-continues
+            data-score="B4/s/2 C#5/s/3 | D5/e/4 R/q C#5/s/4 B4/s/3 |"
+            data-bass="R/e | B2/s/4 D3/s/2 F#3/s/2 B3/s/4 D4/s/4 F#4/s/2 R/e |"></canvas>
+          <figcaption>Затакт и первый такт. Фа♯–си в середине нижней строки сыграй правой рукой.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="heller-fluttering-leaves-example" data-voice="both" data-beat-length=".9">Послушать фрагмент</button>
+        <ol>
+          <li>Сыграй нижнюю строку отдельно группами по две ноты. Начни левой (4–2), передай фа♯–си правой (2–4), затем вернись к левой на ре–фа♯ (4–2).</li>
+          <li>Добавь верхнее ре на первую долю такта. В конце такта верни правую к до♯–си. Соедини переходы без педали в ровном медленном пульсе.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=heller-fluttering-leaves">Открыть полные ноты</a>
+        </div>
+      </article>
+
+      <article class="tool" id="mayer-etude-15" aria-labelledby="mayer-etude-15-title">
+        <h3 id="mayer-etude-15-title">Карл Майер · Этюд соль минор</h3>
+        <p>Op. 340 № 15. Обе руки по очереди продолжают одну восходящую фигуру.</p>
+        <figure class="score score-wide" id="mayer-etude-15-example" tabindex="0">
+          <canvas class="requires-js" width="835" height="219" aria-hidden="true" data-meter="2/4" data-key-signs="-2" data-continues
+            data-score="R/e Bb3/ts/1 D4/ts/2 G4/ts/5 C#5/e/3 D5/e/2 | R/e C4/ts/1 D4/ts/2 F#4/ts/5 E5/e/2 D5/e/3 |"
+            data-bass="G2/ts/5 D3/ts/2 G3/ts/1 R/e S/q | A2/ts/5 D3/ts/3 A3/ts/1 R/e S/q |"></canvas>
+          <figcaption>Первые два такта. Цифра 3 у ребра обозначает триоль. Последние две восьмые каждого такта сыграй левой рукой.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="mayer-etude-15-example" data-voice="both" data-beat-length=".94">Послушать фрагмент</button>
+        <ol>
+          <li>Раздели первую долю на две восьмые. На первой сыграй три звука левой, на второй сыграй три звука правой пальцами 1–2–5.</li>
+          <li>Пока правая заканчивает триоль, перенеси левую наверх. На второй доле первого такта сыграй до♯–ре пальцами 3–2. Во втором такте сыграй ми–ре пальцами 2–3.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=mayer-etude-15">Открыть полные ноты</a>
+        </div>
+      </article>
+
+      <article class="tool" id="rachmaninoff-italian-polka" aria-labelledby="rachmaninoff-italian-polka-title">
+        <h3 id="rachmaninoff-italian-polka-title">Сергей Рахманинов · Итальянская полька</h3>
+        <p>Оригинальная версия для фортепиано в четыре руки. Primo играет в верхнем регистре, Secondo поддерживает танцевальный пульс в нижнем.</p>
+        <figure class="score score-wide" id="rachmaninoff-italian-polka-example" tabindex="0">
+          <canvas class="requires-js" width="760" height="210" aria-hidden="true" data-meter="2/4" data-key-signs="-6" data-continues data-bass-clef="treble"
+            data-score="Bb4/s/1 Eb5/s/2 Gb5/s/3 | Eb5+Gb5+Bb5/e/135 Eb5+Gb5+Bb5/s/135 Cb6/s/5 Bb5/e/4 Eb5+Gb5/e/12 |"
+            data-bass="R/de | Bb4/e/3 Bb4/s/3 Cb5/s/2 Bb4/e/3 Gb4/e/5 |"></canvas>
+          <figcaption>Primo, затакт и первый такт. Обе строки записаны в скрипичном ключе.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="rachmaninoff-italian-polka-example" data-voice="both" data-beat-length=".8">Послушать Primo</button>
+        <figure class="score score-wide" id="rachmaninoff-italian-polka-example-secondo" tabindex="0">
+          <canvas class="requires-js" width="760" height="240" aria-hidden="true" data-meter="2/4" data-key-signs="-6" data-continues data-clef="bass"
+            data-score="R/de | R/e Gb3+Bb3+Eb4+Gb4/e/1235 R/e Gb3+Bb3+Eb4/e/123 |"
+            data-bass="R/de | Eb2+Eb3/e/51 R/e Bb1+Bb2/e/51 R/e |"></canvas>
+          <figcaption>Secondo, затакт и первый такт. Бас звучит на долях, аккорды заполняют промежутки.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="rachmaninoff-italian-polka-example-secondo" data-voice="both" data-beat-length=".8">Послушать Secondo</button>
+        <ol>
+          <li>Primo начинает с трёх шестнадцатых. Собери первый аккорд правой заранее и в первом такте легко отпусти короткие ноты, отмеченные точками в издании.</li>
+          <li>Secondo чередует басовую октаву левой и аккорд правой на «раз-и, два-и». Проговорите этот счёт вместе и соедините обе партии с первого полного такта, затем добавьте затакт.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=rachmaninoff-italian-polka">Открыть полные ноты</a>
+        </div>
+      </article>
+
+      <article class="tool" id="griboyedov-waltz" aria-labelledby="griboyedov-waltz-title">
+        <h3 id="griboyedov-waltz-title">Александр Грибоедов · Вальс ми минор</h3>
+        <p>Вальс № 2, Allegretto. Помета piano con dolcezza в начале пьесы подсказывает играть тихо и мягко.</p>
+        <figure class="score score-wide" id="griboyedov-waltz-example" tabindex="0">
+          <canvas class="requires-js" width="595" height="234" aria-hidden="true" data-meter="3/4" data-key-signs="1" data-continues
+            data-score="A5/e/4 B5/e/5 A5/e/4 G5/e/3 E5/e/1 A5/e/5 |"
+            data-bass="E3/dh/5 |"
+            data-bass-inner="R/q G3+B3+E4/q/421 G3+B3+E4/q/421 |"></canvas>
+          <figcaption>Первый такт. Нижнее ми и два аккорда записаны отдельными голосами. Педаль обозначена в полных нотах.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="griboyedov-waltz-example" data-voice="both" data-beat-length=".77">Послушать фрагмент</button>
+        <ol>
+          <li>Сыграй шесть восьмых правой рукой на «раз-и, два-и, три-и», сохраняя одну связную фразу до следующего такта.</li>
+          <li>Левой отработай перенос с басового ми на два лёгких аккорда. Затем добавь педаль по знакам издания, чтобы ми продолжало звучать после переноса.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=griboyedov-waltz">Полные ноты и аудио</a>
+        </div>
+      </article>
+
+      <article class="tool" id="czerny-etude-35" aria-labelledby="czerny-etude-35-title">
+        <h3 id="czerny-etude-35-title">Карл Черни · Этюд № 35</h3>
+        <p>Op. 818 № 35, Molto animato. Длинные ноты мелодии звучат над шестнадцатыми двух рук.</p>
+        <figure class="score score-wide" id="czerny-etude-35-example" tabindex="0">
+          <canvas class="requires-js" width="765" height="235" aria-hidden="true" data-meter="6/8" data-key-signs="1" data-continues
+            data-score="B4/dq/5 B4/dq/5 |"
+            data-score-inner="S/de A3/s/1 G4/s/3 E4/s/1 S/de A3/s/1 A4/s/4 F#4/s/2 |"
+            data-bass="E2/s/5 E3/s/1 G3/s/2 S/de D#2/s/5 D#3/s/1 F#3/s/2 S/de |"></canvas>
+          <figcaption>Первый такт. Нижнее ля в верхней строке возьми левой рукой, пока правая держит си.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="czerny-etude-35-example" data-voice="both" data-beat-length=".92">Послушать фрагмент</button>
+        <ol>
+          <li>Сыграй си мизинцем правой на каждую большую долю. Под ним разучи цепочку из шести шестнадцатых, начиная с баса.</li>
+          <li>Доведи левую руку до ля, продолжая дугу, указанную в издании. Заверши группу двумя нотами правой под удержанным си. Повтори эту схему со второй доли.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=czerny-etude-35">Открыть полные ноты</a>
+        </div>
+      </article>
+
+      <article class="tool" id="chopin-waltz-c-sharp-minor" aria-labelledby="chopin-waltz-c-sharp-minor-title">
+        <h3 id="chopin-waltz-c-sharp-minor-title">Фридерик Шопен · Вальс до-диез минор</h3>
+        <p>Op. 64 № 2, Tempo giusto. Первая фраза строится на затакте и двух парах долгих нот.</p>
+        <figure class="score score-wide" id="chopin-waltz-c-sharp-minor-example" tabindex="0">
+          <canvas class="requires-js" width="740" height="206" aria-hidden="true" data-meter="3/4" data-key-signs="4" data-continues
+            data-score="G#4/q~/1 | G#4+E5/dh/15 | F##4+D#5/dh/15 |"
+            data-bass="R/q | C#2/q/5 G#3+C#4+E4/q/531 G#3+C#4+E4/q/531 | D#2/q/5 D#3+A#3+C#4/q/521 D#3+A#3+C#4/q/521 |"></canvas>
+          <figcaption>Затакт и первые два полных такта. Держи соль♯ из затакта и добавь ми на первой доле.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="chopin-waltz-c-sharp-minor-example" data-voice="both" data-beat-length=".73">Послушать фрагмент</button>
+        <ol>
+          <li>Возьми соль♯ первым пальцем. Не отпуская его, добавь ми пятым пальцем и удерживай оба звука до следующего такта.</li>
+          <li>Отдельно повтори бас и два лёгких аккорда левой. Во втором такте сыграй фа-дубль-диез на клавише соль и удерживай его вместе с ре♯.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=chopin-waltz-c-sharp-minor">Полные ноты и аудио</a>
+        </div>
+      </article>
+
+      <article class="tool" id="chopin-waltz-a-minor" aria-labelledby="chopin-waltz-a-minor-title">
+        <h3 id="chopin-waltz-a-minor-title">Фридерик Шопен · Вальс ля минор</h3>
+        <p>B. 150, Allegretto. Затакт ведёт к мелодии над басом и двумя аккордами в каждом такте.</p>
+        <figure class="score score-wide" id="chopin-waltz-a-minor-example" tabindex="0">
+          <canvas class="requires-js" width="710" height="222" aria-hidden="true" data-meter="3/4" data-key-signs="0" data-continues
+            data-score="E4/q/1 | A4/e/1 B4/e/2 C5/q/3 C5/q/3 | D5/e/2 E5/e/3 F5/h/4 |"
+            data-bass="R/q | A1/q/5 A3+C4+E4/q/531 A3+C4+E4/q/531 | D2/q/5 A3+D4+F4/q/521 A3+D4+F4/q/521 |"></canvas>
+          <figcaption>Затакт и первые два полных такта.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="chopin-waltz-a-minor-example" data-voice="both" data-beat-length=".74">Послушать фрагмент</button>
+        <ol>
+          <li>Сыграй затактное ми большим пальцем и сразу перенеси кисть к ля. На повторном до сохрани третий палец, освобождая клавишу между нажатиями.</li>
+          <li>Левой сыграй низкое ля мизинцем, затем перенеси руку на аккорд ля–до–ми. Смотри на точку приземления и сохраняй три ровные доли при скачке.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=chopin-waltz-a-minor">Полные ноты и аудио</a>
+        </div>
+      </article>
+
+      <article class="tool" id="villoldo-el-choclo" aria-labelledby="villoldo-el-choclo-title">
+        <h3 id="villoldo-el-choclo-title">Анхель Вильольдо · El Choclo</h3>
+        <p>Аргентинское танго. Начало темы удобно разучить отдельно правой рукой.</p>
+        <figure class="score score-wide" id="villoldo-el-choclo-example" tabindex="0">
+          <canvas class="requires-js" width="690" height="132" aria-hidden="true" data-meter="2/4" data-key-signs="-1" data-continues
+            data-score="A4/s/1 A4/s/1 Bb4/s/2 | Bb4/s/2 A4/s/1 A4/s/1 D5/s/3 D5/s/1 F5/s/2 F5/s/2 Bb5/s/5 |"></canvas>
+          <figcaption>Правая рука, затакт и первый такт. В полной партитуре левая вступает на первой доле такта.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="villoldo-el-choclo-example" data-beat-length=".92">Послушать фрагмент</button>
+        <ol>
+          <li>Раздели долю на четыре шестнадцатые. Сыграй ля–ля–си♭ на второй, третьей и четвёртой, затем войди в первый такт.</li>
+          <li>В первом такте сыграй две группы по четыре шестнадцатых. Между группами поменяй палец на повторяющемся ре с третьего на первый, чтобы свободно дойти до верхнего си♭.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=villoldo-el-choclo">Открыть полные ноты</a>
+        </div>
+      </article>
+
+      <article class="tool" id="chopin-fantaisie-impromptu" aria-labelledby="chopin-fantaisie-impromptu-title">
+        <h3 id="chopin-fantaisie-impromptu-title">Фридерик Шопен · Фантазия-экспромт</h3>
+        <p>Op. 66, до-диез минор. В начале темы на каждой доле четыре шестнадцатые правой накладываются на три звука левой.</p>
+        <figure class="score score-wide" id="chopin-fantaisie-impromptu-example" tabindex="0">
+          <canvas class="requires-js" width="1015" height="225" aria-hidden="true" data-meter="4/4" data-key-signs="4" data-continues
+            data-score="R/s G#4/s/2 A4/s/3 G#4/s/2 F##4/s/1 G#4/s/2 C#5/s/3 E5/s/5 D#5/s/4 C#5/s/2 D#5/s/4 C#5/s/2 B#4/s/1 C#5/s/2 E5/s/3 G#5/s/5 |"
+            data-bass="C#3/te/5 G#3/te/3 C#4/te/2 E4/te/1 C#4/te/2 G#3/te/3 E3/te/5 G#3/te/3 C#4/te/2 E4/te/1 C#4/te/2 G#3/te/3 |"></canvas>
+          <figcaption>Такт 5, начало темы после четырёх тактов вступления.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="chopin-fantaisie-impromptu-example" data-voice="both" data-beat-length="1.17">Послушать фрагмент</button>
+        <ol>
+          <li>Простучи одну долю из 12 равных шагов. Правая приходится на шаги 1, 4, 7 и 10, левая — на 1, 5 и 9.</li>
+          <li>Перенеси рисунок на клавиши со второй доли фрагмента, где обе руки играют с начала доли. Затем добавь первую долю с шестнадцатой паузой в правой.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=chopin-fantaisie-impromptu">Полные ноты и аудио</a>
+        </div>
+      </article>
+
+      <article class="tool" id="dvorak-slavonic-dance-2" aria-labelledby="dvorak-slavonic-dance-2-title">
+        <h3 id="dvorak-slavonic-dance-2-title">Антонин Дворжак · Славянский танец ми минор</h3>
+        <p>Op. 72 № 2, B. 145. Оригинальный дуэт для фортепиано в четыре руки. В издании он обозначен как танец X, со сквозной нумерацией двух тетрадей.</p>
+        <figure class="score score-wide" id="dvorak-slavonic-dance-2-example" tabindex="0">
+          <canvas class="requires-js" width="620" height="132" aria-hidden="true" data-meter="3/8" data-key-signs="1" data-continues
+            data-score="R/s E5/s/3 E5/s/2 E5/s/1 E5/s/2 E5/s/1 |"></canvas>
+          <figcaption>Primo, левая рука, первый такт. Пять повторов ми после шестнадцатой паузы.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="dvorak-slavonic-dance-2-example" data-beat-length=".95">Послушать левую руку Primo</button>
+        <figure class="score score-wide" id="dvorak-slavonic-dance-2-example-secondo" tabindex="0">
+          <canvas class="requires-js" width="620" height="210" aria-hidden="true" data-meter="3/8" data-key-signs="1" data-continues data-clef="bass"
+            data-score="R/s E3/s/1 G3+E4/s/25 R/s R/s G3+E4/s/25 |"
+            data-bass="E2/s/5 R/s R/e E3/s/1 R/s |"></canvas>
+          <figcaption>Secondo, первый такт. Обе строки читаются в басовом ключе.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="dvorak-slavonic-dance-2-example-secondo" data-voice="both" data-beat-length=".95">Послушать Secondo</button>
+        <ol>
+          <li>В партии Primo повтори ми пальцами 3–2–1–2–1. Дай клавише подняться после каждого нажатия, сохраняя одинаковую длину всех пяти нот.</li>
+          <li>В партии Secondo считай шесть шестнадцатых. Левая играет на первой и пятой, правая — на второй, третьей и шестой. Соедините партии, ориентируясь на первое ми Secondo.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=dvorak-slavonic-dance-2">Открыть полные ноты</a>
+        </div>
+      </article>
+
+      <article class="tool" id="joplin-the-entertainer" aria-labelledby="joplin-the-entertainer-title">
+        <h3 id="joplin-the-entertainer-title">Скотт Джоплин · The Entertainer</h3>
+        <p>Регтайм для фортепиано, 1902 год. Во вступлении обе руки играют один рисунок на расстоянии октавы.</p>
+        <figure class="score score-wide" id="joplin-the-entertainer-example" tabindex="0">
+          <canvas class="requires-js" width="855" height="235" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-continues data-bass-clef="treble"
+            data-score="D6/s/3 E6/s/4 C6/s/2 A5/s~/1 A5/s B5/s/3 G5/e/1 | D5/s/3 E5/s/4 C5/s/2 A4/s~/1 A4/s B4/s/3 G4/e/1 |"
+            data-bass="D5/s/2 E5/s/1 C5/s/3 A4/s~/5 A4/s B4/s/3 G4/e/5 | D4/s/2 E4/s/1 C4/s/3 A3/s~/5 A3/s B3/s/3 G3/e/5 |"></canvas>
+          <figcaption>Первые два такта вступления. Левая рука читает нижнюю строку в скрипичном ключе.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="joplin-the-entertainer-example" data-voice="both" data-beat-length=".96">Послушать фрагмент</button>
+        <ol>
+          <li>Разучи ре–ми–до–ля каждой рукой отдельно. Удержи ля через границу долей на две шестнадцатые, затем сыграй си и соль.</li>
+          <li>Начни обеими руками в октаву. Перед вторым тактом перенеси обе руки на октаву ниже. Основная тема начинается после четырёх тактов вступления.</li>
+        </ol>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=joplin-the-entertainer">Полные ноты и аудио</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="shell repertoire" id="music-workshop" aria-labelledby="music-workshop-title">
+      <h2 class="section-title" id="music-workshop-title">Музыкальная мастерская</h2>
+      <p class="section-intro">Сними мелодию с записи, подыграй песне, придумай ответ или сыграй партию в дуэте.</p>
+      <nav class="repertoire-links" aria-label="Разделы мастерской">
+        <a href="#workshop-ear">От записи к клавишам</a>
+        <a href="#workshop-accompaniment">Аккомпанемент к песне</a>
+        <a href="#workshop-improv">Импровизация</a>
+        <a href="#workshop-duet">Ансамбль</a>
+        <a href="#workshop-film">Музыка кино</a>
+      </nav>
+
+      <article class="tool" id="workshop-ear" aria-labelledby="workshop-ear-title">
+        <h3 id="workshop-ear-title">От записи к клавишам</h3>
+        <p>Послушай фразу целиком, затем подбирай её по одному такту. Открой ответ после своей попытки и сыграй по нотам вместе с записью.</p>
+        <section>
+          <h4>1. Сними мелодию и ритм</h4>
+          <p>Послушай четыре такта. Сначала простучи ритм, затем подбери мелодию правой рукой. Первая нота — до второй октавы (C5).</p>
+          <div class="controls">
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-melody" data-beat-length=".62">Послушать</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-melody" data-beat-length=".99">Медленно</button>
+          </div>
+          <details>
+            <summary>Открыть ноты и проверить себя</summary>
+            <figure class="score score-wide" id="workshop-ear-melody" tabindex="0">
+              <canvas class="requires-js" width="665" height="131" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-continues
+                data-score="C5/q/1 D5/e/2 E5/e/3 | G5/q/5 E5/q/3 | D5/e/2 E5/e/3 D5/q/2 | C5/h/1 |"></canvas>
+              <figcaption>Во втором такте соль звучит на «раз», ми — на «два». Сравни этот ритм с двумя восьмыми в третьем такте.</figcaption>
+            </figure>
+          </details>
+        </section>
+        <section>
+          <h4>2. Найди мелодию и бас</h4>
+          <p>Сними мелодию, затем послушай только бас. В каждом такте он начинается на «раз» и держится все три доли. Первая нота мелодии — соль первой октавы (G4).</p>
+          <div class="controls">
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-bass" data-voice="both" data-beat-length=".62" data-bass-volume=".135">Послушать</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-bass" data-voice="both" data-beat-length=".99" data-bass-volume=".135">Медленно</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-bass" data-voice="lower" data-beat-length=".99" data-bass-volume=".135">Только бас</button>
+          </div>
+          <details>
+            <summary>Открыть ноты и проверить себя</summary>
+            <figure class="score score-wide" id="workshop-ear-bass" tabindex="0">
+              <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="3/4" data-key-signs="1"
+                data-score="G4/q/1 B4/q/3 D5/q/5 | A4/q/2 B4/e/3 C5/e/4 D5/q/5 | E5/q/5 C5/q/3 A4/q/1 | G4/dh/1 |"
+                data-bass="G3/dh/1 | B2/dh/5 | C3/dh/4 | G3/dh/1 |"></canvas>
+              <figcaption>Бас по тактам — соль, си, до, соль. Переиграй мелодию правой вместе с найденным басом.</figcaption>
+            </figure>
+          </details>
+        </section>
+        <section>
+          <h4>3. Восстанови фразу с аккордами</h4>
+          <p>Найди верхнюю мелодию и самую низкую ноту на каждом «раз». Затем определи, какая терция звучит над каждым басом, и назови четыре аккорда.</p>
+          <div class="controls">
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-chords" data-voice="both" data-beat-length=".62" data-bass-volume=".14">Послушать</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-chords" data-voice="both" data-beat-length=".99" data-bass-volume=".14">Медленно</button>
+          </div>
+          <details>
+            <summary>Открыть ноты и проверить себя</summary>
+            <figure class="score score-wide" id="workshop-ear-chords" tabindex="0">
+              <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+                data-score="C5/q/2 E5/q/4 E5/h/4 | C5/q/2 A4/q/1 C5/h/2 | G5/q/5 E5/q/3 D5/q/2 C5/q/1 | B4/q/1 D5/q/3 G5/h/5 |"
+                data-bass="A2+C3+E3/w/531 | F2+A2+C3/w/531 | C3+E3+G3/w/531 | G2+B2+D3/w/531 |"></canvas>
+              <figcaption>Ля минор, фа мажор, до мажор, соль мажор. В первом такте терция от ля до до малая, в остальных трёх трезвучиях нижняя терция большая.</figcaption>
+            </figure>
+          </details>
+        </section>
+      </article>
+
+      <article class="tool" id="workshop-accompaniment" aria-labelledby="workshop-accompaniment-title">
+        <h3 id="workshop-accompaniment-title">Аккомпанемент к песне</h3>
+        <p>Сыграй одну учебную фразу с тремя видами сопровождения. Сначала пройди правую руку отдельно. Затем выбери рисунок левой и сохрани тот же темп мелодии.</p>
+        <h4>Аккорд на первую долю</h4>
+        <figure class="score score-wide" id="workshop-song-block" tabindex="0">
+          <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/q/3 G5/q/5 E5/q/3 D5/q/2 | C5/h/1 F5/q/4 E5/q/3 | D5/q/2 B4/q/1 D5/q/2 G5/q/5 | E5/q/3 D5/q/2 C5/h/1 |"
+            data-bass="C3+E3+G3/w/531 | F2+A2+C3/w/531 | G2+B2+D3/w/531 | C3+E3+G3/w/531 |"></canvas>
+          <figcaption>C · F · G · C. Сыграй новый аккорд на «раз» и держи его весь такт.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-song-block" data-voice="both" data-beat-length=".78">Послушать с мелодией</button>
+        <h4>Бас и аккорды</h4>
+        <figure class="score score-wide" id="workshop-song-pulse" tabindex="0">
+          <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/q/3 G5/q/5 E5/q/3 D5/q/2 | C5/h/1 F5/q/4 E5/q/3 | D5/q/2 B4/q/1 D5/q/2 G5/q/5 | E5/q/3 D5/q/2 C5/h/1 |"
+            data-bass="C3/q/5 E3+G3+C4/q/421 R/q E3+G3+C4/q/421 | F2/q/5 F3+A3+C4/q/531 R/q F3+A3+C4/q/531 | G2/q/5 G3+B3+D4/q/531 R/q G3+B3+D4/q/531 | C3/q/5 E3+G3+C4/q/421 R/q E3+G3+C4/q/421 |"></canvas>
+          <figcaption>Бас на «раз», два коротких аккорда на «два» и «четыре». На «три» левая отдыхает.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-song-pulse" data-voice="both" data-beat-length=".78">Послушать с мелодией</button>
+        <h4>Арпеджио</h4>
+        <figure class="score score-wide" id="workshop-song-arpeggio" tabindex="0">
+          <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/q/3 G5/q/5 E5/q/3 D5/q/2 | C5/h/1 F5/q/4 E5/q/3 | D5/q/2 B4/q/1 D5/q/2 G5/q/5 | E5/q/3 D5/q/2 C5/h/1 |"
+            data-bass="C3/q/5 E3/q/3 G3/q/1 E3/q/3 | F2/q/5 A2/q/3 C3/q/1 A2/q/3 | G2/q/5 B2/q/3 D3/q/1 B2/q/3 | C3/q/5 E3/q/3 G3/q/1 E3/q/3 |"></canvas>
+          <figcaption>На четырёх долях сыграй основной звук аккорда, терцию, квинту и снова терцию.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-song-arpeggio" data-voice="both" data-beat-length=".78">Послушать с мелодией</button>
+        <h4>Перенеси фразу в соль мажор</h4>
+        <p>В до мажоре первый звук — ми, третья ступень. Найди третью ступень соль мажора и начни с неё. Аккорды I, IV и V в новой тональности — G, C и D. Перенеси вместе с мелодией один из трёх рисунков левой руки.</p>
+        <details>
+          <summary>Сверить ноты в соль мажоре</summary>
+          <figure class="score score-wide" id="workshop-song-g-major" tabindex="0">
+            <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="1"
+              data-score="B4/q/3 D5/q/5 B4/q/3 A4/q/2 | G4/h/1 C5/q/4 B4/q/3 | A4/q/2 F#4/q/1 A4/q/2 D5/q/5 | B4/q/3 A4/q/2 G4/h/1 |"
+              data-bass="G2+B2+D3/w/531 | C3+E3+G3/w/531 | D3+F#3+A3/w/531 | G2+B2+D3/w/531 |"></canvas>
+            <figcaption>G · C · D · G. В третьем такте сдвинь большой палец правой с соль на фа♯. В конце верни его на соль.</figcaption>
+          </figure>
+          <button type="button" class="button requires-js" data-score-example="workshop-song-g-major" data-voice="both" data-beat-length=".78">Послушать в соль мажоре</button>
+        </details>
+      </article>
+
+      <article class="tool" id="workshop-improv" aria-labelledby="workshop-improv-title">
+        <h3 id="workshop-improv-title">Импровизация под повторяющийся бас</h3>
+        <p>Играй правой по звукам ля, до, ре, ми и соль. Начни с короткого мотива ля–до–ре на первый такт и ответь ему во втором. После фразы оставь паузу.</p>
+        <figure class="score score-wide" id="workshop-improv-bass" tabindex="0">
+          <canvas class="requires-js" width="590" height="138" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-clef="bass" data-continues
+            data-score="A2/q/5 E3/q/1 A2/q/5 E3/q/1 | E2/q/5 B2/q/1 E2/q/5 B2/q/1 |"></canvas>
+          <figcaption>Два такта баса под ля минор и ми минор. В записи они повторяются четыре раза.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-improv-bass" data-beat-length=".8" data-score-count-in data-score-repeats="4">Включить бас на 4 повтора</button>
+        <h4>Мотив и ответ</h4>
+        <figure class="score score-wide" id="workshop-improv-motif" tabindex="0">
+          <canvas class="requires-js" width="600" height="130" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-continues
+            data-score="A4/e/1 C5/e/2 D5/q/3 R/h | E5/q/4 G5/e/5 E5/e/4 R/h |"></canvas>
+          <figcaption>Ля–до–ре, затем ми–соль–ми. Каждый рисунок занимает первые две доли своего такта.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-improv-motif" data-beat-length=".8">Послушать мотив</button>
+        <h4>Вариант с другим ритмом</h4>
+        <figure class="score score-wide" id="workshop-improv-variant" tabindex="0">
+          <canvas class="requires-js" width="600" height="130" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-continues
+            data-score="A4/q/1 C5/e/2 D5/e/3 R/h | E5/e/4 G5/e/5 E5/q/4 R/h |"></canvas>
+          <figcaption>Те же ноты с другим ритмом. Сохрани паузу в конце каждого такта, прежде чем подхватить следующий.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-improv-variant" data-beat-length=".8">Послушать вариант</button>
+        <p>На следующем круге возьми те же ноты и придумай свой ритм. На первую долю второго такта попробуй поставить ми или соль из аккорда ми минор.</p>
+      </article>
+
+      <article class="tool" id="workshop-duet" aria-labelledby="workshop-duet-title">
+        <h3 id="workshop-duet-title">Ансамбль под вторую партию</h3>
+        <p>Сыграй одну из двух партий «Итальянской польки» Рахманинова. Здесь четыре первых полных такта после затакта. Два щелчка перед началом показывают темп. С первым звуком записи начни свой такт.</p>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="workshop-polka-primo" data-voice="both" data-beat-length=".92" data-score-count-in>Слушать Primo · играть Secondo</button>
+          <button type="button" class="button requires-js" data-score-example="workshop-polka-secondo" data-voice="both" data-beat-length=".92" data-score-count-in>Слушать Secondo · играть Primo</button>
+          <button type="button" class="button requires-js" data-score-example="workshop-polka-parts" data-voice="both" data-beat-length=".92" data-score-count-in data-score-parallel>Послушать обе партии</button>
+        </div>
+        <div id="workshop-polka-parts">
+          <figure class="score score-wide" id="workshop-polka-primo" tabindex="0">
+            <canvas class="requires-js" width="920" height="222" aria-hidden="true" data-meter="2/4" data-key-signs="-6" data-bass-clef="treble" data-continues
+              data-score="Eb5+Gb5+Bb5/e/135 Eb5+Gb5+Bb5/s Cb6/s/5 Bb5/e!/4 Eb5+Gb5/e!/12 | Ab5/e!/3 F5+Ab5+Bb5/e!/135 F5+Ab5+Bb5/q | Bb5/e/5 F5+Ab5+Bb5/s/135 Cb6/s Bb5/e!/4 F5/e!/1 | Gb5/e!/2 Eb5+Gb5+Bb5/e!/135 Eb5+Gb5+Bb5/q |"
+              data-bass="Bb4/e/3 Bb4/s/3 Cb5/s/2 Bb4/e!/3 Gb4/e!/5 | Ab4/e!/4 Bb4/e!/3 Bb4/q/3 | Bb4/e/3 Bb4/s/3 Cb5/s/2 Bb4/e!/3 F4+Bb4/e!/51 | Gb4+Bb4/e!/53 Bb4/e!/3 Bb4/q/3 |"></canvas>
+            <figcaption>Primo, верхняя партия. Оба стана в скрипичном ключе.</figcaption>
+          </figure>
+          <figure class="score score-wide" id="workshop-polka-secondo" tabindex="0">
+            <canvas class="requires-js" width="920" height="238" aria-hidden="true" data-meter="2/4" data-key-signs="-6" data-clef="bass" data-continues
+              data-score="R/e Gb3+Bb3+Eb4+Gb4/e/1235 R/e Gb3+Bb3+Eb4/e/123 | R/e Ab3+Bb3+F4/e!/125 Ab3+Bb3+F4/q | R/e Ab3+Bb3+F4/e!/125 R/e Ab3+Bb3+D4/e/124 | R/e Gb3+Bb3+Eb4+Gb4/e!/1235 Gb3+Bb3+Eb4+Gb4/q |"
+              data-bass="Eb2+Eb3/e/51 R/e Bb1+Bb2/e/51 R/e | D2+D3/e/51 R/e R/q | D2+D3/e/51 R/e Bb1+Bb2/e/51 R/e | Eb2+Eb3/e/51 R/e R/q |"></canvas>
+            <figcaption>Secondo, нижняя партия. Оба стана в басовом ключе. Во втором и третьем тактах бас начинается с ре-бекара.</figcaption>
+          </figure>
+        </div>
+        <p>Если играешь Secondo, держи пульс по басу. Если играешь Primo, сначала простучи шестнадцатые, затем добавь их поверх сопровождения.</p>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=rachmaninoff-italian-polka">Открыть полные ноты дуэта</a>
+        </div>
+      </article>
+
+      <article class="tool" id="workshop-film" aria-labelledby="workshop-film-title">
+        <h3 id="workshop-film-title">Как устроена музыка кино</h3>
+        <p>Сравни три звучания одной учебной темы. Сначала послушай их подряд. Затем сыграй один вариант и поменяй только один элемент — бас, регистр или темп. Послушай, как это меняет ощущение от фразы.</p>
+        <h4>Светлая гармония</h4>
+        <figure class="score score-wide" id="workshop-film-bright" tabindex="0">
+          <canvas class="requires-js" width="605" height="206" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="E5/e/2 G5/e/4 A5/q/5 | G5/q/4 E5/q/2 |"
+            data-bass="C3+G3/q/51 E3+G3/q/31 | C3+G3/h/51 |"></canvas>
+          <figcaption>Мотив звучит над до мажором. Прислушайся к спокойному возвращению на до в басу.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-film-bright" data-voice="both" data-beat-length=".8">Послушать</button>
+        <h4>Тревожное повторение</h4>
+        <figure class="score score-wide" id="workshop-film-dark" tabindex="0">
+          <canvas class="requires-js" width="605" height="206" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="E5/e/2 G5/e/4 A5/q/5 | G5/q/4 E5/q/2 |"
+            data-bass="A2/e/5 E3/e/1 A2/e/5 E3/e/1 | F2/e/5 C3/e/1 F2/e/5 C3/e/1 |"></canvas>
+          <figcaption>Звуки мотива и темп те же. Сравни повторяющийся бас и последнее ми над фа.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-film-dark" data-voice="both" data-beat-length=".8">Послушать</button>
+        <h4>Высокий регистр и больше пространства</h4>
+        <figure class="score score-wide" id="workshop-film-space" tabindex="0">
+          <canvas class="requires-js" width="650" height="226" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="E6/e/2 G6/e/4 A6/q/5 | G6/q/4 E6/q/2 |"
+            data-bass="A2/e/5 E3/e/3 A3/e/2 C4/e/1 | C3/e/5 G3/e/3 C4/e/2 E4/e/1 |"></canvas>
+          <figcaption>Правая играет тот же мотив на октаву выше. Слева звучат арпеджио, темп медленнее.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-film-space" data-voice="both" data-beat-length="1.2">Послушать</button>
+        <p>Подбери вариант для трёх воображаемых кадров — спокойного разговора, ожидания за дверью и дальнего пейзажа. Проверь свой выбор за пианино.</p>
+      </article>
     </section>
 
     <section class="shell references" id="sources" aria-labelledby="sources-title">
@@ -1385,7 +2400,7 @@
     const semitones = [0, 2, 4, 5, 7, 9, 11];
     const marks = { '#': '♯', '##': '𝄪', b: '♭', bb: '𝄫', n: '♮', '': '' };
     const alteration = { '#': 1, '##': 2, b: -1, bb: -2, n: 0, '': 0 };
-    const duration = { w: 4, dh: 3, h: 2, q: 1, dq: 1.5, e: .5, de: .75, s: .25, te: 1 / 3 };
+    const duration = { w: 4, dh: 3, h: 2, q: 1, dq: 1.5, e: .5, de: .75, s: .25, te: 1 / 3, ts: 1 / 6 };
     const durationNames = { w: 'целая', h: 'половинная', q: 'четверть', dq: 'четверть с точкой', e: 'восьмая', s: 'шестнадцатая' };
     const pitchName = (pitch) => syllables[letters.indexOf(pitch[0])] + marks[pitch.slice(1)];
     const spelled = (pitch) => pitch[0] + marks[pitch.slice(1)];
@@ -1956,21 +2971,31 @@
       printAnswers.forEach((answer) => { answer.open = false; });
     });
 
+    function readScorePitch(written) {
+      return { pitch: written.slice(0, -1), octave: Number(written.at(-1)) };
+    }
+
     function parseVoice(text) {
       let ticks = 0;
       return text.trim().split(/\s+/).map((token) => {
         const beat = ticks / 12;
         if (token === '|') return { bar: true, beat };
-        const [note, written, fingers = ''] = token.split('/');
-        const value = written.replace(/~$/, '');
+        const [note, written, fingers = '', ornament] = token.split('/');
+        const value = written.replace(/[~!]$/, '');
         const event = { beat, value };
-        if (note !== 'R') {
+        if (note === 'S') event.hidden = true;
+        if (note !== 'R' && note !== 'S') {
           const [first, ...other] = note.split('+').map((pitch, index) => ({
-            pitch: pitch.slice(0, -1), octave: Number(pitch.at(-1)), finger: Number(fingers[index]) || undefined
+            ...readScorePitch(pitch), finger: Number(fingers[index]) || undefined
           }));
           Object.assign(event, first);
           if (other.length) event.chord = other;
           if (written.endsWith('~')) event.tie = true;
+          if (written.endsWith('!')) event.staccato = true;
+          if (ornament) {
+            const [type, auxiliary] = ornament.split(':');
+            event.ornament = { ...readScorePitch(auxiliary), type };
+          }
         }
         ticks += duration[value] * 12;
         return event;
@@ -2130,6 +3155,17 @@
     }
 
     const flagPath = new Path2D('M 0 0 C 1 6 11 8 7 18 C 8 10 2 11 0 7 Z');
+    const isSixteenth = (note) => note?.value === 's' || note?.value === 'ts';
+    const mordentPath = new Path2D('M -9 2 L -6 -2 L -3 2 L 0 -2 L 3 2 L 6 -2 L 9 2');
+
+    function drawMordent(ctx, x, y, lower = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.lineWidth = 1.7;
+      ctx.stroke(mordentPath);
+      if (lower) line(ctx, 0, -6, 0, 6, 1.2);
+      ctx.restore();
+    }
 
     function drawNote(ctx, note, x, top, clef, beam, { fingerY, stemUp, restOffset = 0 } = {}) {
       if (!note.pitch) { drawRest(ctx, x, top + restOffset, note.value); return; }
@@ -2138,6 +3174,17 @@
       const highest = heads.at(-1);
       const up = beam?.up ?? stemUp ?? (bottom.step + highest.step < 8);
       const tipY = beam?.y ?? (up ? highest.y - 27 : bottom.y + 27);
+      const { ornament } = note;
+      if (ornament?.type === 'grace') {
+        const { y } = locationOnStaff(ornament, top, clef);
+        ctx.save();
+        ctx.translate(x - 26, y);
+        ctx.scale(.65, .65);
+        drawNote(ctx, { ...ornament, value: 'e' }, 0, top - y, clef);
+        ctx.restore();
+      } else if (ornament) {
+        drawMordent(ctx, x, Math.min(top - 10, highest.y - 12), ornament.type === 'mordent');
+      }
       const fingers = heads.map((head) => head.finger).filter(Boolean);
       if (fingers.length) {
         ctx.save();
@@ -2162,15 +3209,20 @@
         drawHead(ctx, x, y, ['h', 'dh', 'w'].includes(note.value));
         if (note.value.startsWith('d')) dot(ctx, x + 12, y - (step % 2 === 0 ? 5 : 0), 1.65);
       });
+      if (note.staccato) {
+        const head = up ? bottom : highest;
+        const gap = head.step % 2 === 0 ? 15 : 10;
+        dot(ctx, x, head.y + (up ? gap : -gap), 1.8);
+      }
       if (note.value === 'w') return;
       const stemX = x + (up ? 5.7 : -5.7);
       line(ctx, stemX, up ? bottom.y : highest.y, stemX, tipY, 1.5);
-      if (['e', 'de', 's', 'te'].includes(note.value) && !beam) {
+      if (['e', 'de', 's', 'te', 'ts'].includes(note.value) && !beam) {
         ctx.save();
         ctx.translate(stemX, tipY);
         ctx.scale(1, up ? 1 : -1);
         ctx.fill(flagPath);
-        if (note.value === 's') {
+        if (isSixteenth(note)) {
           ctx.translate(0, 7);
           ctx.fill(flagPath);
         }
@@ -2209,11 +3261,10 @@
       }
     }
 
-    function tiesTo(note, next) {
-      if (!note.tie || !next?.pitch) return false;
-      const a = noteHeads(note);
-      const b = noteHeads(next);
-      return a.length === b.length && a.every((head, index) => head.pitch === b[index].pitch && head.octave === b[index].octave);
+    function tiedHeads(note, next) {
+      if (!note?.tie || !next?.pitch) return [];
+      return noteHeads(note).filter((head) => noteHeads(next).some((other) =>
+        head.pitch === other.pitch && head.octave === other.octave));
     }
 
     function drawVoice(ctx, notes, top, clef, meter, atX, { barBottom, continues, ...noteStyle } = {}) {
@@ -2229,30 +3280,32 @@
         const last = atX(group.at(-1).beat) + offset;
         line(ctx, first, y, last, y, 3.5);
         group.forEach((note, index) => {
-          if (note.value !== 's') return;
+          if (!isSixteenth(note)) return;
           const previous = group[index - 1];
           const next = group[index + 1];
           const x = atX(note.beat) + offset;
           const secondaryY = y + (up ? 6 : -6);
-          if (next?.value === 's') line(ctx, x, secondaryY, atX(next.beat) + offset, secondaryY, 3.5);
-          else if (previous?.value !== 's') line(ctx, x, secondaryY, x + (next ? 8 : -8), secondaryY, 3.5);
+          if (isSixteenth(next)) line(ctx, x, secondaryY, atX(next.beat) + offset, secondaryY, 3.5);
+          else if (!isSixteenth(previous)) line(ctx, x, secondaryY, x + (next ? 8 : -8), secondaryY, 3.5);
         });
         group.forEach((note) => beams.set(note, { up, y }));
-        if (group[0].value === 'te') {
+        if (group[0].value === 'te' || group[0].value === 'ts') {
           ctx.save();
           ctx.font = 'bold 13px "Times New Roman", serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('3', (first + last) / 2, y + (up ? -9 : 10));
+          const labelY = up ? y - 9 : Math.max(y + 10, top + 49);
+          ctx.fillText('3', (first + last) / 2, labelY);
           ctx.restore();
         }
       }
       let measureStart = 0;
       let group = [];
-      const beatGroup = (note) => Math.floor((note.beat - measureStart) / subdivision);
+      const beamSpan = (note) => note.value === 'ts' ? .5 : subdivision;
+      const beatGroup = (note) => Math.floor((note.beat - measureStart) / beamSpan(note));
       for (const note of notes) {
-        const beamable = note.pitch && !note.hidden && ['e', 'de', 's', 'te'].includes(note.value);
-        if (!beamable || (group.length && beatGroup(group[0]) !== beatGroup(note))) {
+        const beamable = note.pitch && !note.hidden && ['e', 'de', 's', 'te', 'ts'].includes(note.value);
+        if (!beamable || (group.length && (beamSpan(group[0]) !== beamSpan(note) || beatGroup(group[0]) !== beatGroup(note)))) {
           beamGroup(group);
           group = [];
         }
@@ -2266,13 +3319,15 @@
         if (!note.bar) {
           drawNote(ctx, note, atX(note.beat), top, clef, beams.get(note), noteStyle);
           const next = notes[index + (notes[index + 1]?.bar ? 2 : 1)];
-          if (tiesTo(note, next) && !next.hidden) {
+          const held = tiedHeads(note, next);
+          if (held.length) {
             const position = locationOnStaff(note, top, clef);
-            const direction = (beams.get(note)?.up ?? noteStyle.stemUp ?? position.step < 4) ? 1 : -1;
+            const tieAbove = noteStyle.stemUp ?? !(beams.get(note)?.up ?? position.step < 4);
+            const direction = tieAbove ? -1 : 1;
             const left = atX(note.beat) + 5;
             const right = atX(next.beat) - 5;
             ctx.lineWidth = 1.4;
-            for (const head of noteHeads(note)) {
+            for (const head of held) {
               const y = locationOnStaff(head, top, clef).y + direction * 6;
               ctx.beginPath();
               ctx.moveTo(left, y);
@@ -2295,21 +3350,24 @@
       const { width, height } = canvas;
       ctx.clearRect(0, 0, width, height);
       ctx.strokeStyle = ctx.fillStyle = '#182820';
+      const { bassClef = 'bass', bassInner, scoreInner } = canvas.dataset;
       const continues = canvas.hasAttribute('data-continues');
+      const unbarred = canvas.hasAttribute('data-unbarred');
       const annotated = (lower || continues) && upper.some((note) => note.finger);
-      const top = annotated ? 37 : 23;
+      const highestStep = Math.max(0, ...upper.filter((note) => note.pitch)
+        .flatMap(noteHeads).map((head) => locationOnStaff(head, 0, clef).step));
+      const top = annotated ? Math.max(37 + (clef === 'bass' ? 10 : 0), highestStep * 5 - 12) : 23;
       const end = upper.at(-1).beat;
       const keySigns = canvas.hasAttribute('data-key-signs') ? Number(canvas.dataset.keySigns) : null;
-      const bassInner = canvas.dataset.bassInner;
-      const bassTop = top + (bassInner ? 110 : 78);
+      const bassTop = top + (bassInner || scoreInner ? 110 : 78);
       const bottom = (lower ? bassTop : top) + 40;
       const start = (meter ? 101 : 78) + Math.abs(keySigns) * 12;
-      const bars = upper.slice(0, -1).filter((note) => note.bar);
+      const bars = unbarred ? [] : upper.slice(0, -1).filter((note) => note.bar);
       const spacing = end ? (width - start - 13 - 22 * bars.length) / end : 0;
       const atX = (beat) => end ? start + spacing * beat + 22 * bars.filter((bar) => bar.beat <= beat).length : width * .53;
       drawStaff(ctx, width, top, clef, meter, keySigns);
       if (lower) {
-        drawStaff(ctx, width, bassTop, 'bass', meter, keySigns);
+        drawStaff(ctx, width, bassTop, bassClef, meter, keySigns);
         line(ctx, 13, top, 13, bottom, 1.8);
         ctx.save();
         ctx.translate(0, top);
@@ -2318,12 +3376,18 @@
         ctx.stroke(new Path2D('M 11 0 C -1 19 12 49 3 59 C 12 69 -1 99 11 118'));
         ctx.restore();
         const fingerY = height - 7;
-        drawVoice(ctx, scoreAccidentals(lower, keySigns), bassTop, 'bass', meter, atX, { fingerY, stemUp: bassInner ? false : undefined });
+        drawVoice(ctx, scoreAccidentals(lower, keySigns), bassTop, bassClef, meter, atX, { fingerY, stemUp: bassInner ? false : undefined });
         if (bassInner) {
-          drawVoice(ctx, scoreAccidentals(parseVoice(bassInner), keySigns), bassTop, 'bass', meter, atX, { fingerY, stemUp: true, restOffset: -53 });
+          drawVoice(ctx, scoreAccidentals(parseVoice(bassInner), keySigns), bassTop, bassClef, meter, atX, { fingerY, stemUp: true, restOffset: -28 });
         }
       }
-      drawVoice(ctx, scoreAccidentals(upper, keySigns), top, clef, meter, atX, { barBottom: bottom, continues, fingerY: annotated ? 15 : undefined });
+      if (scoreInner) {
+        drawVoice(ctx, scoreAccidentals(parseVoice(scoreInner), keySigns), top, clef, meter, atX, { stemUp: false });
+      }
+      drawVoice(ctx, scoreAccidentals(upper, keySigns), top, clef, meter, atX, {
+        barBottom: unbarred ? undefined : bottom, continues, fingerY: annotated ? 15 : undefined,
+        stemUp: scoreInner ? true : undefined, restOffset: scoreInner ? -16 : 0
+      });
     }
 
     function scoreAccidentals(notes, keySigns) {
@@ -2342,7 +3406,9 @@
       return notes.map((note) => {
         if (note.bar) local.clear();
         if (!note.pitch) return note;
+        const grace = note.ornament?.type === 'grace' ? withSign(note.ornament) : null;
         const head = withSign(note);
+        if (grace) head.ornament = grace;
         if (note.chord) head.chord = note.chord.map(withSign);
         return head;
       });
@@ -2353,15 +3419,35 @@
       for (let index = 0; index < events.length; index++) {
         const note = events[index];
         if (!note.pitch) continue;
-        let length = 0;
-        while (tiesTo(events[index], events[index + 1])) {
-          length += duration[events[index].value];
-          index++;
-        }
-        length += duration[events[index].value] * .86;
+        const carried = tiedHeads(events[index - 1], note);
+        const attack = time + note.beat * beatLength;
         const heads = noteHeads(note);
-        heads.forEach((head) => tone(midiOf(head.pitch, head.octave), time + note.beat * beatLength,
-          length * beatLength, out, volume / Math.sqrt(heads.length)));
+        heads.forEach((head) => {
+          const matches = (other) => other.pitch === head.pitch && other.octave === head.octave;
+          if (carried.some(matches)) return;
+          let ending = index;
+          let length = 0;
+          while (tiedHeads(events[ending], events[ending + 1]).some(matches)) {
+            length += duration[events[ending].value];
+            ending++;
+          }
+          const release = events[ending].staccato ? .43 : .86;
+          length = (length + duration[events[ending].value] * release) * beatLength;
+          let start = attack;
+          const { ornament } = note;
+          if (ornament && head === note) {
+            const auxiliary = midiOf(ornament.pitch, ornament.octave);
+            const quick = Math.min(beatLength / 8, length / 3, .075);
+            if (ornament.type === 'grace') {
+              tone(auxiliary, attack - quick, quick, out, volume * .72);
+            } else {
+              tone(midiOf(head.pitch, head.octave), attack, quick, out, volume);
+              tone(auxiliary, attack + quick, quick, out, volume * .8);
+              start += quick * 2;
+            }
+          }
+          tone(midiOf(head.pitch, head.octave), start, length - (start - attack), out, volume / Math.sqrt(heads.length));
+        });
       }
     }
 
@@ -2369,37 +3455,80 @@
       notes.forEach((note, index) => tone(note.midi, time + index * spacing, spacing * .9, out));
     }
 
+    function practicePulse(meter) {
+      const [numerator, denominator] = meter.split('/').map(Number);
+      const perPulse = denominator === 8 && numerator % 3 === 0 ? 3 : 1;
+      return { count: numerator / perPulse, quarters: 4 * perPulse / denominator };
+    }
+
+    const practiceTempo = byId('piano-tempo');
+    const metronomeButton = byId('piano-metronome');
+    const countIn = byId('piano-count-in');
+    const practicePulseLength = () => 60 / Number(practiceTempo.value);
+
+    function clickPulses(time, spacing, pulses, beatsPerBar, out) {
+      for (let index = 0; index < pulses; index++) {
+        click(time + index * spacing, index % beatsPerBar === 0, out);
+      }
+    }
+
+    metronomeButton.addEventListener('click', () => {
+      const { count } = practicePulse(byId('piano-metronome-meter').value);
+      const spacing = practicePulseLength();
+      const pulses = count * 8;
+      togglePreview(metronomeButton, pulses * spacing, (time, out) => {
+        clickPulses(time, spacing, pulses, count, out);
+      });
+    });
+
     drawClefComparison(byId('clef-comparison'));
     document.querySelectorAll('[data-notation-symbol]').forEach(drawNotationSymbol);
     document.querySelectorAll('[data-score]').forEach((canvas) => {
-      const bass = canvas.dataset.bass;
-      drawScore(canvas, parseVoice(canvas.dataset.score), canvas.dataset.meter, bass && parseVoice(bass));
+      const { score, meter, bass, clef } = canvas.dataset;
+      drawScore(canvas, parseVoice(score), meter, bass && parseVoice(bass), clef);
     });
     document.querySelectorAll('[data-score-example]').forEach((button) => {
       const canvases = [...byId(button.dataset.scoreExample).querySelectorAll('canvas[data-score]')];
       const voice = button.dataset.voice;
+      const parallel = button.hasAttribute('data-score-parallel');
+      const repeats = Number(button.dataset.scoreRepeats ?? 1);
+      const inPractice = Boolean(button.closest('#piano-exercises'));
+      const countBefore = button.hasAttribute('data-score-count-in');
       let end = 0;
-      const systems = canvases.map(({ dataset: { score, bass, bassInner, accompaniment } }) => {
+      const systems = canvases.map(({ dataset: { score, scoreInner, bass, bassInner, accompaniment } }) => {
         const upper = parseVoice(score);
         const lower = bass ? parseVoice(bass) : [];
         const inner = accompaniment ? accompaniment.split(';').map(parseVoice) : [];
-        const offset = end;
-        end += Math.max(upper.at(-1).beat, lower.at(-1)?.beat ?? 0);
-        return { offset, upper, lower, lowerInner: bassInner ? parseVoice(bassInner) : [], inner };
+        const offset = parallel ? 0 : end;
+        end = Math.max(end, offset + Math.max(upper.at(-1).beat, lower.at(-1)?.beat ?? 0));
+        return { offset, upper, upperInner: scoreInner ? parseVoice(scoreInner) : [], lower, lowerInner: bassInner ? parseVoice(bassInner) : [], inner };
       });
-      const beatLength = Number(button.dataset.beatLength || .73);
+      const pulse = inPractice || countBefore ? practicePulse(canvases[0].dataset.meter) : null;
       button.addEventListener('click', () => {
-        togglePreview(button, end * beatLength, (time, out) => {
-          systems.forEach(({ offset, upper, lower, lowerInner, inner }) => {
-            const start = time + offset * beatLength;
-            if (voice !== 'lower') playVoice(upper, start, beatLength, out);
-            if (voice === 'lower' || voice === 'both') {
-              const volume = voice === 'both' ? .1 : .15;
-              playVoice(lower, start, beatLength, out, volume);
-              playVoice(lowerInner, start, beatLength, out, volume);
-            }
-            if (voice === 'both') inner.forEach((notes) => playVoice(notes, start, beatLength, out, .05));
-          });
+        const beatLength = inPractice ? practicePulseLength() / pulse.quarters : Number(button.dataset.beatLength || .73);
+        const spacing = pulse ? beatLength * pulse.quarters : 0;
+        const leadIn = pulse && (countBefore || countIn.checked) ? pulse.count * spacing : 0;
+        const passLength = end * beatLength;
+        togglePreview(button, leadIn + passLength * repeats, (time, out) => {
+          if (leadIn) {
+            const ticks = inPractice ? pulse.count + Math.ceil(end * repeats / pulse.quarters) : pulse.count;
+            clickPulses(time, spacing, ticks, pulse.count, out);
+          }
+          for (let pass = 0; pass < repeats; pass++) {
+            systems.forEach(({ offset, upper, upperInner, lower, lowerInner, inner }) => {
+              const start = time + leadIn + pass * passLength + offset * beatLength;
+              if (voice !== 'lower') {
+                playVoice(upper, start, beatLength, out);
+                playVoice(upperInner, start, beatLength, out, .085);
+              }
+              if (voice === 'lower' || voice === 'both') {
+                const volume = voice === 'both' ? Number(button.dataset.bassVolume ?? .1) : .15;
+                playVoice(lower, start, beatLength, out, volume);
+                playVoice(lowerInner, start, beatLength, out, volume);
+              }
+              if (voice === 'both') inner.forEach((notes) => playVoice(notes, start, beatLength, out, .05));
+            });
+          }
         });
       });
     });

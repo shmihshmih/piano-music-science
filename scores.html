@@ -73,7 +73,7 @@
           <a id="source-pdf">Открыть полные ноты в источнике</a>
         </div>
       </header>
-      <section class="player" aria-label="Прослушивание целиком">
+      <section class="player" id="player" aria-label="Прослушивание целиком">
         <audio id="audio" controls preload="metadata" aria-label="Прослушать произведение целиком"></audio>
         <div class="movements" id="movements" hidden></div>
         <p id="audio-error" class="error" role="status" hidden>Аудио недоступно. Проверь, что папка assets сохранена рядом с пособием.</p>
@@ -84,7 +84,8 @@
       </section>
       <footer class="credits">
         <p id="edition"></p>
-        <p>Аудио создано из MIDI со звуком <a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">FreePats Upright Piano KW</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</p>
+        <p id="synth-credit">Аудио создано из MIDI со звуком <a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">FreePats Upright Piano KW</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>).</p>
+        <p id="recording-credit" hidden></p>
       </footer>
     </article>
   </main>
