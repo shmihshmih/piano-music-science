@@ -160,6 +160,16 @@
     .song-keys .button { display:grid; gap:.2rem; text-align:left; justify-content:start; }
     .song-keys small { font-weight:500; }
     .song-keys .playing { color:white; background:var(--deep); }
+    .song-line { break-inside:avoid; margin:.6rem 0; }
+    .song-line strong { color:var(--green); font-size:.88rem; }
+    .song-line canvas { display:block; height:auto; }
+    .song-line.current { background:#e2efd2; outline:2px solid var(--green); }
+    .song-sheet h4 { margin:1rem 0 .4rem; break-after:avoid; }
+    .song-sheet h4:first-child { margin-top:0; }
+    .song-lesson { margin-top:1rem; }
+    .song-lesson summary { padding-block:.65rem; }
+    .song-sheet .song-line canvas { max-width:100%; }
+    .exercise-lines { display:none; }
     .repertoire ol { margin-block:.85rem; padding-left:1.4rem; }
     .repertoire li + li { margin-top:.35rem; }
     .exercise-route { margin-bottom:1rem; }
@@ -204,6 +214,18 @@
     .references li + li { margin-top:.55rem; }
     footer { padding:1rem 0 1.35rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
     footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+    @media screen and (min-width:600px) {
+      .repertoire .score-wide canvas { max-width:100%; }
+    }
+    @media screen and (min-width:651px) and (max-width:900px) {
+      .hero { grid-template-columns:1fr; }
+      .hero p:not(.kicker) { max-width:none; }
+      .top { flex-wrap:wrap; padding-block:.7rem; gap:.6rem; }
+      .top nav { order:3; width:100%; gap:.6rem 1rem; }
+    }
+    @media (pointer:coarse) {
+      .button, .controls select { min-height:46px; }
+    }
     @media (max-width:820px) {
       .shell { width:calc(100% - 36px); }
       .hero { gap:1.5rem; padding:1.8rem; }
@@ -228,6 +250,33 @@
       .trail a { gap:.38rem; padding:.48rem .25rem; }
       .trail small { display:none; }
     }
+    @media screen and (max-width:599px) {
+      #piano-exercises .exercise-lines { display:block; }
+      #piano-exercises .exercise-lines canvas { max-width:100%; }
+      #piano-exercises .exercise-lines + canvas { display:none; }
+      #piano-exercises .score-wide { padding-inline:.25rem; }
+      #playground, .repertoire .tool { padding:.85rem; }
+      .song-sheet, #playground .practice-score { padding-inline:.25rem; }
+      .song-line strong { font-size:.8rem; }
+      .song-line { margin:.3rem 0; }
+      .song-keys { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); }
+      .song-keys .button { padding:.5rem; }
+      .tool .controls select { font-size:16px; }
+    }
+    @media screen and (max-height:820px) {
+      #playground .full-piano { padding:.45rem .7rem; }
+      #playground .midi-controls { margin-top:.4rem; padding-top:.45rem; }
+      #playground .full-keys { height:clamp(92px,17vh,130px); }
+    }
+    @media screen and (pointer:coarse) and (max-width:1100px) {
+      #playground .full-keys { min-width:1560px; }
+    }
+    @media screen and (max-height:450px) {
+      #playground .full-piano { margin-top:.3rem; padding:.3rem .6rem; }
+      #playground .practice-score { margin:.25rem 0; padding-block:0; }
+      #playground .practice-score canvas { max-height:80px; width:auto; }
+      #playground .full-keys { height:86px; }
+    }
     @media print {
       body { background:white; color:black; font-size:10.5pt; }
       .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .repertoire button, .repertoire-links, .practice-tempo, .tools, footer { display:none !important; }
@@ -246,6 +295,18 @@
       figure, .exercise, tr { break-inside:avoid; }
       .score, .exercise, th { background:white; }
       .score-wide canvas { max-width:100%; }
+      .song-sheet { overflow:visible; break-inside:auto; }
+      .song-line { overflow:visible; break-inside:avoid; }
+      body.print-song > :not(main), body.print-song main > :not(.print-section),
+      body.print-song .print-section > :not(.print-target),
+      body.print-song .print-target > :not(h3):not(div):not(.song-form):not(.song-credit),
+      body.print-song .print-target .controls, body.print-song .song-default,
+      body.print-song .song-keys { display:none !important; }
+      body.print-song .print-section { break-before:auto; margin:0; }
+      body.print-song .print-target { break-before:page; margin:0; }
+      body.print-song .song-form, body.print-song .song-credit { margin:0 0 .4rem; font-size:9pt; }
+      body.print-song .song-line.current { outline:none; background:white; }
+      body.print-song .song-line canvas { width:auto; max-width:100%; max-height:43mm; }
       .guitar-neck { min-width:0; }
       .guitar-neck td { background:white; box-shadow:none; border-right:1px solid #777; }
       .guitar-neck td:nth-child(2) { box-shadow:none; border-right:2px solid black; }
@@ -274,6 +335,7 @@
         <a href="#repertoire">Классика</a>
         <a href="#arrangements">Переложения</a>
         <a href="#songs">Песни на аккордах</a>
+        <a href="#kids-songs">Детские песни</a>
         <a href="#music-workshop">Мастерская</a>
         <a href="beats.html">Биты · SP-404MKII</a>
         <a href="#sources">Источники</a>
@@ -1033,11 +1095,6 @@
           <div id="practice-progress" class="practice-progress"></div>
           <div id="finger-advice" class="finger-advice" aria-live="polite" hidden></div>
           <output id="practice-feedback" class="feedback" aria-live="polite"></output>
-          <div class="controls midi-controls">
-            <button class="button" type="button" id="midi-connect">Подключить MIDI</button>
-            <label class="midi-audio"><input type="checkbox" id="midi-sound" checked> Звук MIDI на странице</label>
-            <output id="midi-status" role="status">Подключи клавиатуру по USB и разреши доступ в браузере.</output>
-          </div>
           <details class="full-piano" id="full-piano">
             <summary>Полная клавиатура · 88 клавиш</summary>
             <div class="key-scroll" id="key-scroll">
@@ -1045,6 +1102,11 @@
             </div>
             <div class="piano-hint">A0–C8 · Последняя нота <output id="full-key-sound">—</output></div>
           </details>
+          <div class="controls midi-controls">
+            <button class="button" type="button" id="midi-connect">Подключить MIDI</button>
+            <label class="midi-audio"><input type="checkbox" id="midi-sound" checked> Звук MIDI на странице</label>
+            <output id="midi-status" role="status">Подключи клавиатуру по USB и разреши доступ в браузере.</output>
+          </div>
         </section>
         <div class="tool-grid requires-js">
           <section class="tool" aria-labelledby="reading-title">
@@ -2616,7 +2678,8 @@
 
     <section class="shell repertoire" id="songs" aria-labelledby="songs-title">
       <h2 class="section-title" id="songs-title">Песни на аккордах</h2>
-      <p class="section-intro">Десять коротких фрагментов для тех, кто хочет петь и подыгрывать себе на фортепиано. Здесь звучит только учебное сопровождение. Начни с Love Me Do на двух аккордах или попробуй перебор в Someone Like You.</p>
+      <p class="section-intro">Десять учебных переложений для двух рук. По умолчанию правая рука ведёт мелодию, левая играет бас. Одинаковые куплеты повторяй по одной записи. Вступления, соло и повторы местами сокращены. Ноты, звук и печать работают без интернета.</p>
+      <p><a class="button primary" href="assets/pop-piano.pdf">Ноты для двух рук · 10 песен · PDF</a></p>
       <nav class="repertoire-links" aria-label="Песни на аккордах">
         <a href="#song-love-me-do">Love Me Do</a>
         <a href="#song-let-it-be">Let It Be</a>
@@ -2628,12 +2691,14 @@
         <a href="#song-heavens-door">Knockin’ on Heaven’s Door</a>
         <a href="#song-scientist">The Scientist</a>
         <a href="#song-someone-like-you">Someone Like You</a>
+        <a href="#kids-songs">Детские песни →</a>
       </nav>
       <p>Размер 4/4. Вертикальная черта разделяет такты. Один аккорд занимает четыре доли, два — по две. Буква после косой черты указывает бас. Знак m означает минор, ♯ — диез, ♭ — бемоль.</p>
-      <p class="requires-js">Нажми на аккорд, чтобы услышать его. В каждой кнопке сначала указан бас для левой руки, затем три ноты правой снизу вверх. В нотах показана смена аккордов. Для игры под пение попробуй разные ритмы.</p>
+      <p class="requires-js">Нажми на аккорд, чтобы услышать его. В каждой кнопке сначала указан бас для левой руки, затем три ноты правой снизу вверх. При смене ритма меняются и ноты, и звучание.</p>
 
       <article class="tool" id="song-love-me-do" data-key-signs="0" data-bpm="100">
         <h3>The Beatles · Love Me Do</h3>
+        <p><a href="https://www.halleonard.com/product/307079/the-beatles-for-solo-piano">Другое издание · Сборник для фортепиано ↗</a> · Платное издание на halleonard.com.</p>
         <p><strong class="song-chart">G | C | G | C</strong></p>
         <p>Сохрани верхнюю соль под мизинцем. Для перехода от G к C передвинь си и ре на соседние белые клавиши вправо. Левой меняй бас на «раз».</p>
         <a class="footnote" href="https://supersimplechords.com/songs/love-me-do-the-beatles">Аккорды песни · supersimplechords.com</a>
@@ -2641,6 +2706,7 @@
 
       <article class="tool" id="song-let-it-be" data-key-signs="0" data-bpm="72">
         <h3>The Beatles · Let It Be</h3>
+        <p><a href="https://note-store.ru/notes/the-beatles/let-it-be/piano-easy/">Другое издание · Лёгкое переложение ↗</a> · Платное издание на note-store.ru.</p>
         <p><strong class="song-chart">C G | Am F | C G | F C</strong></p>
         <p>Считай «раз, два, три, четыре». На «раз» возьми до обеими руками в разных октавах вместе с ми и соль справа. На «три» смени бас на соль и сыграй си–ре–соль. Попробуй спеть куплет поверх этого ритма.</p>
         <a class="footnote" href="https://www.earchords.com/let-it-be-chords/">Аккорды песни · www.earchords.com</a>
@@ -2648,6 +2714,7 @@
 
       <article class="tool" id="song-hey-jude" data-key-signs="-1" data-bpm="74">
         <h3>The Beatles · Hey Jude</h3>
+        <p><a href="https://www.halleonard.com/product/353893/hey-jude">Другое издание · Голос и фортепиано ↗</a> · Платное издание на halleonard.com.</p>
         <p><strong class="song-chart">F | C | C7 | F</strong></p>
         <p>Сначала разучи последние два такта. В C7 правая играет ми–соль–си♭, а до уже звучит в басу. При переходе в F послушай, как верхнее си♭ спускается на полтона к ля.</p>
         <a class="footnote" href="https://pianamo.app/en/songs/hey-jude">Аккорды песни · pianamo.app</a>
@@ -2655,6 +2722,7 @@
 
       <article class="tool" id="song-friends" data-key-signs="4" data-bpm="84">
         <h3>The Beatles · With a Little Help from My Friends</h3>
+        <p><a href="https://www.halleonard.com/product/307079/the-beatles-for-solo-piano">Другое издание · Сборник для фортепиано ↗</a> · Платное издание на halleonard.com.</p>
         <p><strong class="song-chart">E B | F♯m | F♯m B | E</strong></p>
         <p>Начни с левой руки. На стыке второго и третьего тактов повтори фа♯ без переноса кисти. Затем добавь трезвучия и послушай, как си в басу приводит обратно к ми.</p>
         <a class="footnote" href="https://pianokitty.com/songs/the-beatles/with-a-little-help-from-my-friends">Аккорды песни · pianokitty.com</a>
@@ -2662,6 +2730,7 @@
 
       <article class="tool" id="song-yesterday" data-key-signs="-1" data-bpm="76">
         <h3>The Beatles · Yesterday</h3>
+        <p><a href="https://www.halleonard.com/product/355735/yesterday">Другое издание · Голос и фортепиано ↗</a> · Платное издание на halleonard.com.</p>
         <p><strong class="song-chart">F | Em7 A7 | Dm Dm/C</strong></p>
         <p>Разучи середину отдельно. При переходе от Em7 к A7 найди общий звук соль в обоих аккордах. В конце правая дважды играет ре–фа–ля, а левая спускается с ре на до.</p>
         <a class="footnote" href="https://chordscan.com/songs/the-beatles-yesterday">Аккорды песни · chordscan.com</a>
@@ -2669,6 +2738,7 @@
 
       <article class="tool" id="song-imagine" data-key-signs="0" data-bpm="76">
         <h3>John Lennon · Imagine</h3>
+        <p><a href="https://www.halleonard.com/product/354091/imagine">Другое издание · Голос и фортепиано ↗</a> · Платное издание на halleonard.com.</p>
         <p><strong class="song-chart">C Cmaj7 | F | C Cmaj7 | F</strong></p>
         <p>Удерживай ми и соль. Опусти большой палец с до на си, оставив до в басу. Так из трезвучия получается большой мажорный септаккорд Cmaj7. На F смени бас и подними все три звука правой руки.</p>
         <a class="footnote" href="https://www.earchords.com/imagine-chords/">Аккорды песни · www.earchords.com</a>
@@ -2676,6 +2746,7 @@
 
       <article class="tool" id="song-stand-by-me" data-key-signs="3" data-bpm="94">
         <h3>Ben E. King · Stand by Me</h3>
+        <p><a href="https://note-store.ru/notes/ben-e-king/stand-by-me-2/piano-solo-chords/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
         <p><strong class="song-chart">A | A | F♯m | F♯m | D | E | A | A</strong></p>
         <p>Сначала сыграй только бас и проговори, сколько тактов длится каждый аккорд. В середине D и E сменяются вдвое быстрее. Добавь короткие аккорды правой на «два» и «четыре».</p>
         <a class="footnote" href="https://www.earchords.com/stand-by-me-chords/">Аккорды песни · www.earchords.com</a>
@@ -2683,6 +2754,7 @@
 
       <article class="tool" id="song-heavens-door" data-key-signs="1" data-bpm="70">
         <h3>Bob Dylan · Knockin’ on Heaven’s Door</h3>
+        <p><a href="https://www.musicnotes.com/sheetmusic/bob-dylan/knockin-on-heavens-door/MN0111441">Другое издание · Фортепиано соло ↗</a> · Платное издание на musicnotes.com.</p>
         <p><strong class="song-chart">G D | Am | G D | C</strong></p>
         <p>Оба раза начинай с соль и ре. В первом ответе сыграй ля–до–ми, во втором — до–ми–соль. Сравни минорный и мажорный ответы на одно начало.</p>
         <a class="footnote" href="https://pianamo.app/en/songs/knockin-on-heavens-door">Аккорды песни · pianamo.app</a>
@@ -2690,6 +2762,7 @@
 
       <article class="tool" id="song-scientist" data-key-signs="-1" data-bpm="72">
         <h3>Coldplay · The Scientist</h3>
+        <p><a href="https://www.sheetmusicplus.com/en/product/the-scientist-21995119.html">Другое издание · Фортепиано соло ↗</a> · Платное издание на sheetmusicplus.com.</p>
         <p><strong class="song-chart">Dm7 | B♭ | F | Fsus2</strong></p>
         <p>В Dm7 ноту ре берёт левая, а правая играет до–фа–ля. В двух последних тактах оставь до и фа на месте. Сдвинь ля на соль, чтобы услышать, как F превращается в Fsus2.</p>
         <a class="footnote" href="https://www.supersimplepiano.com/how-to-play/the-scientist-657301903916631990">Аккорды песни · www.supersimplepiano.com</a>
@@ -2697,9 +2770,275 @@
 
       <article class="tool" id="song-someone-like-you" data-key-signs="3" data-bpm="68">
         <h3>Adele · Someone Like You</h3>
+        <p><a href="https://note-store.ru/notes/adele/someone-like-you/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
         <p><strong class="song-chart">A | E/G♯ | F♯m | D</strong></p>
         <p>Сперва проведи бас ля–соль♯–фа♯–ре. В E/G♯ левая играет соль♯, а правая берёт ми мажор. Включи перебор и повторяй на каждой паре долей нижнюю, среднюю, верхнюю и снова среднюю ноту правой руки.</p>
         <a class="footnote" href="https://www.earchords.com/someone-like-you-chords/">Аккорды песни · www.earchords.com</a>
+      </article>
+    </section>
+
+    <section class="shell repertoire" id="kids-songs" aria-labelledby="kids-songs-title">
+      <h2 class="section-title" id="kids-songs-title">Детские песни на аккордах</h2>
+      <p><a class="button primary" href="assets/children-piano.pdf">Ноты для двух рук · 26 песен · PDF</a></p>
+      <p class="section-intro">У всех 26 песен есть ноты для двух рук. Это учебные переложения в размере 4/4. Повторяющиеся куплеты записаны один раз, оркестровые проигрыши и разговорные сцены сокращены. Тональность и ритм могут отличаться от оригинала.</p>
+      <nav class="repertoire-links" aria-label="Детские песни">
+        <a href="#song-toys">Спят усталые игрушки</a>
+        <a href="#song-grasshopper">В траве сидел кузнечик</a>
+        <a href="#song-fir-tree">В лесу родилась ёлочка</a>
+        <a href="#song-smile">Улыбка</a>
+        <a href="#song-gena">Песенка крокодила Гены</a>
+        <a href="#song-wagon">Голубой вагон</a>
+        <a href="#song-chunga">Чунга-Чанга</a>
+        <a href="#song-antoshka">Антошка</a>
+        <a href="#song-mammoth">Песенка Мамонтёнка</a>
+        <a href="#song-clouds">Облака</a>
+        <a href="#song-cheburashka">Песенка Чебурашки</a>
+        <a href="#song-swings">Крылатые качели</a>
+        <a href="#song-buratino">Бу-ра-ти-но!</a>
+        <a href="#song-bremen">Ничего на свете лучше нету</a>
+        <a href="#song-umka">Колыбельная медведицы</a>
+        <a href="#song-hakuna">Hakuna Matata</a>
+        <a href="#song-lion">Can You Feel the Love Tonight</a>
+        <a href="#song-aladdin">A Whole New World</a>
+        <a href="#song-star">Twinkle, Twinkle, Little Star</a>
+        <a href="#song-jingle">Jingle Bells</a>
+        <a href="#song-mary">Mary Had a Little Lamb</a>
+        <a href="#song-frere">Frère Jacques</a>
+        <a href="#song-bridge">London Bridge Is Falling Down</a>
+        <a href="#song-farm">Old MacDonald Had a Farm</a>
+        <a href="#song-saints">When the Saints Go Marching In</a>
+        <a href="#song-row">Row, Row, Row Your Boat</a>
+      </nav>
+      <p>Один аккорд между чертами занимает четыре доли, два аккорда — по две. Нажми на аккорд, чтобы услышать бас и три верхние ноты вместе. Затем включи сопровождение и пой под него.</p>
+
+      <article class="tool" id="song-toys" data-key-signs="0" data-bpm="62" data-rhythm="broken">
+        <h3>Спят усталые игрушки</h3>
+        <p><a href="https://note-store.ru/notes/a-ostrovskiy/spyat-ustalye-igrushki-spokoynoy-nochi-malyshi-/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Колыбельная из передачи «Спокойной ночи, малыши!». Музыка — Аркадий Островский, слова — Зоя Петрова.</p>
+        <p><strong class="song-chart">C | Dm G7 | G7 | C</strong></p>
+        <p>Сыграй начало колыбельной в до мажоре. Веди бас до–ре–соль–до. При переходе от Dm к G7 оставь в правой руке ре и фа, а вместо верхнего ля возьми си под большим пальцем. Попробуй тихий перебор и напой мелодию.</p>
+        <a class="footnote" href="https://free.karusel-tv.ru/announce/3775-spokoynoy_nochi_malyshi">О передаче и колыбельной · телеканал «Карусель»</a> ·
+        <a class="footnote" href="https://guitaristy.com/chords/rus/d-akkordy/detskie-pesni/detskie-pesni-spyat-ustalye-igrushki-akkordy-dlya-gitary/">Аккорды песни · Guitaristy</a>
+      </article>
+
+      <article class="tool" id="song-grasshopper" data-key-signs="0" data-bpm="104" data-rhythm="offbeat">
+        <h3>В траве сидел кузнечик</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/v-trave-sidel-kuznechik/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>«Приключения Незнайки и его друзей». Музыка — Владимир Шаинский, слова — Николай Носов.</p>
+        <p><strong class="song-chart">Am | E7 | E7 | Am</strong></p>
+        <p>Сыграй ля–до–ми и си–ре–соль♯. Найди чёрную клавишу слева от ля. Повтори E7 во втором и третьем тактах, затем вернись к Am. Сыграй правой коротко на «два» и «четыре».</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=27">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-fir-tree" data-key-signs="0" data-bpm="80" data-rhythm="duet"
+        data-tune="G3/q/1 E4/q/4 E4/q/4 D4/q/3 | E4/q/4 C4/q/2 G3/q/1 G3/q/1 | G3/q/1 E4/q/4 E4/q/4 F4/q/5 | D4/h/2 G4/h/5 | A3/q/1 F4/q/5 F4/q/5 E4/q/4 | D4/h/3 C4/h/2 | G3/q/1 E4/q/4 E4/q/4 D4/q/3 | E4/h/4 C4/h/2 | A3/q/1 F4/q/5 F4/q/5 E4/q/4 | D4/h/3 C4/h/2 | G3/q/1 E4/q/4 E4/q/4 D4/q/3 | E4/h/4 C4/h/2 |">
+        <h3>В лесу родилась ёлочка</h3>
+        <p>Новогодняя песня. Музыка — Леонид Бекман, слова — Раиса Кудашева.</p>
+        <p>Полная учебная версия · 12 тактов. Повтор второй половины куплета выписан полностью.</p>
+        <p><strong class="song-chart">C | C | C F | G7 | F | G7 C | C G7 | C | F | G7 C | C G7 | C</strong></p>
+        <p>Найди соль ниже среднего до и ми над ним. Потренируй скачок между ними отдельно. В четвёртом такте сыграй верхнее соль, затем перенеси руку вниз к ля.</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=61">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-smile" data-key-signs="0" data-bpm="88" data-rhythm="pulse">
+        <h3>Улыбка</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/ulybka/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Крошка Енот». Музыка — Владимир Шаинский, слова — Михаил Пляцковский.</p>
+        <p><strong class="song-chart">C G7 | C | F | C</strong></p>
+        <p>Сравни начало с «Ёлочкой». Здесь после двух знакомых тактов появляется F. Оставь большой палец на до и передвинь ми и соль на ступень вверх. В последнем такте верни их обратно.</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=14">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-gena" data-key-signs="0" data-bpm="90" data-rhythm="offbeat">
+        <h3>Песенка крокодила Гены</h3>
+        <p><a href="https://note-store.ru/notes/vladimir-ferapontov/pust-begut-neuklyuzhe/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Чебурашка». Музыка — Владимир Шаинский, слова — Александр Тимофеевский.</p>
+        <p><strong class="song-chart">Am | E7 | E7 | Am | A7 | Dm | Am E7 | Am</strong></p>
+        <p>Первые четыре такта уже знакомы по «Кузнечику». Затем оставь ля в басу и сыграй до♯–ми–соль правой. Разреши до♯ в ре на первом ударе следующего такта. В конце смени Am на E7 ровно на «три».</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=20">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-wagon" data-key-signs="0" data-bpm="84" data-rhythm="pulse">
+        <h3>Голубой вагон</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/goluboy-vagon/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Шапокляк». Музыка — Владимир Шаинский, слова — Эдуард Успенский.</p>
+        <p><strong class="song-chart">Am | Dm/A | G7 | C E7 | Am | Dm | Am E7 | Am</strong></p>
+        <p>В первых двух тактах бас остаётся на ля. Сравни Dm/A во втором такте с Dm в шестом. Справа звучат одни и те же ре–фа–ля, а слева во второй раз появляется ре. Отдельно повтори две последние смены аккордов.</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=2">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-chunga" data-key-signs="0" data-bpm="108" data-rhythm="offbeat">
+        <h3>Чунга-Чанга</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/chunga-changa/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Катерок». Музыка — Владимир Шаинский, слова — Юрий Энтин.</p>
+        <p><strong class="song-chart">Am | G7 C | F Dm | E7 A | E7 | A | E7 | A</strong></p>
+        <p>Конец куплета и начало припева. Сравни Am и A по кнопкам. Спой сначала до, потом до♯ над одним и тем же басом ля. Именно эта перемена из минора в мажор слышна перед припевом. В четвёртом такте смени E7 на A на счёт «три».</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=44">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-antoshka" data-key-signs="0" data-bpm="104" data-rhythm="pulse">
+        <h3>Антошка</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/antoshka/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультжурнал «Весёлая карусель». Музыка — Владимир Шаинский, слова — Юрий Энтин.</p>
+        <p><strong class="song-chart">G7 C | G7 C | E7 Am | G7 C</strong></p>
+        <p>Сыграй первые два такта как два одинаковых оклика. На третий раз вместо баса соль–до возьми ми–ля. Запомни, как после E7 мелодия получает минорный ответ.</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=3">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-mammoth" data-key-signs="0" data-bpm="72" data-rhythm="broken">
+        <h3>Песенка Мамонтёнка</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/pesenka-mamontenka/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Мама для мамонтёнка». Музыка — Владимир Шаинский, слова — Дина Непомнящая.</p>
+        <p><strong class="song-chart">C | F/C | C | F/C</strong></p>
+        <p>Во вступлении бас остаётся на до. У правой руки тоже есть неподвижная нота до. Удерживай её большим пальцем и меняй только две верхние ноты, ми–соль и фа–ля. Затем сыграй эти же аккорды перебором.</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=58">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-clouds" data-key-signs="0" data-bpm="84" data-rhythm="broken">
+        <h3>Облака</h3>
+        <p><a href="https://note-store.ru/notes/v-shainskiy/oblaka-belogrivye-loshadki/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Трям! Здравствуйте!». Музыка — Владимир Шаинский, слова — Сергей Козлов.</p>
+        <p><strong class="song-chart">Am E | Am | C G7 | C | Dm Dm7 | Am | E E7 | Am</strong></p>
+        <p>В пятом такте оставь ре в басу, а правой замени ре на до. Сравни этот переход с E–E7 в седьмом такте. Там бас ми тоже остаётся на месте, а в середине аккорда появляется ре.</p>
+        <a class="footnote" href="https://donshar.ru/oblaka-belogrivye-loshadki-pod-gitaru/">Аккорды песни · donshar.ru</a>
+      </article>
+
+      <article class="tool" id="song-cheburashka" data-key-signs="0" data-bpm="88" data-rhythm="hold">
+        <h3>Песенка Чебурашки</h3>
+        <p><a href="https://note-store.ru/notes/klara-rumyanova/pesnya-cheburashki/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Музыка — Владимир Шаинский, слова — Эдуард Успенский.</p>
+        <p><strong class="song-chart">Am E | Am | C G | C | A7 | Dm | Am E | Am</strong></p>
+        <p>Сначала сыграй четыре такта и сравни их с началом «Облаков». Здесь на третьей доле третьего такта звучит G без септимы. В пятом такте возьми до♯ в правой руке и переведи его в ре на следующую сильную долю.</p>
+        <a class="footnote" href="https://akkordov.net/akkordi/pesni-iz-multfilmov/40522-pesenka-cheburashki-iz-multfilma-cheburashka">Аккорды песни · akkordov.net</a>
+      </article>
+
+      <article class="tool" id="song-swings" data-key-signs="0" data-bpm="78" data-rhythm="broken">
+        <h3>Крылатые качели</h3>
+        <p><a href="https://note-store.ru/notes/evgeniy-krylatov/krylatye-kacheli/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Телефильм «Приключения Электроника». Музыка — Евгений Крылатов, слова — Юрий Энтин.</p>
+        <p><strong class="song-chart">Am | G♯dim7 | Am | G♯dim7 | A7 | Dm | Dm E7 | Am</strong></p>
+        <p>В первых четырёх тактах раскачивай бас между ля и соль♯. Уменьшённый септаккорд G♯dim7 складывается из соль♯ внизу и си–ре–фа наверху. Сравни его с G7 в «Антошке». У правой руки ноты совпадают, а бас отличается на полтона.</p>
+        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=28">Аккорды песни · MuzLand</a>
+      </article>
+
+      <article class="tool" id="song-buratino" data-key-signs="0" data-bpm="104" data-rhythm="offbeat">
+        <h3>Бу-ра-ти-но!</h3>
+        <p><a href="https://note-store.ru/notes/aleksey-rybnikov/bu-ra-ti-no-iz-filma-priklyucheniya-buratino-/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Телефильм «Приключения Буратино». Музыка — Алексей Рыбников, слова — Юрий Энтин.</p>
+        <p><strong class="song-chart">C | Dm G | Am | F | Dm | F G</strong></p>
+        <p>В начале куплета правая рука отвечает басу короткими аккордами. В тактах с двумя аккордами меняй бас на «три» и отвечай правой на «четыре».</p>
+        <a class="footnote" href="https://www.oduvanchik.net/view_song.php?id=6562">Гармония песни · www.oduvanchik.net</a>
+      </article>
+
+      <article class="tool" id="song-bremen" data-key-signs="0" data-bpm="98" data-rhythm="pulse">
+        <h3>Ничего на свете лучше нету</h3>
+        <p><a href="https://notes.tarakanov.net/katalog/kompozitsii/pesnya-dryzei/">Другое издание · Голос и фортепиано ↗</a> · Нотный архив на notes.tarakanov.net.</p>
+        <p>Мультфильм «Бременские музыканты». Музыка — Геннадий Гладков, слова — Юрий Энтин.</p>
+        <p><strong class="song-chart">C | Em | F | G | C | Am | Dm | G</strong></p>
+        <p>Начни с четырёх ровных ударов на каждом аккорде. При переходе от C к Em оставь ми и соль на месте, сдвинь до на си. Повтори первые четыре такта и напой начало песни.</p>
+        <a class="footnote" href="https://akkords.pro/songs/bremenskie-muzykanty/nichego-na-svete-luchshe-netu/">Гармония песни · akkords.pro</a>
+      </article>
+
+      <article class="tool" id="song-umka" data-key-signs="0" data-bpm="60" data-rhythm="broken">
+        <h3>Колыбельная медведицы</h3>
+        <p><a href="https://note-store.ru/notes/evgeniy-krylatov/kolybelnaya-medveditsy/piano-solo/">Другое издание · Фортепиано соло ↗</a> · Платное издание на note-store.ru.</p>
+        <p>Мультфильм «Умка». Музыка — Евгений Крылатов, слова — Юрий Яковлев.</p>
+        <p><strong class="song-chart">C | G | G | C C7 | F Fm | Em Am | Dm G | C</strong></p>
+        <p>Послушай рядом F и Fm. В правой руке ля опускается на полтона к ля♭. В переборе эта перемена слышна на верхней ноте. Сыграй переход тихо, сохраняя фа в басу.</p>
+        <a class="footnote" href="https://akkords.pro/songs/ost/kolybelnaya-medveditsy/">Гармония песни · akkords.pro</a>
+      </article>
+
+      <article class="tool" id="song-hakuna" data-key-signs="0" data-bpm="96" data-rhythm="offbeat">
+        <h3>Hakuna Matata</h3>
+        <p><a href="https://www.halleonard.com/product/110029/the-lion-king">Другое издание · Сборник для начинающих ↗</a> · Платное издание на halleonard.com.</p>
+        <p>«Король Лев». Музыка — Элтон Джон, слова — Тим Райс.</p>
+        <p><strong class="song-chart">F | C | F | G | Am | D | F G | C</strong></p>
+        <p>Левой отмечай начало каждого такта, правой отвечай на слабых долях. Перед переходом в D заранее найди фа♯. В предпоследнем такте вернись к белым клавишам.</p>
+        <a class="footnote" href="https://www.ukulele-tabs.com/uke-songs/disney/hakuna-matata-uke-tab-16661.html">Гармония песни · www.ukulele-tabs.com</a>
+      </article>
+
+      <article class="tool" id="song-lion" data-key-signs="0" data-bpm="72" data-rhythm="broken">
+        <h3>Can You Feel the Love Tonight</h3>
+        <p><a href="https://www.halleonard.com/product/110029/the-lion-king">Другое издание · Сборник для начинающих ↗</a> · Платное издание на halleonard.com.</p>
+        <p>«Король Лев». Музыка — Элтон Джон, слова — Тим Райс.</p>
+        <p><strong class="song-chart">C G | Am F | C F | D G</strong></p>
+        <p>В начале припева играй по четыре восьмые на каждый аккорд. В последнем такте послушай, как фа♯ в аккорде D тянется к соль следующего аккорда.</p>
+        <a class="footnote" href="https://www.voith-usa.com/Guitar/Songs/pdf/CanYouFeeltheLoveTonight%20in%20C_Carole.pdf#page=1">Гармония песни · www.voith-usa.com</a>
+      </article>
+
+      <article class="tool" id="song-aladdin" data-key-signs="0" data-bpm="76" data-rhythm="hold">
+        <h3>A Whole New World</h3>
+        <p><a href="https://note-store.ru/notes/naomi-scott/a-whole-new-world-from-aladdin-2019/piano-solo/">Другое издание · Фортепиано соло · версия 2019 года ↗</a> · Платное издание на note-store.ru.</p>
+        <p>«Аладдин». Музыка — Алан Менкен, слова — Тим Райс.</p>
+        <p><strong class="song-chart">C G | C C/G | F/A G/B | Dm E7 | Am</strong></p>
+        <p>Пройди левой басы соль–ля–си от конца второго такта до конца третьего. Правая на C/G сохраняет трезвучие до мажор. Добавь мелодию голосом, когда переход станет плавным.</p>
+        <a class="footnote" href="https://www.hooktheory.com/theorytab/view/disney/a-whole-new-world">Гармония песни · www.hooktheory.com</a>
+      </article>
+      <h3 id="kids-tunes">Зарубежные детские мелодии</h3>
+      <p>Выбери «Мелодия», чтобы выучить правую руку, или «Мелодия и бас», чтобы подключить левую. В вариантах сопровождения мелодию можно спеть. Кнопки с буквами всегда играют отдельные аккорды.</p>
+
+      <article class="tool" id="song-star" data-key-signs="0" data-bpm="84" data-rhythm="duet"
+        data-tune="C4/q/1 C4/q/1 G4/q/4 G4/q/4 | A4/q/5 A4/q/5 G4/h/4 | F4/q/3 F4/q/3 E4/q/2 E4/q/2 | D4/q/1 D4/q/2 C4/h/1 | G4/q/4 G4/q/4 F4/q/3 F4/q/3 | E4/q/2 E4/q/2 D4/h/1 | G4/q/4 G4/q/4 F4/q/3 F4/q/3 | E4/q/2 E4/q/2 D4/h/1 | C4/q/1 C4/q/1 G4/q/4 G4/q/4 | A4/q/5 A4/q/5 G4/h/4 | F4/q/3 F4/q/3 E4/q/2 E4/q/2 | D4/q/1 D4/q/2 C4/h/1 |">
+        <h3>Twinkle, Twinkle, Little Star</h3>
+        <p>Полная учебная версия · 12 тактов · один куплет, остальные поются на ту же мелодию.</p>
+        <p><strong class="song-chart">C | F C | F C | G C | C F | C G | C F | C G | C | F C | F C | G C</strong></p>
+        <p>Сразу оставь пятый палец для ля. На повторном ре замени большой палец вторым, чтобы удобно закончить на до.</p>
+      </article>
+
+      <article class="tool" id="song-jingle" data-key-signs="0" data-bpm="106" data-rhythm="duet"
+        data-tune="G3/q/1 E4/q/4 D4/q/3 C4/q/2 | G3/dh/1 G3/e/1 G3/e/1 | G3/q/1 E4/q/4 D4/q/3 C4/q/2 | A3/dh/1 R/q | A3/q/1 F4/q/5 E4/q/4 D4/q/3 | B3/dh/1 R/q | G4/q/5 G4/q/5 F4/q/4 D4/q/2 | E4/dh/3 R/q | G3/q/1 E4/q/4 D4/q/3 C4/q/2 | G3/dh/1 G3/e/1 G3/e/1 | G3/q/1 E4/q/4 D4/q/3 C4/q/2 | A3/dh/1 R/q | A3/q/1 F4/q/5 E4/q/4 D4/q/3 | B3/dh/1 R/q | G4/q/5 G4/q/5 F4/q/4 D4/q/2 | G4/w/5 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 G4/q/5 C4/dq/1 D4/e/2 | E4/w/3 | F4/q/4 F4/q/4 F4/dq/4 F4/e/4 | F4/q/4 E4/q/3 E4/q/3 E4/e/3 E4/e/3 |  E4/q/3 D4/q/2 D4/q/2 E4/q/3 | D4/h/2 G4/h/5 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 G4/q/5 C4/dq/1 D4/e/2 | E4/w/3 | F4/q/4 F4/q/4 F4/dq/4 F4/e/4 | F4/q/4 E4/q/3 E4/q/3 E4/e/3 E4/e/3 |  G4/q/5 G4/q/5 F4/q/4 D4/q/2 | C4/w/1 |">
+        <h3>Jingle Bells</h3>
+        <p>Полная учебная версия · 32 тактов · куплет и припев.</p>
+        <p><strong class="song-chart">C | C | C | F | F | G7 | G7 | C | C | C | C | F | F | G7 | G7 | G7 | C | C | C | C | F | C | G7 | G7 | C | C | C | C | F | C | G7 | C</strong></p>
+        <p>Припев начинается с такта 17. Не спеши после двух коротких ми. Третье ми длится две доли. Для следующего куплета вернись к такту 1.</p>
+      </article>
+
+      <article class="tool" id="song-mary" data-key-signs="0" data-bpm="88" data-rhythm="duet"
+        data-tune="E4/q/3 D4/q/2 C4/q/1 D4/q/2 | E4/q/3 E4/q/3 E4/h/3 | D4/q/2 D4/q/2 D4/h/2 | E4/q/3 G4/q/5 G4/h/5 | E4/q/3 D4/q/2 C4/q/1 D4/q/2 | E4/q/3 E4/q/3 E4/q/3 E4/q/3 | D4/q/2 D4/q/2 E4/q/3 D4/q/2 | C4/w/1 |">
+        <h3>Mary Had a Little Lamb</h3>
+        <p>Полная учебная версия · 8 тактов · один куплет, остальные поются на ту же мелодию.</p>
+        <p><strong class="song-chart">C | C | G | C | C | C | G | C</strong></p>
+        <p>Оставь правую руку в позиции до–соль. На первом ре третьего такта левая меняет бас. До этого момента она дважды играет до.</p>
+      </article>
+
+      <article class="tool" id="song-frere" data-key-signs="0" data-bpm="90" data-rhythm="duet"
+        data-tune="C4/q/1 D4/q/2 E4/q/3 C4/q/1 | C4/q/1 D4/q/2 E4/q/3 C4/q/1 | E4/q/3 F4/q/4 G4/h/5 | E4/q/3 F4/q/4 G4/h/5 | G4/e/4 A4/e/5 G4/e/4 F4/e/3 E4/q/2 C4/q/1 | G4/e/4 A4/e/5 G4/e/4 F4/e/3 E4/q/2 C4/q/1 | C4/q/2 G3/q/1 C4/h/2 | C4/q/2 G3/q/1 C4/h/2 |">
+        <h3>Frère Jacques</h3>
+        <p>Полная учебная версия · 8 тактов · тема канона.</p>
+        <p><strong class="song-chart">C | C | C G | C G | C | C | C G | C G</strong></p>
+        <p>Сыграй первую пару тактов. На третьем такте попроси второго исполнителя начать ту же мелодию с начала, чтобы получился канон.</p>
+      </article>
+
+      <article class="tool" id="song-bridge" data-key-signs="0" data-bpm="92" data-rhythm="duet"
+        data-tune="G4/dq/4 A4/e/5 G4/q/4 F4/q/3 | E4/q/2 F4/q/3 G4/h/4 | D4/q/1 E4/q/2 F4/h/3 | E4/q/2 F4/q/3 G4/h/4 | G4/dq/4 A4/e/5 G4/q/4 F4/q/3 | E4/q/2 F4/q/3 G4/h/4 | D4/h/2 G4/h/5 | E4/q/3 C4/dh/1 |">
+        <h3>London Bridge Is Falling Down</h3>
+        <p>Полная учебная версия · 8 тактов · один куплет, остальные поются на ту же мелодию.</p>
+        <p><strong class="song-chart">C | C | G | C | C | C | G | C</strong></p>
+        <p>Короткое ля попадает на «и» после второй доли. Сравни два последних такта. Правая повторяет подъём на ступень выше.</p>
+      </article>
+
+      <article class="tool" id="song-farm" data-key-signs="0" data-bpm="96" data-rhythm="duet"
+        data-tune="C4/q/2 C4/q/2 C4/q/2 G3/q/1 | A3/q/2 A3/q/2 G3/h/1 | E4/q/3 E4/q/3 D4/q/2 D4/q/2 | C4/w/1 | C4/q/2 C4/q/2 C4/q/2 G3/q/1 | A3/q/2 A3/q/2 G3/h/1 | E4/q/3 E4/q/3 D4/q/2 D4/q/2 | C4/h/1 G3/e/1 G3/e/1 G3/q/1 | C4/q/2 C4/q/2 C4/q/2 G3/e/1 G3/e/1 | C4/q/2 C4/q/2 C4/h/2 | C4/e/2 C4/e/2 C4/q/2 C4/e/2 C4/e/2 C4/q/2 | C4/e/2 C4/e/2 C4/e/2 C4/e/2 C4/q/2 C4/q/2 | C4/q/2 C4/q/2 C4/q/2 G3/q/1 | A3/q/2 A3/q/2 G3/h/1 | E4/q/3 E4/q/3 D4/q/2 D4/q/2 | C4/w/1 |">
+        <h3>Old MacDonald Had a Farm</h3>
+        <p>Полная учебная версия · 16 тактов · один куплет, остальные поются на ту же мелодию.</p>
+        <p><strong class="song-chart">C | F C | C G | C | C | F C | C G | C | C | C | C | C | C | F C | C G | C</strong></p>
+        <p>После трёх до перенеси руку вниз к соль. Перед третьим тактом посмотри на ми и верни руку в позицию до–ми.</p>
+      </article>
+
+      <article class="tool" id="song-saints" data-key-signs="0" data-bpm="94" data-rhythm="duet"
+        data-tune="R/q C4/q/1 E4/q/3 F4/q/4 | G4/w/5 | R/q C4/q/1 E4/q/3 F4/q/4 | G4/w/5 | R/q C4/q/1 E4/q/3 F4/q/4 | G4/h/4 E4/h/2 | C4/h/1 E4/h/3 | D4/dh/2 R/q | R/q E4/q/3 E4/q/3 D4/q/2 | C4/h/1 C4/h/1 | E4/h/3 G4/h/5 | G4/dh/5 R/q | R/q G4/q/5 F4/q/4 E4/q/3 | F4/h/4 G4/h/5 | E4/h/3 D4/h/2 | C4/w/1 |">
+        <h3>When the Saints Go Marching In</h3>
+        <p>Полная учебная версия · 16 тактов · один куплет, остальные поются на ту же мелодию.</p>
+        <p><strong class="song-chart">C | C | C | C | C | C | C | G | C | C7 | F | F | C | C G | G | C</strong></p>
+        <p>Левая начинает одна. Вступи правой на «два» и доведи три коротких звука до длинного соль в следующем такте.</p>
+      </article>
+
+      <article class="tool" id="song-row" data-key-signs="0" data-bpm="80" data-rhythm="duet"
+        data-tune="C4/h/1 C4/h/1 | C4/dq/1 D4/e/2 E4/h/3 | E4/dq/3 D4/e/2 E4/dq/3 F4/e/4 | G4/w/5 | C5/e/5 C5/e/5 C5/q/5 G4/e/3 G4/e/3 G4/q/3 | E4/e/2 E4/e/2 E4/q/2 C4/e/1 C4/e/1 C4/q/1 | G4/dq/5 F4/e/4 E4/dq/3 D4/e/2 | C4/w/1 |">
+        <h3>Row, Row, Row Your Boat</h3>
+        <p>Полная учебная версия · 8 тактов · один куплет, остальные поются на ту же мелодию.</p>
+        <p><strong class="song-chart">C | C | C | C | C | C | C G | C</strong></p>
+        <p>В этой версии на четыре доли играй длинные и короткие звуки попарно. На третьем такте короткие ре и фа ведут к следующим долям.</p>
       </article>
     </section>
 
@@ -2917,6 +3256,7 @@
   <footer>
     <div class="shell"><span>Клавир · Учебное пособие</span><a href="#top">К началу страницы</a></div>
   </footer>
+  <script src="song-scores.js"></script>
   <script>
     'use strict';
 
@@ -4015,15 +4355,63 @@
       E: 'E3 B3 E4 G#4', B: 'B2 B3 D#4 F#4', 'F♯m': 'F#2 C#4 F#4 A4',
       Em7: 'E3 D4 G4 B4', A7: 'A2 C#4 E4 G4', Dm: 'D3 D4 F4 A4',
       'Dm/C': 'C3 D4 F4 A4', A: 'A2 C#4 E4 A4', 'E/G♯': 'G#2 B3 E4 G#4',
-      Dm7: 'D3 C4 F4 A4', 'B♭': 'Bb2 D4 F4 Bb4', Fsus2: 'F2 C4 F4 G4'
+      Dm7: 'D3 C4 F4 A4', 'B♭': 'Bb2 D4 F4 Bb4', Fsus2: 'F2 C4 F4 G4',
+      G7: 'G2 B3 D4 F4', E7: 'E3 B3 D4 G#4', 'Dm/A': 'A2 D4 F4 A4',
+      'F/C': 'C3 C4 F4 A4', 'G♯dim7': 'G#2 B3 D4 F4',
+      Em: 'E3 B3 E4 G4', Fm: 'F2 C4 F4 Ab4', 'C/G': 'G2 C4 E4 G4',
+      'F/A': 'A2 C4 F4 A4', 'G/B': 'B2 B3 D4 G4',
+      Cm: 'C3 C4 Eb4 G4', 'B♭7': 'Bb2 D4 F4 Ab4', 'E♭': 'Eb3 Bb3 Eb4 G4',
+      D7: 'D3 C4 F#4 A4', B7: 'B2 A3 D#4 F#4', Gm: 'G2 Bb3 D4 G4',
+      F7: 'F2 C4 Eb4 A4', 'C/E': 'E3 C4 E4 G4', 'C♯m': 'C#3 C#4 E4 G#4',
+      Bm: 'B2 B3 D4 F#4'
     };
 
     function clearSongHighlights() {
-      document.querySelectorAll('#songs .playing').forEach(el => el.classList.remove('playing'));
+      document.querySelectorAll('.song-chart .playing, .song-keys .playing').forEach(el => el.classList.remove('playing'));
+      document.querySelector('.song-line.current')?.classList.remove('current');
     }
 
+    const narrowMusic = matchMedia('screen and (max-width: 900px)');
+    const phoneMusic = matchMedia('screen and (max-width: 540px)');
     function setupSong(article) {
       const chart = article.querySelector('.song-chart');
+      const score = songScores[article.id.slice(5)];
+      const sections = new Map();
+      if (score) {
+        const credit = article.querySelector('h3 + p');
+        if (credit && !credit.querySelector('a')) credit.classList.add('song-credit');
+        const exercise = document.createElement('details');
+        exercise.className = 'song-lesson';
+        exercise.dataset.rhythm = article.dataset.rhythm || 'hold';
+        exercise.dataset.keySigns = article.dataset.keySigns;
+        exercise.dataset.bpm = article.dataset.bpm;
+        exercise.innerHTML = '<summary>Отдельное упражнение на аккорды</summary>';
+        exercise.append(chart.parentElement.cloneNode(true));
+        while (chart.parentElement.nextElementSibling) exercise.append(chart.parentElement.nextElementSibling);
+        article.append(exercise);
+        exercise.addEventListener('toggle', () => {
+          if (exercise.open && !exercise.querySelector('.song-sheet')) setupSong(exercise);
+          if (!exercise.open) exercise.querySelectorAll('button').forEach(stopPreview);
+        });
+        let count = 0;
+        for (const [title, chords] of score.parts) {
+          sections.set(count, title);
+          count += chords.split('|').length;
+        }
+        chart.textContent = score.parts.map(part => part[1]).join(' | ');
+        article.dataset.tune = score.parts.map(part => part[2]).join(' ');
+        article.dataset.rhythm = 'duet';
+        const intro = document.createElement('p');
+        intro.className = 'song-form';
+        intro.textContent = 'Учебное переложение · ' + count + ' т. · ' +
+          [...sections.values()].join(' → ') + '. ' + (score.version || '');
+        chart.parentElement.before(intro);
+        const source = document.createElement('a');
+        source.className = 'footnote';
+        source.href = score.source;
+        source.textContent = 'Материал для сверки · ' + source.hostname;
+        exercise.before(source);
+      }
       const bars = chart.textContent.split(' | ').map(bar => bar.split(' '));
       chart.replaceChildren();
       const positions = bars.map((bar, i) => bar.map((name, j) => {
@@ -4036,7 +4424,8 @@
       panel.innerHTML = `
         <div class="song-keys"></div>
         <div class="controls">
-          <label>Ритм<select>
+          <label>Как играть<select>
+            ${article.dataset.tune ? '<option value="duet">Мелодия и бас</option><option value="solo">Мелодия</option>' : ''}
             <option value="hold">Держать аккорд</option>
             <option value="pulse">На каждую долю</option>
             <option value="offbeat">На два и четыре</option>
@@ -4045,13 +4434,30 @@
           <button type="button" class="button primary">Послушать</button>
           <button type="button" class="button">Медленно</button>
         </div>
-        <figure class="score score-wide" tabindex="0">
-          <canvas height="165" aria-hidden="true"></canvas>
-          <figcaption>Смена аккордов · правая рука на верхнем стане, бас на нижнем</figcaption>
+        <p class="song-default"></p>
+        <figure class="score song-sheet">
+          <div class="song-lines"></div>
+          <figcaption aria-live="polite"></figcaption>
         </figure>`;
       chart.parentElement.after(panel);
       const keys = panel.querySelector('.song-keys');
       const select = panel.querySelector('select');
+      const initial = article.dataset.rhythm || 'hold';
+      select.value = initial;
+      const defaultOption = select.selectedOptions[0];
+      defaultOption.defaultSelected = true;
+      const instructions = {
+        duet: 'Правая играет мелодию, левая берёт бас при каждой смене по схеме.',
+        solo: 'Играй только мелодию правой рукой. Левая отдыхает.',
+        hold: 'Левой возьми бас, правой одновременно три ноты. Держи до следующего обозначения.',
+        pulse: 'Левой держи бас, правой повторяй аккорд на каждую долю.',
+        offbeat: 'Левой возьми бас на «раз» и при смене аккорда. Правой коротко сыграй на «два» и «четыре».',
+        broken: 'Левой держи бас. Правой играй восьмые снизу вверх и обратно к средней ноте.'
+      };
+      const kind = mode => ['duet', 'solo'].includes(mode) ? 'Мелодия' : 'Сопровождение без мелодии';
+      panel.querySelector('.song-default').textContent =
+        `По умолчанию — «${defaultOption.text}», ${article.dataset.bpm} уд/мин. ${kind(initial)}. ${instructions[initial]}`;
+      defaultOption.text += ' (по умолчанию)';
       const chords = new Map();
       for (const name of new Set(bars.flat())) {
         const [bass, ...right] = songVoicings[name].split(' ');
@@ -4070,38 +4476,104 @@
         }));
       }
 
-      const canvas = panel.querySelector('canvas');
-      canvas.width = Math.max(490, 135 + bars.flat().length * 92);
-      canvas.dataset.keySigns = article.dataset.keySigns;
-      const staff = part => parseVoice(bars.map(bar => bar.map(name =>
-        chords.get(name)[part] + (bar.length === 1 ? '/w' : '/h')
-      ).join(' ') + ' |').join(' '));
-      drawScore(canvas, staff('upper'), '4/4', staff('lower'));
-
+      const lines = panel.querySelector('.song-lines');
       const buttons = panel.querySelectorAll('.controls button');
-      select.addEventListener('change', () => buttons.forEach(stopPreview));
+      if (article.dataset.tune) {
+        const print = document.createElement('button');
+        print.type = 'button';
+        print.className = 'button';
+        print.textContent = 'Печать нот / PDF';
+        print.addEventListener('click', () => {
+          document.body.classList.add('print-song');
+          article.parentElement.classList.add('print-section');
+          article.classList.add('print-target');
+          window.print();
+        });
+        panel.querySelector('.controls').append(print);
+      }
+      const staff = pattern => parseVoice(bars.map(bar => bar.map(name =>
+        pattern(chords.get(name), 4 / bar.length)
+      ).join(' ') + ' |').join(' '));
+      const bass = staff(({ lower }, beats) => lower + (beats === 4 ? '/w' : '/h'));
+      const rows = [];
+      let upper, lower;
+      function showArrangement() {
+        buttons.forEach(stopPreview);
+        const mode = select.value;
+        const melody = mode === 'duet' || mode === 'solo';
+        upper = melody ? parseVoice(article.dataset.tune) : staff(({ upper }, beats) => {
+          if (mode === 'hold') return upper + (beats === 4 ? '/w' : '/h');
+          if (mode === 'pulse') return Array(beats).fill(upper + '/q').join(' ');
+          if (mode === 'offbeat') return Array(beats / 2).fill('R/q ' + upper + '/q!').join(' ');
+          const notes = upper.split('+');
+          return Array.from({ length: beats * 2 }, (_, i) => notes[[0, 1, 2, 1][i % 4]] + '/e').join(' ');
+        });
+        lower = mode === 'solo' ? null : bass;
+        drawSongLines();
+      }
+      function drawSongLines() {
+        const mode = select.value;
+        const barsPerLine = phoneMusic.matches ? 1 : narrowMusic.matches ? 2 : 4;
+        lines.replaceChildren();
+        for (let first = 0; first < bars.length;) {
+          if (sections.has(first)) {
+            const title = document.createElement('h4');
+            title.textContent = sections.get(first);
+            lines.append(title);
+          }
+          let end = first + 1;
+          while (end < bars.length && end - first < barsPerLine && !sections.has(end)) end++;
+          // The closing barline belongs to this system, the next attack to the next one.
+          const system = notes => notes.filter(({ beat, bar }) => bar
+            ? beat > first * 4 && beat <= end * 4
+            : beat >= first * 4 && beat < end * 4
+          ).map(note => ({ ...note, beat: note.beat - first * 4 }));
+          const row = document.createElement('div');
+          row.className = 'score-wide song-line';
+          row.tabIndex = 0;
+          const heading = document.createElement('strong');
+          const label = end === first + 1 ? 'Такт ' + end : 'Такты ' + (first + 1) + '–' + end;
+          heading.textContent = label + ' · ' +
+            bars.slice(first, end).map(bar => bar.join(' ')).join(' | ');
+          const canvas = document.createElement('canvas');
+          canvas.dataset.keySigns = article.dataset.keySigns;
+          canvas.toggleAttribute('data-continues', end < bars.length);
+          canvas.setAttribute('aria-hidden', 'true');
+          canvas.height = lower ? (mode === 'duet' && !score ? 195 : 170) : 110;
+          const top = system(upper);
+          const dense = top.some(n => n.value === 's' || n.value === 'de');
+          canvas.width = 140 + (end - first) * (dense ? 310 : mode === 'broken' ? 236 : 178);
+          row.append(heading, canvas);
+          lines.append(row);
+          drawScore(canvas, top, '4/4', lower && system(lower));
+          for (let i = first; i < end; i++) rows[i] = row;
+          first = end;
+        }
+        panel.querySelector('figcaption').textContent = mode === initial
+          ? 'Верхний стан — правая рука, нижний — левая.'
+          : 'Сейчас — «' + select.selectedOptions[0].text + '». ' + instructions[mode];
+      }
+      select.addEventListener('change', showArrangement);
+      narrowMusic.addEventListener('change', drawSongLines);
+      phoneMusic.addEventListener('change', drawSongLines);
+      showArrangement();
       buttons.forEach((button, index) => {
         const bpm = Math.round(article.dataset.bpm * (index ? .75 : 1));
         button.textContent += ' · ' + bpm + ' уд/мин';
         button.addEventListener('click', () => {
           const beat = 60 / bpm;
-          const rhythm = select.value;
           togglePreview(button, bars.length * 4 * beat, (start, out) => {
+            playVoice(upper, start, beat, out);
+            if (lower) playVoice(lower, start, beat, out, .11);
             bars.forEach((bar, i) => bar.forEach((name, j) => {
-              const { key, bass, right } = chords.get(name);
+              const { key } = chords.get(name);
               const beats = 4 / bar.length;
               const time = start + (4 * i + beats * j) * beat;
-              tone(bass, time, beats * beat, out, .11);
-              const step = { hold: beats, pulse: 1, offbeat: 2, broken: .5 }[rhythm];
-              for (let k = rhythm === 'offbeat' ? 1 : 0; k < beats; k += step) {
-                const notes = rhythm === 'broken' ? [right[[0, 1, 2, 1][k * 2 % 4]]] : right;
-                const length = rhythm === 'offbeat' ? .65 : step;
-                notes.forEach(note => tone(note, time + k * beat, length * beat, out, .09));
-              }
               setTimeout(() => {
                 if (exampleOutput !== out) return;
                 clearSongHighlights();
                 positions[i][j].classList.add('playing');
+                rows[i].classList.add('current');
                 key.classList.add('playing');
               }, (time - audio.currentTime) * 1000);
             }));
@@ -4115,6 +4587,23 @@
     document.querySelectorAll('[data-score]').forEach((canvas) => {
       const { score, meter, bass, clef } = canvas.dataset;
       drawScore(canvas, parseVoice(score), meter, bass && parseVoice(bass), clef);
+      if (!canvas.closest('#piano-exercises .score-wide')) return;
+      // Separate display canvases keep the original score intact for playback.
+      const measures = score.split('|').filter(bar => bar.trim());
+      const lower = bass?.split('|');
+      const lines = document.createElement('div');
+      lines.className = 'exercise-lines';
+      measures.forEach((bar, i) => {
+        const row = canvas.cloneNode(false);
+        row.removeAttribute('data-score');
+        row.removeAttribute('data-bass');
+        row.removeAttribute('id');
+        row.width = Math.max(310, 120 + (canvas.width - 120) / measures.length);
+        if (i < measures.length - 1) row.dataset.continues = '';
+        lines.append(row);
+        drawScore(row, parseVoice(bar + ' |'), meter, lower && parseVoice(lower[i] + ' |'), clef);
+      });
+      canvas.before(lines);
     });
     document.querySelectorAll('[data-score-example]').forEach((button) => {
       const canvases = [...byId(button.dataset.scoreExample).querySelectorAll('canvas[data-score]')];
@@ -4493,7 +4982,12 @@
     const listenPractice = byId('listen-practice');
 
     const noteMidi = (note) => note.midi ?? midiOf(note.pitch, note.octave);
-    document.querySelectorAll('#songs article').forEach(setupSong);
+    document.querySelectorAll('#songs article, #kids-songs article').forEach(setupSong);
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-song');
+      document.querySelectorAll('.print-section').forEach(el => el.classList.remove('print-section'));
+      document.querySelectorAll('.print-target').forEach(el => el.classList.remove('print-target'));
+    });
 
     function showFingerHint(note, hand) {
       const advice = byId('finger-advice');
@@ -4602,6 +5096,10 @@
       byId('start-practice').textContent = 'Начать заново';
       feedback('practice-feedback', 'Сыграй первую ноту.');
       renderPractice();
+      const score = byId('practice-score');
+      if (byId('full-keys').getBoundingClientRect().bottom > innerHeight || score.getBoundingClientRect().top < 0) {
+        score.scrollIntoView({ block: 'start' });
+      }
     });
     listenPractice.addEventListener('click', () => {
       if (practiceRows[0].keySigns !== undefined) {
