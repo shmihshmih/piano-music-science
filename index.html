@@ -154,6 +154,12 @@
     .repertoire { margin-block:2.6rem; }
     .repertoire-links { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin-block:1rem; }
     .repertoire article { margin-top:1rem; }
+    .song-chart { color:var(--green); font-size:1.14rem; word-spacing:.3em; }
+    .song-chart .playing { color:var(--ink); background:var(--lime); border-radius:3px; outline:3px solid var(--lime); }
+    .song-keys { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1rem; }
+    .song-keys .button { display:grid; gap:.2rem; text-align:left; justify-content:start; }
+    .song-keys small { font-weight:500; }
+    .song-keys .playing { color:white; background:var(--deep); }
     .repertoire ol { margin-block:.85rem; padding-left:1.4rem; }
     .repertoire li + li { margin-top:.35rem; }
     .exercise-route { margin-bottom:1rem; }
@@ -266,6 +272,8 @@
         <a href="#practice">Тренажёры</a>
         <a href="#piano-exercises">Практика игры</a>
         <a href="#repertoire">Классика</a>
+        <a href="#arrangements">Переложения</a>
+        <a href="#songs">Песни на аккордах</a>
         <a href="#music-workshop">Мастерская</a>
         <a href="beats.html">Биты · SP-404MKII</a>
         <a href="#sources">Источники</a>
@@ -1477,6 +1485,7 @@
 
     <section class="shell repertoire" id="repertoire" aria-labelledby="repertoire-title">
       <h2 class="section-title" id="repertoire-title">Классика для фортепиано</h2>
+      <p>Ищешь тему из балета, симфонии или оперы? Открой <a href="#arrangements">учебные переложения для фортепиано</a>.</p>
       <p class="section-intro">32 произведения, написанные для фортепиано или клавира. В разборах показаны такты и отдельные голоса из партитур с учебной аппликатурой. Полные ноты открываются на странице произведения.</p>
       <nav class="repertoire-links" aria-label="Произведения">
         <a href="#petzold-minuet">Менуэт</a>
@@ -2178,6 +2187,522 @@
       </article>
     </section>
 
+    <section class="shell repertoire" id="arrangements" aria-labelledby="arrangements-title">
+      <h2 class="section-title" id="arrangements-title">Классика в переложении для фортепиано</h2>
+      <p class="section-intro">20 коротких учебных переложений оркестровой, вокальной и органной музыки. Мелодия звучит в правой руке, сопровождение сведено к басу. Ритм и тональность могут отличаться от оригинала. Пьесы, написанные для фортепиано и клавира, собраны в разделе <a href="#repertoire">«Классика для фортепиано»</a>.</p>
+      <nav class="repertoire-links" aria-label="Учебные переложения">
+        <a href="#arr-fifth">Симфония № 5</a>
+        <a href="#arr-joy">Ода к радости</a>
+        <a href="#arr-spring">Весна</a>
+        <a href="#arr-winter">Зима</a>
+        <a href="#arr-serenade">Маленькая ночная серенада</a>
+        <a href="#arr-forty">Симфония № 40</a>
+        <a href="#arr-lacrimosa">Lacrimosa</a>
+        <a href="#arr-toccata">Токката и фуга ре минор</a>
+        <a href="#arr-air">Ария на струне соль</a>
+        <a href="#arr-lake">Лебединое озеро</a>
+        <a href="#arr-cygnets">Танец маленьких лебедей</a>
+        <a href="#arr-fairy">Танец Феи Драже</a>
+        <a href="#arr-flowers">Вальс цветов</a>
+        <a href="#arr-king">В пещере горного короля</a>
+        <a href="#arr-morning">Утро</a>
+        <a href="#arr-habanera">Хабанера</a>
+        <a href="#arr-cancan">Канкан</a>
+        <a href="#arr-danube">На прекрасном голубом Дунае</a>
+        <a href="#arr-canon">Канон ре мажор</a>
+        <a href="#arr-ave">Ave Maria</a>
+      </nav>
+
+      <article class="tool" id="arr-fifth" aria-labelledby="arr-fifth-title">
+        <h3 id="arr-fifth-title">Бетховен · Симфония № 5</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Начало первой части · до минор.</p>
+        <figure class="score score-wide" id="arr-fifth-score" tabindex="0">
+          <canvas class="requires-js" width="593" height="205" aria-hidden="true" data-meter="2/4" data-key-signs="-3"
+            data-score="R/e G4/e/5 G4/e/5 G4/e/5 | Eb4/h/3 | R/e F4/e/4 F4/e/4 F4/e/4 | D4/h/2 |"
+            data-bass="R/h | C3/h/5 | R/h | G3/h/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 2/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-fifth-score" data-voice="both" data-beat-length="0.56">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-fifth-score" data-voice="upper" data-beat-length="0.56">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-fifth-score" data-voice="lower" data-beat-length="0.56">Левая рука</button>
+        </div>
+        <ol>
+          <li>Хлопни три коротких звука после паузы. Длинная нота попадает на «раз» следующего такта.</li>
+          <li>Вступай левой только на длинных нотах. Второй ответ звучит на ступень ниже первого. Попробуй задержать оба ответа, как под ферматой.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-joy" aria-labelledby="arr-joy-title">
+        <h3 id="arr-joy-title">Бетховен · Ода к радости</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Финал Девятой симфонии · до мажор.</p>
+        <figure class="score score-wide" id="arr-joy-score" tabindex="0">
+          <canvas class="requires-js" width="753" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E4/q/3 E4/q/3 F4/q/4 G4/q/5 | G4/q/5 F4/q/4 E4/q/3 D4/q/2 | C4/q/1 C4/q/1 D4/q/2 E4/q/3 | E4/dq/3 D4/e/2 D4/h/2 |"
+            data-bass="C3/w/5 | G3/w/1 | C3/w/5 | G3/w/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-joy-score" data-voice="both" data-beat-length="0.48">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-joy-score" data-voice="upper" data-beat-length="0.48">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-joy-score" data-voice="lower" data-beat-length="0.48">Левая рука</button>
+        </div>
+        <ol>
+          <li>Поставь пальцы на пять белых клавиш от до до соль. Спой мелодию и обрати внимание, как она возвращается с вершины по ступеням.</li>
+          <li>Чередуй до и соль раз в такт. На последнем ми считай «раз-и-два», на «и» сыграй короткое ре. Повтори ре на «три».</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-spring" aria-labelledby="arr-spring-title">
+        <h3 id="arr-spring-title">Вивальди · Весна</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> «Времена года», первая часть · до мажор.</p>
+        <figure class="score score-wide" id="arr-spring-score" tabindex="0">
+          <canvas class="requires-js" width="849" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="R/dh C5/q/1 | E5/q/3 E5/q/3 E5/e/3 D5/e/2 C5/e/1 G4/e/2 | G4/e/2 F5/e/4 E5/q/3 E5/q/3 E5/e/3 D5/e/2 | C5/e/1 G4/e/2 G4/h/2 R/q |"
+            data-bass="R/w | C3/w/5 | G3/h/1 C3/h/5 | C3/w/5 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-spring-score" data-voice="both" data-beat-length="0.54">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-spring-score" data-voice="upper" data-beat-length="0.54">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-spring-score" data-voice="lower" data-beat-length="0.54">Левая рука</button>
+        </div>
+        <ol>
+          <li>Вступи на «четыре». После спуска ми–ре–до перенеси руку к соль. Заранее посмотри на фа перед скачком вверх.</li>
+          <li>Держи бас тише повторяющихся ми. Повтори фразу вполголоса, чтобы получилось оркестровое эхо.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-winter" aria-labelledby="arr-winter-title">
+        <h3 id="arr-winter-title">Вивальди · Зима</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> «Времена года», вторая часть, Largo · до мажор.</p>
+        <figure class="score score-wide" id="arr-winter-score" tabindex="0">
+          <canvas class="requires-js" width="520" height="205" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="C5/e/1 G5/s/5 F5/s/4 E5/e/3 D5/s/2 C5/s/1 | D5/e/2 G4/q/1 G4/e/1 |"
+            data-bass="C3/e/5 G3/e/1 C3/e/5 G3/e/1 | B2/e/5 G3/e/1 B2/e/5 G3/e/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 2/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-winter-score" data-voice="both" data-beat-length="0.85">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-winter-score" data-voice="upper" data-beat-length="0.85">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-winter-score" data-voice="lower" data-beat-length="0.85">Левая рука</button>
+        </div>
+        <ol>
+          <li>Сыграй до–соль, затем плавно спустись до исходной ноты. Каждая пара шестнадцатых занимает одну восьмую.</li>
+          <li>Левой отстукивай ровные восьмые, как капли дождя. Соедини руки и проверь, что соль–фа и ре–до помещаются между ударами баса.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-serenade" aria-labelledby="arr-serenade-title">
+        <h3 id="arr-serenade-title">Моцарт · Маленькая ночная серенада</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Начало первой части · соль мажор.</p>
+        <figure class="score score-wide" id="arr-serenade-score" tabindex="0">
+          <canvas class="requires-js" width="593" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="1"
+            data-score="G4/q/1 R/e D5/e/5 G4/q/1 R/e D5/e/5 | G4/e/1 D5/e/4 G5/e/5 B4/e/2 D5/q/4 R/q |"
+            data-bass="G2/h/5 D3/h/1 | G2/h/5 D3/h/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-serenade-score" data-voice="both" data-beat-length="0.53">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-serenade-score" data-voice="upper" data-beat-length="0.53">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-serenade-score" data-voice="lower" data-beat-length="0.53">Левая рука</button>
+        </div>
+        <ol>
+          <li>Найди соль и ре на расстоянии квинты. Сними кисть на паузе, сохрани расстояние между пальцами.</li>
+          <li>Левой отмечай первую и третью доли. Во втором такте назови звуки трезвучия соль мажор, которые мелодия перебирает в разных октавах.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-forty" aria-labelledby="arr-forty-title">
+        <h3 id="arr-forty-title">Моцарт · Симфония № 40</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Главная тема первой части · ля минор.</p>
+        <figure class="score score-wide" id="arr-forty-score" tabindex="0">
+          <canvas class="requires-js" width="689" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="R/dh F5/e/4 E5/e/3 | E5/q/3 F5/e/4 E5/e/3 E5/q/3 F5/e/4 E5/e/3 | E5/q/3 C5/q/1 C5/e/3 B4/e/2 A4/q/1 |"
+            data-bass="R/w | A2/h/5 E3/h/1 | A2/h/5 E3/h/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-forty-score" data-voice="both" data-beat-length="0.44">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-forty-score" data-voice="upper" data-beat-length="0.44">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-forty-score" data-voice="lower" data-beat-length="0.44">Левая рука</button>
+        </div>
+        <ol>
+          <li>Играй фа–ми легко и тянись к следующему ми. Повтори этот мотив три раза без ускорения.</li>
+          <li>Чередуй ля и ми. На первом до возьми большой палец, на повторе замени его третьим, чтобы закончить спуск до–си–ля.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-lacrimosa" aria-labelledby="arr-lacrimosa-title">
+        <h3 id="arr-lacrimosa-title">Моцарт · Lacrimosa</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> «Реквием», хоровая тема · ля минор.</p>
+        <figure class="score score-wide" id="arr-lacrimosa-score" tabindex="0">
+          <canvas class="requires-js" width="657" height="205" aria-hidden="true" data-meter="6/8" data-key-signs="0"
+            data-score="R/e E5/e/5 C5/e/3 A4/dq/1 | R/e A4/e/2 G#4/e/1 A4/dq/2 | A4/dq/1 B4/dq/2 | C5/dq/3 D5/dq/4 |"
+            data-bass="A2/dq/5 E3/dq/1 | E3/dq/1 A2/dq/5 | A2/dq/5 E3/dq/1 | A2/dq/5 D3/dq/2 |"></canvas>
+          <figcaption>Фрагмент переложения · 6/8. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-lacrimosa-score" data-voice="both" data-beat-length="0.79">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-lacrimosa-score" data-voice="upper" data-beat-length="0.79">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-lacrimosa-score" data-voice="lower" data-beat-length="0.79">Левая рука</button>
+        </div>
+        <ol>
+          <li>Считай по три восьмых на каждую большую долю. Начинай после первой восьмой. Разреши соль♯ в ля мягко, как при пении.</li>
+          <li>Бас отмечает начало каждой тройки. Последние четыре звука сыграй с постепенным усилением, как вступление хора.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-toccata" aria-labelledby="arr-toccata-title">
+        <h3 id="arr-toccata-title">Бах · Токката и фуга ре минор</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Токката, вступительный росчерк органа · ре минор.</p>
+        <figure class="score score-wide" id="arr-toccata-score" tabindex="0">
+          <canvas class="requires-js" width="529" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="-1"
+            data-score="A5/s/4 G5/s/3 A5/dq/4 R/h | G5/s/5 F5/s/4 E5/s/3 D5/s/2 C#5/q/1 D5/h/2 |"
+            data-bass="R/w | R/h D3/h/2 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-toccata-score" data-voice="both" data-beat-length="0.8">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-toccata-score" data-voice="upper" data-beat-length="0.8">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-toccata-score" data-voice="lower" data-beat-length="0.8">Левая рука</button>
+        </div>
+        <ol>
+          <li>Сначала сыграй ля–соль–ля. Первые две ноты короткие, третья заполняет остаток двух долей. Выдержи паузу.</li>
+          <li>Спустись от соль к до♯. Добавь низкое ре одновременно с верхним ре. Послушай, как полутон до♯–ре завершает фразу.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-air" aria-labelledby="arr-air-title">
+        <h3 id="arr-air-title">Бах · Ария на струне соль</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Оркестровая сюита № 3, Ария · до мажор.</p>
+        <figure class="score score-wide" id="arr-air-score" tabindex="0">
+          <canvas class="requires-js" width="529" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/w/4 | E5/q/4 A4/e/1 F5/e/5 D5/q/3 C5/e/2 B4/e/1 | C5/h/2 B4/h/1 |"
+            data-bass="C3/h/1 B2/h/2 | A2/h/3 G2/h/4 | F2/h/5 G2/h/4 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-air-score" data-voice="both" data-beat-length="0.72">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-air-score" data-voice="upper" data-beat-length="0.72">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-air-score" data-voice="lower" data-beat-length="0.72">Левая рука</button>
+        </div>
+        <ol>
+          <li>Удерживай ми весь первый такт. Во втором отдельно выучи скачок ля–фа, веди руку вслед за мелодией.</li>
+          <li>Сыграй нисходящий бас до–си–ля–соль–фа. Затем добавь верхний голос и послушай, как меняется окраска одного и того же ми.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-lake" aria-labelledby="arr-lake-title">
+        <h3 id="arr-lake-title">Чайковский · Лебединое озеро</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Балет, тема лебедей · ля минор.</p>
+        <figure class="score score-wide" id="arr-lake-score" tabindex="0">
+          <canvas class="requires-js" width="721" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E4/h/1 A4/q/1 B4/e/2 C5/e/3 | D5/e/4 E5/dq/5 C5/q/3 E5/q/5 | C5/q/3 E5/q/5 A4/q/1 C5/q/3 | A4/h/1 R/h |"
+            data-bass="A2/h/5 E3/h/1 | A2/h/5 E3/h/1 | F3/h/1 C3/h/4 | A2/w/5 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-lake-score" data-voice="both" data-beat-length="0.66">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-lake-score" data-voice="upper" data-beat-length="0.66">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-lake-score" data-voice="lower" data-beat-length="0.66">Левая рука</button>
+        </div>
+        <ol>
+          <li>Пропой подъём от ми к верхнему ми. Перенеси большой палец с ми на ля, чтобы доиграть подъём без смены позиции.</li>
+          <li>Играй бас половинными. На повторениях до–ми сохрани плавное звучание, даже когда левая переходит на фа.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-cygnets" aria-labelledby="arr-cygnets-title">
+        <h3 id="arr-cygnets-title">Чайковский · Танец маленьких лебедей</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Балет «Лебединое озеро» · соль минор.</p>
+        <figure class="score score-wide" id="arr-cygnets-score" tabindex="0">
+          <canvas class="requires-js" width="849" height="205" aria-hidden="true" data-meter="2/4" data-key-signs="-2"
+            data-score="Bb4/e/2 Bb4/e/2 Bb4/e/2 Bb4/e/2 | R/s A4/s/1 C5/e/3 Bb4/e/2 A4/e/1 | C5/e/3 C5/e/3 C5/e/3 C5/e/3 | R/s Bb4/s/2 D5/e/4 C5/e/3 Bb4/e/2 |"
+            data-bass="G2/e/5 D3/e/1 G2/e/5 D3/e/1 | G2/e/5 D3/e/1 G2/e/5 D3/e/1 | F2/e/5 C3/e/1 F2/e/5 C3/e/1 | F2/e/5 C3/e/1 F2/e/5 C3/e/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 2/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-cygnets-score" data-voice="both" data-beat-length="0.67">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-cygnets-score" data-voice="upper" data-beat-length="0.67">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-cygnets-score" data-voice="lower" data-beat-length="0.67">Левая рука</button>
+        </div>
+        <ol>
+          <li>Начни с четырёх коротких си♭. Во втором такте пропусти одну шестнадцатую, затем быстро сыграй ля перед до.</li>
+          <li>Левая продолжает шагать даже на паузах правой. Повтори рисунок на ступень выше в мелодии и на ступень ниже в басу.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-fairy" aria-labelledby="arr-fairy-title">
+        <h3 id="arr-fairy-title">Чайковский · Танец Феи Драже</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Балет «Щелкунчик», партия челесты · ми минор.</p>
+        <figure class="score score-wide" id="arr-fairy-score" tabindex="0">
+          <canvas class="requires-js" width="945" height="205" aria-hidden="true" data-meter="2/4" data-key-signs="1"
+            data-score="R/e G5/e/5 E5/e/3 G5/e/5 | F#5/e/4 D#5/e/2 E5/e/3 R/e | D5/e/3 D5/e/3 D5/e/3 R/e | C#5/e/2 C#5/e/2 C#5/e/2 R/e | C5/e/2 C5/e/2 C5/e/2 B4/e/1 |"
+            data-bass="E3/q/1 B2/q/4 | B2/q/4 E3/q/1 | G2/q/5 D3/q/1 | A2/q/5 E3/q/1 | A2/q/5 B2/q/4 |"></canvas>
+          <figcaption>Фрагмент переложения · 2/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-fairy-score" data-voice="both" data-beat-length="0.69">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-fairy-score" data-voice="upper" data-beat-length="0.69">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-fairy-score" data-voice="lower" data-beat-length="0.69">Левая рука</button>
+        </div>
+        <ol>
+          <li>Коротко коснись соль–ми–соль. На ре♯ подай кисть немного вперёд к чёрной клавише и вернись к ми.</li>
+          <li>Соедини тройки повторов с тихими четвертями баса. Проверь хроматический спуск ре–до♯–до–си без педали.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-flowers" aria-labelledby="arr-flowers-title">
+        <h3 id="arr-flowers-title">Чайковский · Вальс цветов</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Балет «Щелкунчик», вальсовая тема · до мажор.</p>
+        <figure class="score score-wide" id="arr-flowers-score" tabindex="0">
+          <canvas class="requires-js" width="913" height="205" aria-hidden="true" data-meter="3/4" data-key-signs="0"
+            data-score="G4/q/1 B4/q/2 D5/q/4 | E5/h/5 D5/q/4 | D5/dh/4 | G4/q/1 B4/q/2 D5/q/3 | G5/h/5 F5/q/4 | F5/dh/4 |"
+            data-bass="C3/q/5 G3/q/1 G3/q/1 | C3/q/5 G3/q/1 G3/q/1 | C3/q/5 G3/q/1 G3/q/1 | G2/q/5 D3/q/1 D3/q/1 | G2/q/5 D3/q/1 D3/q/1 | G2/q/5 D3/q/1 D3/q/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 3/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-flowers-score" data-voice="both" data-beat-length="0.44">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-flowers-score" data-voice="upper" data-beat-length="0.44">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-flowers-score" data-voice="lower" data-beat-length="0.44">Левая рука</button>
+        </div>
+        <ol>
+          <li>Сравни два подъёма соль–си–ре. Во второй раз сыграй ре третьим пальцем, оставив пятый для верхней соль.</li>
+          <li>Слегка выдели первую долю в басу. На длинных ре и фа правая отдыхает на клавише, левая продолжает вальс.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-king" aria-labelledby="arr-king-title">
+        <h3 id="arr-king-title">Григ · В пещере горного короля</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> «Пер Гюнт» · ля минор.</p>
+        <figure class="score score-wide" id="arr-king-score" tabindex="0">
+          <canvas class="requires-js" width="1073" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="A3/e/1 B3/e/2 C4/e/3 D4/e/1 E4/e/2 C4/e/1 E4/q/3 | D#4/e/2 B3/e/1 D#4/q/2 D4/e/2 Bb3/e/1 D4/q/2 | A3/e/1 B3/e/2 C4/e/3 D4/e/1 E4/e/2 C4/e/1 E4/q/3 | A4/e/5 G4/e/4 E4/e/2 C4/e/1 E4/h/3 |"
+            data-bass="A2/h/5 E3/h/1 | B2/h/4 Bb2/h/5 | A2/h/5 E3/h/1 | A2/h/5 E3/h/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-king-score" data-voice="both" data-beat-length="0.54">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-king-score" data-voice="upper" data-beat-length="0.54">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-king-score" data-voice="lower" data-beat-length="0.54">Левая рука</button>
+        </div>
+        <ol>
+          <li>Начни тихо и коротко. Потренируй отдельно две похожие группы ре♯–си–ре♯ и ре–си♭–ре. Вторая звучит на полтона ниже.</li>
+          <li>Совмести смену баса си–си♭ с началом каждой группы. При повторе прибавь громкость, а темп увеличивай только после ровного прохода.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-morning" aria-labelledby="arr-morning-title">
+        <h3 id="arr-morning-title">Григ · Утро</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> «Пер Гюнт», тема флейты · до мажор.</p>
+        <figure class="score score-wide" id="arr-morning-score" tabindex="0">
+          <canvas class="requires-js" width="721" height="205" aria-hidden="true" data-meter="6/8" data-key-signs="0"
+            data-score="G4/e/5 E4/e/3 D4/e/2 C4/dq/1 | D4/e/2 E4/e/3 G4/e/5 E4/e/3 D4/e/2 C4/e/1 | D4/e/2 E4/e/3 D4/e/2 E4/e/3 G4/q/5 |"
+            data-bass="C3/dq/5 G3/dq/1 | C3/dq/5 G3/dq/1 | G3/dq/1 C3/dq/5 |"></canvas>
+          <figcaption>Фрагмент переложения · 6/8. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-morning-score" data-voice="both" data-beat-length="0.61">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-morning-score" data-voice="upper" data-beat-length="0.61">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-morning-score" data-voice="lower" data-beat-length="0.61">Левая рука</button>
+        </div>
+        <ol>
+          <li>Поставь большой палец на до, мизинец на соль. Сыграй первый спуск на одном дыхании, мягко задержись на до.</li>
+          <li>Левой отмечай первую и четвёртую восьмые. Спой партию флейты поверх баса и найди повтор первого спуска.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-habanera" aria-labelledby="arr-habanera-title">
+        <h3 id="arr-habanera-title">Бизе · Хабанера</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Опера «Кармен», вокальная тема · ре минор.</p>
+        <figure class="score score-wide" id="arr-habanera-score" tabindex="0">
+          <canvas class="requires-js" width="913" height="205" aria-hidden="true" data-meter="2/4" data-key-signs="-1"
+            data-score="D5/e/5 D5/s/5 C#5/s/4 C5/e/3 C5/s/3 B4/s/2 | Bb4/e/2 Bb4/s/2 A4/s/1 A4/q/1 | A4/e/4 A4/s/4 G#4/s/3 G4/e/2 G4/s/2 F#4/s/2 | F4/e/1 F4/s/3 E4/s/2 D4/q/1 |"
+            data-bass="D3/de/5 A3/s/1 D3/e/5 A3/e/1 | D3/de/5 A3/s/1 D3/e/5 A3/e/1 | D3/de/5 A3/s/1 D3/e/5 A3/e/1 | D3/de/5 A3/s/1 D3/e/5 A3/e/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 2/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-habanera-score" data-voice="both" data-beat-length="0.84">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-habanera-score" data-voice="upper" data-beat-length="0.84">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-habanera-score" data-voice="lower" data-beat-length="0.84">Левая рука</button>
+        </div>
+        <ol>
+          <li>Разучи спуск по полутонам, сначала без повторов. В первом такте си звучит с бекаром, в следующем возвращается си♭.</li>
+          <li>Проговори бас «длинно-коротко, шаг, шаг». Первая ля внизу совпадает с до♯ наверху. Удерживай этот ритм под всей фразой.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-cancan" aria-labelledby="arr-cancan-title">
+        <h3 id="arr-cancan-title">Оффенбах · Канкан</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Оперетта «Орфей в аду», галоп · до мажор.</p>
+        <figure class="score score-wide" id="arr-cancan-score" tabindex="0">
+          <canvas class="requires-js" width="945" height="205" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="C4/h/1 | D4/e/2 F4/e/4 E4/e/3 D4/e/2 | G4/q/5 G4/q/5 | G4/e/4 A4/e/5 E4/e/2 F4/e/3 | D4/q/1 D4/q/1 | D4/e/2 F4/e/4 E4/e/3 D4/e/2 | C4/h/1 |"
+            data-bass="C3/q/5 G3/q/1 | G2/q/5 D3/q/1 | C3/q/5 G3/q/1 | C3/q/5 G3/q/1 | G2/q/5 D3/q/1 | G2/q/5 D3/q/1 | C3/h/5 |"></canvas>
+          <figcaption>Фрагмент переложения · 2/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-cancan-score" data-voice="both" data-beat-length="0.48">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-cancan-score" data-voice="upper" data-beat-length="0.48">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-cancan-score" data-voice="lower" data-beat-length="0.48">Левая рука</button>
+        </div>
+        <ol>
+          <li>Выдержи начальное до две доли. Потренируй отдельно ре–фа–ми–ре. Найди тот же оборот перед последним до.</li>
+          <li>Левой отмечай каждую долю. Сравни, как после одинаковых восьмых мелодия сначала прыгает к соль, а в конце спускается к до.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-danube" aria-labelledby="arr-danube-title">
+        <h3 id="arr-danube-title">Иоганн Штраус-сын · На прекрасном голубом Дунае</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Оркестровый вальс, первая тема · до мажор.</p>
+        <figure class="score score-wide" id="arr-danube-score" tabindex="0">
+          <canvas class="requires-js" width="881" height="205" aria-hidden="true" data-meter="3/4" data-key-signs="0"
+            data-score="R/h C4/q/1 | C4/q/1 E4/q/2 G4/q/3 | G5/q/5 R/q G5/q/5 | G5/q/5 R/q E5/q/4 | E5/q/4 R/q C4/q/1 | C4/q/1 E4/q/2 G4/q/3 |"
+            data-bass="R/dh | C3/q/5 G3/q/1 G3/q/1 | C3/q/5 G3/q/1 G3/q/1 | C3/q/5 G3/q/1 G3/q/1 | C3/q/5 G3/q/1 G3/q/1 | C3/q/5 G3/q/1 G3/q/1 |"></canvas>
+          <figcaption>Фрагмент переложения · 3/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-danube-score" data-voice="both" data-beat-length="0.44">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-danube-score" data-voice="upper" data-beat-length="0.44">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-danube-score" data-voice="lower" data-beat-length="0.44">Левая рука</button>
+        </div>
+        <ol>
+          <li>Начни с затакта на «три». Сыграй трезвучие до–ми–соль и перенеси кисть на октаву вверх от соль к соль.</li>
+          <li>На паузах мелодии слышен вальсовый шаг. Сыграй бас отдельно и пропой над ним короткие ответы верхнего голоса.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-canon" aria-labelledby="arr-canon-title">
+        <h3 id="arr-canon-title">Пахельбель · Канон ре мажор</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Канон для трёх скрипок и баса · ре мажор.</p>
+        <figure class="score score-wide" id="arr-canon-score" tabindex="0">
+          <canvas class="requires-js" width="529" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="2"
+            data-score="F#5/h/5 E5/h/4 | D5/h/3 C#5/h/2 | B4/h/1 A4/h/2 | B4/h/3 C#5/h/4 |"
+            data-bass="D3/h/2 A2/h/5 | B2/h/4 F#2/h/5 | G2/h/5 D3/h/1 | G2/h/5 A2/h/4 |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-canon-score" data-voice="both" data-beat-length="0.54">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-canon-score" data-voice="upper" data-beat-length="0.54">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-canon-score" data-voice="lower" data-beat-length="0.54">Левая рука</button>
+        </div>
+        <ol>
+          <li>Начни с верхней линии первой скрипки. После си перенеси второй палец на ля, чтобы свободно подняться к до♯.</li>
+          <li>Запомни бас парами «ре–ля, си–фа♯, соль–ре, соль–ля». Сыграй его дважды без остановки. Во второй раз добавь скрипичную тему.</li>
+        </ol>
+      </article>
+
+      <article class="tool" id="arr-ave" aria-labelledby="arr-ave-title">
+        <h3 id="arr-ave-title">Шуберт · Ave Maria</h3>
+        <p><strong>Учебное переложение для фортепиано.</strong> Песня Эллен, вокальная фраза · до мажор.</p>
+        <figure class="score score-wide" id="arr-ave-score" tabindex="0">
+          <canvas class="requires-js" width="657" height="205" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="C5/h/2 B4/e/1 C5/e/2 E5/e/4 D5/e/3 | C5/dq/2 D5/e/3 C5/e/2 B4/e/1 A4/e/2 B4/e/3 | C5/h/4 R/h |"
+            data-bass="C3/q/5 E3/q/3 G3/q/1 E3/q/3 | A2/q/5 E3/q/1 G2/q/5 D3/q/1 | C3/h/5 R/h |"></canvas>
+          <figcaption>Фрагмент переложения · 4/4. Цифры у нот обозначают пальцы.</figcaption>
+        </figure>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="arr-ave-score" data-voice="both" data-beat-length="0.78">Послушать обе руки</button>
+          <button type="button" class="button requires-js" data-score-example="arr-ave-score" data-voice="upper" data-beat-length="0.78">Правая рука</button>
+          <button type="button" class="button requires-js" data-score-example="arr-ave-score" data-voice="lower" data-beat-length="0.78">Левая рука</button>
+        </div>
+        <ol>
+          <li>Спой длинное до и мягко вернись к нему через соседнее си. Во втором такте перенеси второй палец через большой на ля.</li>
+          <li>Сыграй звуки аккорда до мажор по одному. Сохрани ровные четверти под длинным до и не выделяй каждую ноту сопровождения.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="shell repertoire" id="songs" aria-labelledby="songs-title">
+      <h2 class="section-title" id="songs-title">Песни на аккордах</h2>
+      <p class="section-intro">Десять коротких фрагментов для тех, кто хочет петь и подыгрывать себе на фортепиано. Здесь звучит только учебное сопровождение. Начни с Love Me Do на двух аккордах или попробуй перебор в Someone Like You.</p>
+      <nav class="repertoire-links" aria-label="Песни на аккордах">
+        <a href="#song-love-me-do">Love Me Do</a>
+        <a href="#song-let-it-be">Let It Be</a>
+        <a href="#song-hey-jude">Hey Jude</a>
+        <a href="#song-friends">With a Little Help from My Friends</a>
+        <a href="#song-yesterday">Yesterday</a>
+        <a href="#song-imagine">Imagine</a>
+        <a href="#song-stand-by-me">Stand by Me</a>
+        <a href="#song-heavens-door">Knockin’ on Heaven’s Door</a>
+        <a href="#song-scientist">The Scientist</a>
+        <a href="#song-someone-like-you">Someone Like You</a>
+      </nav>
+      <p>Размер 4/4. Вертикальная черта разделяет такты. Один аккорд занимает четыре доли, два — по две. Буква после косой черты указывает бас. Знак m означает минор, ♯ — диез, ♭ — бемоль.</p>
+      <p class="requires-js">Нажми на аккорд, чтобы услышать его. В каждой кнопке сначала указан бас для левой руки, затем три ноты правой снизу вверх. В нотах показана смена аккордов. Для игры под пение попробуй разные ритмы.</p>
+
+      <article class="tool" id="song-love-me-do" data-key-signs="0" data-bpm="100">
+        <h3>The Beatles · Love Me Do</h3>
+        <p><strong class="song-chart">G | C | G | C</strong></p>
+        <p>Сохрани верхнюю соль под мизинцем. Для перехода от G к C передвинь си и ре на соседние белые клавиши вправо. Левой меняй бас на «раз».</p>
+        <a class="footnote" href="https://supersimplechords.com/songs/love-me-do-the-beatles">Аккорды песни · supersimplechords.com</a>
+      </article>
+
+      <article class="tool" id="song-let-it-be" data-key-signs="0" data-bpm="72">
+        <h3>The Beatles · Let It Be</h3>
+        <p><strong class="song-chart">C G | Am F | C G | F C</strong></p>
+        <p>Считай «раз, два, три, четыре». На «раз» возьми до обеими руками в разных октавах вместе с ми и соль справа. На «три» смени бас на соль и сыграй си–ре–соль. Попробуй спеть куплет поверх этого ритма.</p>
+        <a class="footnote" href="https://www.earchords.com/let-it-be-chords/">Аккорды песни · www.earchords.com</a>
+      </article>
+
+      <article class="tool" id="song-hey-jude" data-key-signs="-1" data-bpm="74">
+        <h3>The Beatles · Hey Jude</h3>
+        <p><strong class="song-chart">F | C | C7 | F</strong></p>
+        <p>Сначала разучи последние два такта. В C7 правая играет ми–соль–си♭, а до уже звучит в басу. При переходе в F послушай, как верхнее си♭ спускается на полтона к ля.</p>
+        <a class="footnote" href="https://pianamo.app/en/songs/hey-jude">Аккорды песни · pianamo.app</a>
+      </article>
+
+      <article class="tool" id="song-friends" data-key-signs="4" data-bpm="84">
+        <h3>The Beatles · With a Little Help from My Friends</h3>
+        <p><strong class="song-chart">E B | F♯m | F♯m B | E</strong></p>
+        <p>Начни с левой руки. На стыке второго и третьего тактов повтори фа♯ без переноса кисти. Затем добавь трезвучия и послушай, как си в басу приводит обратно к ми.</p>
+        <a class="footnote" href="https://pianokitty.com/songs/the-beatles/with-a-little-help-from-my-friends">Аккорды песни · pianokitty.com</a>
+      </article>
+
+      <article class="tool" id="song-yesterday" data-key-signs="-1" data-bpm="76">
+        <h3>The Beatles · Yesterday</h3>
+        <p><strong class="song-chart">F | Em7 A7 | Dm Dm/C</strong></p>
+        <p>Разучи середину отдельно. При переходе от Em7 к A7 найди общий звук соль в обоих аккордах. В конце правая дважды играет ре–фа–ля, а левая спускается с ре на до.</p>
+        <a class="footnote" href="https://chordscan.com/songs/the-beatles-yesterday">Аккорды песни · chordscan.com</a>
+      </article>
+
+      <article class="tool" id="song-imagine" data-key-signs="0" data-bpm="76">
+        <h3>John Lennon · Imagine</h3>
+        <p><strong class="song-chart">C Cmaj7 | F | C Cmaj7 | F</strong></p>
+        <p>Удерживай ми и соль. Опусти большой палец с до на си, оставив до в басу. Так из трезвучия получается большой мажорный септаккорд Cmaj7. На F смени бас и подними все три звука правой руки.</p>
+        <a class="footnote" href="https://www.earchords.com/imagine-chords/">Аккорды песни · www.earchords.com</a>
+      </article>
+
+      <article class="tool" id="song-stand-by-me" data-key-signs="3" data-bpm="94">
+        <h3>Ben E. King · Stand by Me</h3>
+        <p><strong class="song-chart">A | A | F♯m | F♯m | D | E | A | A</strong></p>
+        <p>Сначала сыграй только бас и проговори, сколько тактов длится каждый аккорд. В середине D и E сменяются вдвое быстрее. Добавь короткие аккорды правой на «два» и «четыре».</p>
+        <a class="footnote" href="https://www.earchords.com/stand-by-me-chords/">Аккорды песни · www.earchords.com</a>
+      </article>
+
+      <article class="tool" id="song-heavens-door" data-key-signs="1" data-bpm="70">
+        <h3>Bob Dylan · Knockin’ on Heaven’s Door</h3>
+        <p><strong class="song-chart">G D | Am | G D | C</strong></p>
+        <p>Оба раза начинай с соль и ре. В первом ответе сыграй ля–до–ми, во втором — до–ми–соль. Сравни минорный и мажорный ответы на одно начало.</p>
+        <a class="footnote" href="https://pianamo.app/en/songs/knockin-on-heavens-door">Аккорды песни · pianamo.app</a>
+      </article>
+
+      <article class="tool" id="song-scientist" data-key-signs="-1" data-bpm="72">
+        <h3>Coldplay · The Scientist</h3>
+        <p><strong class="song-chart">Dm7 | B♭ | F | Fsus2</strong></p>
+        <p>В Dm7 ноту ре берёт левая, а правая играет до–фа–ля. В двух последних тактах оставь до и фа на месте. Сдвинь ля на соль, чтобы услышать, как F превращается в Fsus2.</p>
+        <a class="footnote" href="https://www.supersimplepiano.com/how-to-play/the-scientist-657301903916631990">Аккорды песни · www.supersimplepiano.com</a>
+      </article>
+
+      <article class="tool" id="song-someone-like-you" data-key-signs="3" data-bpm="68">
+        <h3>Adele · Someone Like You</h3>
+        <p><strong class="song-chart">A | E/G♯ | F♯m | D</strong></p>
+        <p>Сперва проведи бас ля–соль♯–фа♯–ре. В E/G♯ левая играет соль♯, а правая берёт ми мажор. Включи перебор и повторяй на каждой паре долей нижнюю, среднюю, верхнюю и снова среднюю ноту правой руки.</p>
+        <a class="footnote" href="https://www.earchords.com/someone-like-you-chords/">Аккорды песни · www.earchords.com</a>
+      </article>
+    </section>
+
     <section class="shell repertoire" id="music-workshop" aria-labelledby="music-workshop-title">
       <h2 class="section-title" id="music-workshop-title">Музыкальная мастерская</h2>
       <p class="section-intro">Сними мелодию с записи, подыграй песне, придумай ответ или сыграй партию в дуэте.</p>
@@ -2247,6 +2772,7 @@
 
       <article class="tool" id="workshop-accompaniment" aria-labelledby="workshop-accompaniment-title">
         <h3 id="workshop-accompaniment-title">Аккомпанемент к песне</h3>
+        <p>Потренируйся на знакомой музыке в разделе <a href="#songs">«Песни на аккордах»</a>.</p>
         <p>Сыграй одну учебную фразу с тремя видами сопровождения. Сначала пройди правую руку отдельно. Затем выбери рисунок левой и сохрани тот же темп мелодии.</p>
         <h4>Аккорд на первую долю</h4>
         <figure class="score score-wide" id="workshop-song-block" tabindex="0">
@@ -2418,6 +2944,7 @@
     const exampleVoices = new Set();
 
     function clearExampleOutput() {
+      clearSongHighlights();
       exampleOutput?.disconnect();
       exampleOutput = undefined;
       exampleVoices.forEach((stop) => stop(audio.currentTime));
@@ -3481,6 +4008,108 @@
       });
     });
 
+    // Bass note followed by a close right-hand voicing, low to high.
+    const songVoicings = {
+      C: 'C3 C4 E4 G4', G: 'G2 B3 D4 G4', Am: 'A2 A3 C4 E4', F: 'F2 C4 F4 A4',
+      C7: 'C3 E4 G4 Bb4', Cmaj7: 'C3 B3 E4 G4', D: 'D3 D4 F#4 A4',
+      E: 'E3 B3 E4 G#4', B: 'B2 B3 D#4 F#4', 'F♯m': 'F#2 C#4 F#4 A4',
+      Em7: 'E3 D4 G4 B4', A7: 'A2 C#4 E4 G4', Dm: 'D3 D4 F4 A4',
+      'Dm/C': 'C3 D4 F4 A4', A: 'A2 C#4 E4 A4', 'E/G♯': 'G#2 B3 E4 G#4',
+      Dm7: 'D3 C4 F4 A4', 'B♭': 'Bb2 D4 F4 Bb4', Fsus2: 'F2 C4 F4 G4'
+    };
+
+    function clearSongHighlights() {
+      document.querySelectorAll('#songs .playing').forEach(el => el.classList.remove('playing'));
+    }
+
+    function setupSong(article) {
+      const chart = article.querySelector('.song-chart');
+      const bars = chart.textContent.split(' | ').map(bar => bar.split(' '));
+      chart.replaceChildren();
+      const positions = bars.map((bar, i) => bar.map((name, j) => {
+        const symbol = document.createElement('span');
+        symbol.textContent = name;
+        chart.append(j ? ' ' : i ? ' | ' : '', symbol);
+        return symbol;
+      }));
+      const panel = document.createElement('div');
+      panel.innerHTML = `
+        <div class="song-keys"></div>
+        <div class="controls">
+          <label>Ритм<select>
+            <option value="hold">Держать аккорд</option>
+            <option value="pulse">На каждую долю</option>
+            <option value="offbeat">На два и четыре</option>
+            <option value="broken">Перебор восьмыми</option>
+          </select></label>
+          <button type="button" class="button primary">Послушать</button>
+          <button type="button" class="button">Медленно</button>
+        </div>
+        <figure class="score score-wide" tabindex="0">
+          <canvas height="165" aria-hidden="true"></canvas>
+          <figcaption>Смена аккордов · правая рука на верхнем стане, бас на нижнем</figcaption>
+        </figure>`;
+      chart.parentElement.after(panel);
+      const keys = panel.querySelector('.song-keys');
+      const select = panel.querySelector('select');
+      const chords = new Map();
+      for (const name of new Set(bars.flat())) {
+        const [bass, ...right] = songVoicings[name].split(' ');
+        const label = note => pitchName(readScorePitch(note).pitch);
+        const midi = note => noteMidi(readScorePitch(note));
+        const key = document.createElement('button');
+        key.type = 'button';
+        key.className = 'button';
+        key.innerHTML = `<strong>${name}</strong><small>Левая · ${label(bass)}</small><small>Правая · ${right.map(label).join('–')}</small>`;
+        keys.append(key);
+        const chord = { key, bass: midi(bass), right: right.map(midi), upper: right.join('+'), lower: bass };
+        chords.set(name, chord);
+        key.addEventListener('click', () => withSound((time, out) => {
+          tone(chord.bass, time, 1.4, out, .1);
+          chord.right.forEach(note => tone(note, time, 1.4, out, .09));
+        }));
+      }
+
+      const canvas = panel.querySelector('canvas');
+      canvas.width = Math.max(490, 135 + bars.flat().length * 92);
+      canvas.dataset.keySigns = article.dataset.keySigns;
+      const staff = part => parseVoice(bars.map(bar => bar.map(name =>
+        chords.get(name)[part] + (bar.length === 1 ? '/w' : '/h')
+      ).join(' ') + ' |').join(' '));
+      drawScore(canvas, staff('upper'), '4/4', staff('lower'));
+
+      const buttons = panel.querySelectorAll('.controls button');
+      select.addEventListener('change', () => buttons.forEach(stopPreview));
+      buttons.forEach((button, index) => {
+        const bpm = Math.round(article.dataset.bpm * (index ? .75 : 1));
+        button.textContent += ' · ' + bpm + ' уд/мин';
+        button.addEventListener('click', () => {
+          const beat = 60 / bpm;
+          const rhythm = select.value;
+          togglePreview(button, bars.length * 4 * beat, (start, out) => {
+            bars.forEach((bar, i) => bar.forEach((name, j) => {
+              const { key, bass, right } = chords.get(name);
+              const beats = 4 / bar.length;
+              const time = start + (4 * i + beats * j) * beat;
+              tone(bass, time, beats * beat, out, .11);
+              const step = { hold: beats, pulse: 1, offbeat: 2, broken: .5 }[rhythm];
+              for (let k = rhythm === 'offbeat' ? 1 : 0; k < beats; k += step) {
+                const notes = rhythm === 'broken' ? [right[[0, 1, 2, 1][k * 2 % 4]]] : right;
+                const length = rhythm === 'offbeat' ? .65 : step;
+                notes.forEach(note => tone(note, time + k * beat, length * beat, out, .09));
+              }
+              setTimeout(() => {
+                if (exampleOutput !== out) return;
+                clearSongHighlights();
+                positions[i][j].classList.add('playing');
+                key.classList.add('playing');
+              }, (time - audio.currentTime) * 1000);
+            }));
+          });
+        });
+      });
+    }
+
     drawClefComparison(byId('clef-comparison'));
     document.querySelectorAll('[data-notation-symbol]').forEach(drawNotationSymbol);
     document.querySelectorAll('[data-score]').forEach((canvas) => {
@@ -3864,6 +4493,7 @@
     const listenPractice = byId('listen-practice');
 
     const noteMidi = (note) => note.midi ?? midiOf(note.pitch, note.octave);
+    document.querySelectorAll('#songs article').forEach(setupSong);
 
     function showFingerHint(note, hand) {
       const advice = byId('finger-advice');
