@@ -5,321 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Самоучитель для пианиста: нотная грамота, сольфеджио, гаммы, гармония и упражнения со звуком.">
   <title>Клавир — теория музыки за фортепиано</title>
-  <style>
-    :root { color-scheme: light; --paper:#f5f6f1; --white:#fcfdf9; --ink:#182820; --muted:#4f6257; --green:#285b47; --deep:#122e27; --lime:#ddeeac; --line:#dbe3d8; --soft:#e7eee3; --serif:Georgia,"Times New Roman",serif; }
-    *, *::before, *::after { box-sizing:border-box; }
-    html { scroll-padding-top:1.4rem; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
-    a { color:var(--green); text-underline-offset:.22em; }
-    button, select { font:inherit; }
-    button:not(:disabled), select, summary { cursor:pointer; }
-    :focus-visible { outline:3px solid #718c24; outline-offset:4px; }
-    [hidden], body:not(.ready) .requires-js { display:none !important; }
-    .shell { width:min(1180px, calc(100% - 64px)); margin-inline:auto; }
-    .skip { position:absolute; left:1rem; top:-7rem; z-index:10; padding:.7rem 1rem; background:var(--white); }
-    .skip:focus { top:.7rem; }
-    .masthead { border-bottom:1px solid var(--line); }
-    .top { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:1.25rem; }
-    .brand { display:inline-flex; align-items:center; gap:.65rem; color:var(--ink); text-decoration:none; font:700 1.6rem/1 var(--serif); }
-    .mark { width:31px; height:31px; border-radius:7px; background:var(--deep); display:grid; place-items:center; color:var(--lime); font:1.35rem/1 Georgia,serif; }
-    .top nav { display:flex; flex-wrap:wrap; gap:clamp(.8rem,2.5vw,2.4rem); }
-    .top nav a { color:var(--ink); text-decoration:none; font-size:.92rem; font-weight:600; }
-    .top nav a:hover, .trail a:hover { text-decoration:underline; }
-    .progress { font-size:.88rem; color:var(--muted); white-space:nowrap; }
-    .progress strong { color:var(--green); }
-    .hero { position:relative; isolation:isolate; overflow:hidden; margin-top:30px; border-radius:20px; display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:clamp(1.5rem,4vw,4rem); padding:clamp(1.75rem,5vw,4.2rem); color:#fbfdf5; background:radial-gradient(ellipse at 95% 25%,#2b5341 0%,transparent 57%), var(--deep); }
-    .hero::before { content:""; position:absolute; z-index:-1; inset:10% -5% 10% 48%; background:repeating-linear-gradient(to bottom,transparent 0 19px,#bce4ce32 19px 20px,transparent 20px 27px) center/100% 135px no-repeat; transform:rotate(-12deg) scale(1.3); }
-    .kicker { margin:0 0 .75rem; color:var(--green); font-size:.8rem; font-weight:770; letter-spacing:.105em; text-transform:uppercase; }
-    .hero .kicker { color:var(--lime); }
-    h1, h2, h3, p { margin-top:0; }
-    h1, .section-title, .stage h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.035em; line-height:1.05; }
-    h1 { margin-bottom:1.1rem; font-size:clamp(2.55rem,5.15vw,4.55rem); }
-    .hero p:not(.kicker) { max-width:29rem; color:#dfebe1; margin-bottom:1.4rem; }
-    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.2rem; }
-    .button { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:43px; border:1px solid var(--line); border-radius:8px; padding:.52rem .9rem; color:var(--ink); background:var(--white); text-decoration:none; font-weight:690; font-size:.9rem; line-height:1.3; }
-    .button:hover:not(:disabled) { background:var(--soft); border-color:#aabdaf; }
-    .button:disabled { opacity:.55; }
-    .button.primary { color:#fff; background:var(--green); border-color:transparent; }
-    .button.primary:hover { background:var(--deep); }
-    .hero .button.primary { color:var(--deep); background:var(--lime); }
-    .hero .button.primary:hover { background:#edfad0; }
-    .hero .secondary-link { color:#f3faef; text-decoration:underline; font-size:.93rem; }
-    .piano { scroll-margin-top:1rem; }
-    .piano-frame { border:1px solid #759480; border-radius:13px; background:#152923; padding:.85rem .85rem .7rem; box-shadow:0 18px 35px #07161066; }
-    .piano-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.15rem 1rem; margin-bottom:.6rem; }
-    .piano-top h2 { margin:0; font-size:.94rem; font-weight:650; }
-    .piano-top span, .piano-hint { color:#cdded1; font-size:.82rem; }
-    .keys { --white-keys:15; position:relative; display:grid; grid-template-columns:repeat(var(--white-keys),minmax(0,1fr)); gap:1px; height:clamp(116px,15vw,197px); }
-    .key { display:flex; align-items:flex-end; justify-content:center; position:relative; padding:0 0 .4rem; font-size:.76rem; font-weight:700; border:0; border-radius:2px 2px 4px 4px; user-select:none; touch-action:manipulation; }
-    .white-key { color:#254437; background:linear-gradient(#edf0e8 0%,#fcfdf9 75%); border-bottom:4px solid #a8b3a6; }
-    .black-key { position:absolute; top:0; width:calc(60% / var(--white-keys)); height:60%; transform:translateX(-50%); z-index:1; background:linear-gradient(90deg,#162620,#2e3e35 75%,#1b2a23); color:white; border-bottom:4px solid #070f0b; box-shadow:0 3px 4px #0d211d4d; }
-    .key:hover, .key:active, .key.lit { color:var(--deep); background:var(--lime); }
-    .key:focus-visible { z-index:2; outline-color:#8cbb37; outline-offset:-3px; }
-    .key[data-finger] { box-shadow:inset 0 0 0 2px #bd8c2c; }
-    .key[data-finger]::after { content:attr(data-finger); position:absolute; top:68%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center; min-width:1rem; min-height:1rem; border-radius:50%; background:#f3d283; color:#232814; font-size:.76rem; line-height:1; }
-    .black-key[data-finger]::after { top:64%; }
-    .piano-hint { display:block; margin-top:.6rem; }
-    .piano-hint output { color:var(--lime); }
-    .piano-link { display:inline-block; margin-top:.6rem; color:#f3faef; font-size:.9rem; font-weight:650; }
-    .playground { margin-top:1.2rem; }
-    .practice-options { display:flex; flex-wrap:wrap; gap:.5rem; align-items:end; }
-    .practice-score { margin:.85rem 0 .45rem; padding:.4rem .7rem; }
-    .practice-score canvas { margin-inline:auto; }
-    .practice-progress { font-size:.9rem; color:var(--muted); }
-    .controls .finger-option { display:inline-flex; align-items:center; gap:.4rem; align-self:center; }
-    .finger-option input { accent-color:var(--green); }
-    .finger-advice { font-weight:650; color:var(--green); font-size:.92rem; }
-    .controls.midi-controls { padding-top:.85rem; border-top:1px solid var(--line); align-items:center; gap:.55rem 1rem; }
-    .midi-controls label.midi-audio { display:inline-flex; align-items:center; gap:.4rem; cursor:pointer; }
-    .midi-audio input { accent-color:var(--green); }
-    #midi-status { color:var(--muted); font-size:.9rem; overflow-wrap:anywhere; }
-    .full-piano { margin:.75rem 0 0; border-radius:9px; background:var(--deep); color:var(--white); padding:.75rem .9rem; }
-    .full-piano summary { color:var(--white); }
-    .key-scroll { margin-top:.65rem; overflow-x:auto; padding-bottom:.3rem; scrollbar-color:#8daa9a var(--deep); }
-    .full-keys { --white-keys:52; min-width:1040px; height:clamp(108px,12vw,150px); }
-    .guitar-diagram { margin-top:1rem; }
-    .instrument-scroll { overflow-x:auto; scrollbar-color:#8daa9a var(--soft); }
-    .guitar-neck { min-width:42rem; margin:0; table-layout:fixed; border-collapse:separate; border-spacing:0; font-size:.875rem; }
-    .guitar-neck col:nth-child(-n+2) { width:8%; }
-    .guitar-neck th, .guitar-neck td { padding:0; text-align:center; vertical-align:middle; border:0; }
-    .guitar-neck th { padding:.25rem .1rem; background:transparent; color:var(--muted); }
-    .guitar-neck td { position:relative; background:linear-gradient(110deg,#503629,#3e291f); box-shadow:inset -2px 0 #b5987c; }
-    .guitar-neck td:nth-child(2) { box-shadow:inset -4px 0 #f4dcbc; }
-    .guitar-neck td::before { content:""; position:absolute; inset:50% 0 auto; height:var(--string-width); transform:translateY(-50%); background:#d7c4a7; pointer-events:none; }
-    .guitar-neck td[data-marker]::after { content:""; position:absolute; left:50%; bottom:0; width:.35rem; height:.35rem; transform:translate(-50%,50%); border-radius:50%; background:#deb88c; z-index:1; pointer-events:none; }
-    .guitar-fret { position:relative; z-index:2; display:grid; place-items:center; width:100%; min-height:2.2rem; padding:0; border:0; background:transparent; color:#fff7e8; font:650 .875rem/1.2 system-ui,sans-serif; }
-    .guitar-fret span { padding:.19rem .23rem; border-radius:4px; background:#382920; }
-    .guitar-fret:hover span, .guitar-fret[aria-pressed="true"] span { background:var(--lime); color:var(--deep); }
-    .guitar-fret:focus-visible { outline-offset:-3px; outline-color:var(--lime); }
-    .instrument-diagram figcaption { margin-top:.5rem; }
-    .comparison-piano { margin-top:.8rem; padding:.65rem .8rem .75rem; background:var(--deep); color:var(--white); border-radius:8px; }
-    .comparison-piano .key-scroll { margin-top:.35rem; }
-    .comparison-piano .keys { --white-keys:22; min-width:34rem; height:clamp(5.8rem,11vw,8.25rem); }
-    .comparison-piano .key[aria-pressed="true"] { color:var(--deep); background:var(--lime); }
-    .comparison-piano output { display:block; margin-top:.4rem; color:var(--lime); font-size:.9rem; }
-    .harmonica-face { min-width:35rem; margin:0; padding:.7rem .55rem .75rem; table-layout:fixed; border-collapse:separate; border-spacing:.26rem; border:1px solid #8c9d92; border-radius:1.05rem; background:linear-gradient(#e5ebe5,#c5d0c8 24%,#eff2ec 52%,#cbd6cd); box-shadow:inset 0 1px 1px #fff; font-size:.875rem; }
-    .harmonica-face col:first-child { width:6rem; }
-    .harmonica-face th, .harmonica-face td { padding:0; text-align:center; vertical-align:middle; border:0; }
-    .harmonica-face th { background:transparent; color:var(--ink); }
-    .harmonica-face thead th:not(:first-child) { padding:.24rem 0; border-radius:4px; background:#27352e; box-shadow:inset 0 2px 4px #101a15; color:var(--white); }
-    .harmonica-note { display:block; width:100%; min-height:2.2rem; border:1px solid #aebbb1; border-radius:5px; padding:.15rem 0; background:var(--white); color:var(--deep); font:650 .875rem/1.2 system-ui,sans-serif; }
-    .harmonica-note:hover, .harmonica-note[aria-pressed="true"] { border-color:#627c45; background:var(--lime); }
-    .harmonica-note:focus-visible { outline-offset:-3px; }
-    .course { margin-block:48px 62px; }
-    .course-head { display:flex; justify-content:space-between; align-items:end; gap:1rem; margin-bottom:1.25rem; }
-    .section-title { font-size:clamp(2.05rem,4vw,3.2rem); margin-bottom:.55rem; }
-    .course-head p, .section-intro { color:var(--muted); margin:0; }
-    .course-grid { display:grid; grid-template-columns:minmax(224px,280px) minmax(0,1fr); gap:1.25rem; align-items:start; }
-    .trail { border:1px solid var(--line); border-radius:13px; background:var(--white); padding:.5rem; position:sticky; top:1rem; }
-    .trail ol { list-style:none; padding:0; margin:0; }
-    .trail li + li { border-top:1px solid var(--line); }
-    .trail a { display:grid; grid-template-columns:2rem 1fr; align-items:center; gap:.65rem; padding:.67rem .55rem; border-radius:7px; color:var(--ink); text-decoration:none; font-weight:650; font-size:.88rem; line-height:1.35; }
-    .trail a[aria-current] { background:var(--soft); color:var(--deep); }
-    .trail span:first-child { display:grid; place-items:center; width:1.88rem; aspect-ratio:1; border:1px solid var(--line); border-radius:50%; color:var(--green); font-weight:700; font-size:.84rem; }
-    .trail a[aria-current] span:first-child { background:var(--deep); color:var(--white); border-color:var(--deep); }
-    .trail a.done span:first-child { background:var(--lime); color:var(--deep); border-color:#b7cc89; }
-    .trail span:last-child { min-width:0; }
-    .trail small { display:block; margin-top:.16rem; color:var(--muted); font-size:.78rem; font-weight:450; }
-    .stage { background:var(--white); border:1px solid var(--line); border-radius:13px; padding:clamp(1.25rem,3.5vw,2.45rem); }
-    .stage:focus-visible { outline:none; }
-    .stage:focus-visible h2 { outline:3px solid #718c24; outline-offset:5px; }
-    .stage + .stage { margin-top:1rem; }
-    .stage[hidden] + .stage { margin-top:0; }
-    .stage h2 { font-size:clamp(1.9rem,3.25vw,2.75rem); margin-bottom:.65rem; }
-    .stage header > p:last-child { color:var(--muted); }
-    .lesson { padding-top:1.35rem; margin-top:1.3rem; border-top:1px solid var(--line); }
-    .lesson h3, .tool h3 { font-size:1.18rem; line-height:1.3; margin-bottom:.6rem; }
-    .lesson p { margin-bottom:.78rem; }
-    .lesson ul, .lesson ol { padding-left:1.45rem; margin-block:.4rem .8rem; }
-    .lesson li + li { margin-top:.24rem; }
-    .exercise { background:var(--soft); border-left:3px solid #7c9b86; border-radius:0 7px 7px 0; padding:.7rem .95rem; margin:.9rem 0 !important; }
-    details { margin:.75rem 0; }
-    summary { color:var(--green); font-weight:690; }
-    details p { margin:.5rem 0 0; }
-    .stage-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--line); }
-    .stage-check { display:inline-flex; align-items:center; gap:.6rem; cursor:pointer; font-weight:650; }
-    .stage-check input { width:1.15rem; height:1.15rem; accent-color:var(--green); }
-    .formula { font-variant-numeric:tabular-nums; font-weight:680; color:var(--deep); }
-    figure { margin:.95rem 0; }
-    .score { padding:.6rem .8rem; background:#f4f7f1; border:1px solid var(--line); border-radius:8px; }
-    .clef-reference { max-width:33rem; }
-    .clef-reference figcaption { margin-top:.4rem; }
-    .score-wide { overflow-x:auto; }
-    .score-wide canvas { max-width:none; }
-    .score-wide canvas + figcaption { margin-top:.25rem; }
-    .scale-score { display:grid; gap:.38rem; margin:.8rem 0; padding:.55rem .65rem; }
-    .scale-score > div + div { border-top:1px solid var(--line); padding-top:.38rem; }
-    .scale-score span { display:block; padding-left:.3rem; color:var(--muted); font-size:.88rem; font-weight:650; }
-    .fingering { margin-top:1rem; }
-    .repertoire { margin-block:2.6rem; }
-    .repertoire-links { display:flex; flex-wrap:wrap; gap:.45rem 1rem; margin-block:1rem; }
-    .repertoire article { margin-top:1rem; }
-    .song-chart { color:var(--green); font-size:1.14rem; word-spacing:.3em; }
-    .song-chart .playing { color:var(--ink); background:var(--lime); border-radius:3px; outline:3px solid var(--lime); }
-    .song-keys { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1rem; }
-    .song-keys .button { display:grid; gap:.2rem; text-align:left; justify-content:start; }
-    .song-keys small { font-weight:500; }
-    .song-keys .playing { color:white; background:var(--deep); }
-    .song-line { break-inside:avoid; margin:.6rem 0; }
-    .song-line strong { color:var(--green); font-size:.88rem; }
-    .song-line canvas { display:block; height:auto; }
-    .song-line.current { background:#e2efd2; outline:2px solid var(--green); }
-    .song-sheet h4 { margin:1rem 0 .4rem; break-after:avoid; }
-    .song-sheet h4:first-child { margin-top:0; }
-    .song-lesson { margin-top:1rem; }
-    .song-lesson summary { padding-block:.65rem; }
-    .song-sheet .song-line canvas { max-width:100%; }
-    .exercise-lines { display:none; }
-    .repertoire ol { margin-block:.85rem; padding-left:1.4rem; }
-    .repertoire li + li { margin-top:.35rem; }
-    .exercise-route { margin-bottom:1rem; }
-    .exercise-route-levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem 1.5rem; }
-    .exercise-route-levels h4 { margin:0; color:var(--green); }
-    .exercise-route-levels ol { margin-block:.4rem 0; }
-    canvas { display:block; max-width:100%; height:auto; }
-    figcaption, .table-note { font-size:.9rem; color:var(--muted); }
-    .footnote { font-size:.92rem; color:var(--muted); }
-    .table-wrap { overflow-x:auto; }
-    table { border-collapse:collapse; width:100%; margin:.5rem 0 .8rem; font-size:.92rem; }
-    th, td { text-align:left; vertical-align:top; padding:.4rem .65rem; border-bottom:1px solid var(--line); }
-    th { background:var(--soft); }
-    .notation { margin-block:2.6rem; }
-    .notation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.2rem; align-items:start; }
-    .notation-group table { margin-bottom:0; }
-    .notation-group tbody th { width:42%; background:none; }
-    .notation-group tr:target { background:var(--lime); }
-    .notation-term { display:flex; flex-wrap:wrap; align-items:center; gap:.15rem .5rem; }
-    .notation-glyph { color:var(--deep); font:1.18rem/1.25 var(--serif); }
-    .notation-fermata { display:inline-grid; place-items:end center; width:1rem; height:.6rem; border:2px solid currentColor; border-bottom:0; border-radius:1rem 1rem 0 0; }
-    .notation-fermata::after { content:""; width:.2rem; height:.2rem; border-radius:50%; background:currentColor; }
-    .notation-example { margin-top:1rem; }
-    .notation-example figure { max-width:34rem; }
-    .notation-example ol { padding-left:1.45rem; margin:.5rem 0 0; }
-    .notation-example li + li { margin-top:.35rem; }
-    .ornament-examples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 17rem),1fr)); gap:1rem; }
-    .ornament-examples figure { margin:.45rem 0; }
-    .tools { padding-block:2.35rem 2.65rem; border-block:1px solid var(--line); background:#eef2e9; }
-    .tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.2rem; }
-    .tool { background:var(--white); border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
-    .tool p { color:var(--muted); margin-bottom:.7rem; }
-    .controls, .choices { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; margin:.65rem 0; }
-    .controls label { display:grid; grid-template-columns:minmax(0,1fr); gap:.2rem; min-width:0; max-width:100%; font-size:.9rem; font-weight:650; }
-    .controls select { min-width:0; width:100%; }
-    select { max-width:100%; min-height:43px; padding:.35rem 1.9rem .35rem .6rem; border:1px solid #aabdaf; border-radius:7px; color:var(--ink); background:linear-gradient(45deg,transparent 50%,var(--green) 50%) right 12px center/5px 5px no-repeat,linear-gradient(135deg,var(--green) 50%,transparent 50%) right 7px center/5px 5px no-repeat,var(--white); appearance:none; }
-    .tool .feedback { display:block; min-height:1.6em; font-weight:650; color:var(--green); }
-    .tool .feedback.incorrect { color:#8c382c; }
-    .sound-error { margin-top:.85rem; color:var(--deep); padding:.6rem .75rem; border-radius:8px; background:#f6e7ba; }
-    .references { margin-block:2.6rem; }
-    .references ol { padding-left:1.5rem; }
-    .references li + li { margin-top:.55rem; }
-    footer { padding:1rem 0 1.35rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-    footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
-    @media screen and (min-width:600px) {
-      .repertoire .score-wide canvas { max-width:100%; }
-    }
-    @media screen and (min-width:651px) and (max-width:900px) {
-      .hero { grid-template-columns:1fr; }
-      .hero p:not(.kicker) { max-width:none; }
-      .top { flex-wrap:wrap; padding-block:.7rem; gap:.6rem; }
-      .top nav { order:3; width:100%; gap:.6rem 1rem; }
-    }
-    @media (pointer:coarse) {
-      .button, .controls select { min-height:46px; }
-    }
-    @media (max-width:820px) {
-      .shell { width:calc(100% - 36px); }
-      .hero { gap:1.5rem; padding:1.8rem; }
-      .course-grid { grid-template-columns:minmax(180px,220px) minmax(0,1fr); }
-      .notation-grid { grid-template-columns:minmax(0,1fr); }
-    }
-    @media (max-width:650px) {
-      .top { padding-block:.7rem; gap:.5rem 1rem; flex-wrap:wrap; }
-      .top nav { order:3; width:100%; gap:.5rem .75rem; }
-      .hero { grid-template-columns:1fr; margin-top:18px; border-radius:14px; padding:1.35rem; }
-      .hero::before { inset:35% -5% 0 20%; }
-      .keys { height:clamp(100px,27vw,150px); }
-      #practice-scale { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
-      #practice-scale label[for="practice-mode"] { grid-column:1 / -1; }
-      .practice-score { padding-inline:.4rem; }
-      .course { margin-block:34px; }
-      .course-head { align-items:start; flex-direction:column; }
-      .course-grid, .tool-grid { grid-template-columns:minmax(0,1fr); }
-      .trail { position:static; }
-      .trail ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.2rem; }
-      .trail li + li { border:0; }
-      .trail a { gap:.38rem; padding:.48rem .25rem; }
-      .trail small { display:none; }
-    }
-    @media screen and (max-width:599px) {
-      #piano-exercises .exercise-lines { display:block; }
-      #piano-exercises .exercise-lines canvas { max-width:100%; }
-      #piano-exercises .exercise-lines + canvas { display:none; }
-      #piano-exercises .score-wide { padding-inline:.25rem; }
-      #playground, .repertoire .tool { padding:.85rem; }
-      .song-sheet, #playground .practice-score { padding-inline:.25rem; }
-      .song-line strong { font-size:.8rem; }
-      .song-line { margin:.3rem 0; }
-      .song-keys { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); }
-      .song-keys .button { padding:.5rem; }
-      .tool .controls select { font-size:16px; }
-    }
-    @media screen and (max-height:820px) {
-      #playground .full-piano { padding:.45rem .7rem; }
-      #playground .midi-controls { margin-top:.4rem; padding-top:.45rem; }
-      #playground .full-keys { height:clamp(92px,17vh,130px); }
-    }
-    @media screen and (pointer:coarse) and (max-width:1100px) {
-      #playground .full-keys { min-width:1560px; }
-    }
-    @media screen and (max-height:450px) {
-      #playground .full-piano { margin-top:.3rem; padding:.3rem .6rem; }
-      #playground .practice-score { margin:.25rem 0; padding-block:0; }
-      #playground .practice-score canvas { max-height:80px; width:auto; }
-      #playground .full-keys { height:86px; }
-    }
-    @media print {
-      body { background:white; color:black; font-size:10.5pt; }
-      .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .repertoire button, .repertoire-links, .practice-tempo, .tools, footer { display:none !important; }
-      .shell { width:100%; }
-      .course { margin:0; }
-      .course-grid { display:block; }
-      article.stage[hidden] { display:block !important; }
-      .stage { border:0; padding:0; background:white; break-before:page; }
-      .stage:first-child { break-before:auto; }
-      .notation, .repertoire { break-before:page; }
-      .repertoire .tool { border:0; padding:0; }
-      .notation-grid { display:block; }
-      .notation .tool { border:0; padding:0; margin:1rem 0; }
-      .notation-group tr:target { background:none; }
-      h2, h3, summary { break-after:avoid; }
-      figure, .exercise, tr { break-inside:avoid; }
-      .score, .exercise, th { background:white; }
-      .score-wide canvas { max-width:100%; }
-      .song-sheet { overflow:visible; break-inside:auto; }
-      .song-line { overflow:visible; break-inside:avoid; }
-      body.print-song > :not(main), body.print-song main > :not(.print-section),
-      body.print-song .print-section > :not(.print-target),
-      body.print-song .print-target > :not(h3):not(div):not(.song-form):not(.song-credit),
-      body.print-song .print-target .controls, body.print-song .song-default,
-      body.print-song .song-keys { display:none !important; }
-      body.print-song .print-section { break-before:auto; margin:0; }
-      body.print-song .print-target { break-before:page; margin:0; }
-      body.print-song .song-form, body.print-song .song-credit { margin:0 0 .4rem; font-size:9pt; }
-      body.print-song .song-line.current { outline:none; background:white; }
-      body.print-song .song-line canvas { width:auto; max-width:100%; max-height:43mm; }
-      .guitar-neck { min-width:0; }
-      .guitar-neck td { background:white; box-shadow:none; border-right:1px solid #777; }
-      .guitar-neck td:nth-child(2) { box-shadow:none; border-right:2px solid black; }
-      .guitar-neck td::before { border-top:1px solid #aaa; }
-      .lesson .guitar-fret { display:grid !important; min-height:1.6rem; color:black; }
-      .guitar-fret span, .guitar-fret[aria-pressed="true"] span { background:white; color:black; }
-      .harmonica-face { min-width:0; box-shadow:none; background:white; padding:.25rem; }
-      .harmonica-face thead th:not(:first-child) { box-shadow:none; background:white; color:black; }
-      .lesson .harmonica-note { display:block !important; min-height:1.6rem; background:white; color:black; }
-      .instrument-diagram figcaption, .comparison-piano { display:none; }
-      a { color:black; }
-    }
-  </style>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#course">К учебнику</a>
@@ -336,6 +25,7 @@
         <a href="#arrangements">Переложения</a>
         <a href="#songs">Песни на аккордах</a>
         <a href="#kids-songs">Детские песни</a>
+        <a href="#new-year-songs">Новогодние песни</a>
         <a href="#music-workshop">Мастерская</a>
         <a href="beats.html">Биты · SP-404MKII</a>
         <a href="#sources">Источники</a>
@@ -351,7 +41,8 @@
         <h1 id="main-title">Теория музыки<br>за фортепиано</h1>
         <p>Научись читать ноты, слышать ритм, строить гаммы и понимать, как устроены пьесы, которые ты играешь.</p>
         <div class="actions">
-          <a class="button primary" href="#step-1">Начать с нот</a>
+          <a class="button primary" href="school.html">Первое занятие</a>
+          <a class="secondary-link" href="#step-1">Начать с нот</a>
           <a class="secondary-link" href="#course">Смотреть программу</a>
         </div>
       </div>
@@ -366,6 +57,21 @@
         <noscript><p>Для звука и тренажёров включи JavaScript. Текст уроков доступен и без него.</p></noscript>
       </section>
     </section>
+
+    <nav class="shell atlas" aria-label="Школа фортепиано">
+      <a href="school.html"><b>За инструментом</b>Посадка, звук и педали</a>
+      <a href="school.html#technique"><b>Школа техники</b>Десять навыков для двух рук</a>
+      <a href="school.html#piece"><b>Работа над пьесой</b>Менуэт и выразительность</a>
+      <a href="studio.html"><b>Конструктор аккордов</b>Обращения и цепочки</a>
+      <a href="studio.html#styles"><b>Стили и композиция</b>От мотива до записи</a>
+      <a href="training.html"><b>Игра с проверкой</b>Тренажёры и запись MIDI</a>
+      <a href="sound.html"><b>Физика звука</b>Частоты, тембр и строй</a>
+      <a href="session.html"><b>Моё занятие</b>План, дневник и репертуар</a>
+      <a href="training.html#study"><b>Разучить пьесу</b>По рукам, в темпе и наизусть</a>
+      <a href="listening.html"><b>Слух и пение</b>Поиск ошибок и проверка голоса</a>
+      <a href="ensemble.html"><b>Игра в группе</b>Аккомпанемент, джаз и импровизация</a>
+      <a href="analysis.html"><b>Слушаем композиторов</b>Голоса, форма и память</a>
+    </nav>
 
     <section class="shell course" id="course" aria-labelledby="course-title">
       <div class="course-head">
@@ -395,8 +101,9 @@
               <h2 id="step-1-title">Ноты и клавиши</h2>
               <p>Найди одну и ту же ноту на стане и на клавиатуре. Начни с трёх опорных нот — по одной для каждого ключа и общей до между ними.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-1">
               <h3>1. Как устроена клавиатура</h3>
+              <p><a href="school.html">Как сесть за инструмент →</a></p>
               <p>Белые клавиши идут по кругу: <strong>до — ре — ми — фа — соль — ля — си</strong>. Чёрные стоят группами по две и по три. До — белая клавиша слева от пары чёрных. Фа находится слева от тройки. От одной до до следующей по высоте — октава. На обычном 88-клавишном фортепиано ближайшая к середине клавиатуры до — <strong>до первой октавы, C4</strong>.</p>
               <p>В англоязычных нотах и аккордах <span class="formula">C D E F G A B</span> — это до, ре, ми, фа, соль, ля, си. В немецкой системе, которую можно встретить в русских книгах, <strong>H</strong> — си, а <strong>B</strong> — си-бемоль. Здесь используется англоязычная система, где си-бемоль — B♭.</p>
               <p class="exercise"><strong>За инструментом.</strong> Найди все до, затем все фа. Сыграй C4 и C5, а потом пропой их в удобном регистре. Сравни, как меняется высота при том же названии ноты.</p>
@@ -437,7 +144,7 @@
               </div>
               <p class="exercise"><strong>Проверь соль первой октавы (G4).</strong> Она получается на вдохе во втором отверстии и на выдохе в третьем. На фортепиано это одна клавиша.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-2">
               <h3>2. Скрипичный и басовый ключи</h3>
               <p>На нотном стане пять линий. Считай их снизу вверх. При движении по соседним ступеням головка ноты попеременно попадает на линию и в промежуток. Для нот за пределами стана используют короткие добавочные линии.</p>
               <div class="table-wrap"><table>
@@ -463,7 +170,7 @@
               <p class="exercise"><strong>На бумаге.</strong> Нарисуй два стана. Отметь C4 в обоих ключах. От C4 поднимись на шаг в скрипичном, а в басовом спустись на шаг. Проверь результат на клавиатуре.</p>
               <details><summary>Ответ</summary><p>Выше C4 на одну нотную ступень — D4 (ре¹) под первой линией скрипичного стана. Ниже C4 — B3 (си малой октавы), над верхней линией басового.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-3">
               <h3>3. Первое чтение с листа</h3>
               <p>Сначала определи ключ и первую ноту. Затем следи за движением: повтор, шаг на соседнюю ступень или скачок. Взгляд веди к следующей ноте, пока рука играет текущую. Начинай в темпе, в котором успеваешь смотреть вперёд.</p>
               <div class="fingering" id="fingering">
@@ -497,7 +204,7 @@
               <h2 id="step-2-title">Ритм и размер</h2>
               <p>Разметь доли, прохлопай ритм и сыграй его, сохраняя одинаковый пульс.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-4">
               <h3>4. Пульс, длительности и паузы</h3>
               <p><strong>Пульс</strong> — равномерные доли. <strong>Ритм</strong> — рисунок звучаний и пауз на этом пульсе. Когда доля равна четверти, считай четверти «раз, два», восьмые «раз-и», шестнадцатые «раз-е-и-а».</p>
               <div class="table-wrap"><table>
@@ -518,14 +225,14 @@
               <button type="button" class="button requires-js" data-score-example="duration-example">Послушать ритм</button>
               <p class="exercise"><strong>Простучи.</strong> Одной рукой отбивай четверти, другой сыграй на одной ноте две восьмые, четверть и половинную. Повтори, заменив четверть паузой.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-5">
               <h3>5. Такт, размер и затакт</h3>
               <p>Тактовые черты отделяют группы долей. Верхнее число размера говорит, сколько единиц записано в полном такте, нижнее — какая это длительность: 4 означает четверти, 8 — восьмые. В 2/4 считай «раз, два», в 3/4 — «раз, два, три». В 4/4 первая доля сильная, третья обычно имеет вторичную опору.</p>
               <p>Если мелодия начинается до первой сильной доли, получается <strong>затакт</strong>. В 3/4 одна стартовая четверть часто звучит на «три», после чего приходит первая доля. В учебных пьесах последний такт часто дополняет затакт до полного.</p>
               <p class="exercise"><strong>Придумай такт.</strong> Возьми 3/4. Запиши четверть, две восьмые и ещё одну длительность. Потом сыграй рисунок на одной ноте, выделяя первый удар.</p>
               <details><summary>Проверка</summary><p>Осталась четверть: 1 + ½ + ½ + 1 = 3. В счёте «раз, два-и, три» восьмые приходятся на вторую долю и её половину.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-6">
               <h3>6. Точка, лига и синкопа</h3>
               <p>Точка справа от ноты прибавляет половину её длительности. Четверть с точкой равна трём восьмым. <strong>Связующая лига</strong> соединяет ноты одной высоты: нажми клавишу один раз и сложи длительности, даже через тактовую черту. Дуга над несколькими нотами может обозначать фразу или legato.</p>
               <p>При <strong>синкопе</strong> ритмическая опора смещается на слабую долю или её часть. В размере 2/4 сыграй восьмую, четверть, восьмую. Средняя нота начинается на первое «и» и звучит через «два».</p>
@@ -544,7 +251,7 @@
               <h2 id="step-3-title">Лад и гаммы</h2>
               <p>Построй гамму от нужной клавиши, запиши её по ступеням и сыграй с подходящей аппликатурой.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-7">
               <h3>7. Полутон, тон и знаки альтерации</h3>
               <p>На фортепиано между соседними клавишами, белыми или чёрными, — <strong>полутон</strong>. Между ми и фа, а также между си и до нет чёрной клавиши, поэтому между ними тоже полутон. Два полутона составляют тон.</p>
               <p><strong>Диез ♯</strong> повышает ноту на полутон, <strong>бемоль ♭</strong> понижает, <strong>бекар ♮</strong> отменяет диез или бемоль. Знаки при ключе действуют на одноимённые ноты во всех октавах, пока их не меняет другой ключевой знак или местная альтерация. Знак перед отдельной нотой обычно действует до конца такта на ту же ноту в той же октаве. Связанная через тактовую черту нота сохраняет свою высоту.</p>
@@ -557,7 +264,7 @@
               <p class="exercise"><strong>На бумаге и клавишах.</strong> При одном фа-диезе в ключе запиши в одном такте фа♮¹, фа¹, фа², а после тактовой черты — фа¹. Какие клавиши прозвучат?</p>
               <details><summary>Ответ</summary><p>Фа¹, фа¹, фа♯², фа♯¹. Бекар действует в пределах такта и своей октавы.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-8">
               <h3>8. Мажор и три вида минора</h3>
               <p><strong>Лад</strong> — отношения ступеней, которые слышатся вокруг опоры. Первая ступень — <strong>тоника</strong>. <strong>Тональность</strong> называет тонику и лад (например, соль мажор), а <strong>гамма</strong> выкладывает ступени по порядку. В семиступенной гамме каждое буквенное имя используют один раз до возвращения к тонике.</p>
               <div class="table-wrap"><table>
@@ -573,7 +280,7 @@
               <p class="exercise"><strong>Построй ре мажор.</strong> Напиши ре, ми, фа, соль, ля, си, до, ре. От ре последовательно отложи шаги формулы и расставь знаки. Проверь в <a href="#scale-title">конструкторе гамм</a>, сыграй и пропой.</p>
               <details><summary>Ответ</summary><p>Ре — ми — фа♯ — соль — ля — си — до♯ — ре. Если оставить фа белой, от ми до неё получится полутон вместо тона.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-9">
               <h3>9. Ключевые знаки и квинтовый круг</h3>
               <p>Диезы добавляются в порядке <span class="formula">фа — до — соль — ре — ля — ми — си</span>, бемоли — в обратном. В диезном мажоре тоника на полутон выше последнего диеза. В бемольном мажоре с двумя и более бемолями тонику показывает предпоследний; при одном бемоле это фа мажор.</p>
               <div class="table-wrap"><table>
@@ -620,7 +327,7 @@
               <h2 id="step-4-title">Интервалы и слух</h2>
               <p>Научись измерять расстояние между звуками, петь ступени и записывать короткие мелодии.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-10">
               <h3>10. Как определить интервал</h3>
               <p>Ноты интервала могут звучать по очереди (мелодический) или вместе (гармонический). Сначала посчитай названия нот, включая оба конца: до–ре–ми = три, значит терция. Затем посчитай полутоны: до–ми = четыре (большая терция), до–ми♭ = три (малая).</p>
               <div class="table-wrap"><table>
@@ -641,13 +348,13 @@
               <p class="exercise"><strong>Проверь на клавишах.</strong> Построй от ре малую терцию, чистую квинту и увеличенную кварту. Обрати малую терцию.</p>
               <details><summary>Ответ</summary><p>Ре–фа, ре–ля, ре–соль♯. Обращение ре–фа — фа–ре следующей октавы, большая секста.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-11">
               <h3>11. Сольфеджирование и тяготения</h3>
               <p><strong>Сольфеджировать</strong> — петь по нотам с их названиями, соблюдая высоту и ритм. Цифры ступеней помогают отдельно услышать роль звука: «1–2–3–2–1» в до мажоре — до–ре–ми–ре–до, в ре мажоре — ре–ми–фа♯–ми–ре.</p>
               <p>В простом тональном контексте I, III и V — устойчивые ступени, звуки тонического трезвучия. Послушай разрешения VII → I и IV → III в до мажоре: си тяготеет к до, фа — к ми. Тяготение зависит от контекста. Для настройки сыграй тонику и гамму, затем убери руки и пропой заданные ступени.</p>
               <p class="exercise"><strong>Пой и проверяй.</strong> В до мажоре пропой 1–3–5–4–3–2–1 и 1–2–7–1 (VII возьми ниже тоники). Сначала дай себе только до, потом проверь остальные ноты. Если высоко, возьми мелодию октавой ниже.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-12">
               <h3>12. Мелодический диктант</h3>
               <p>На первом прослушивании поймай пульс и напой рисунок. На втором запиши ритм и тактовые черты. На третьем отметь направление мелодии, опорные ноты и шаги между ними. В конце спой по своей записи и сравни. Начни с одного-двух тактов и 3–5 ступеней.</p>
               <p class="exercise"><strong>Попробуй на слух.</strong> Открой <a href="#dictation-title">мини-диктант</a>, послушай настройку и два такта 4/4. Запиши ритм и ноты. Открой ответ и отметь, где точнее было твоё первое впечатление, а где помог пересчёт.</p>
@@ -664,8 +371,9 @@
               <h2 id="step-5-title">Аккорды и гармония</h2>
               <p>Собери аккорды из ступеней гаммы и подбери простой аккомпанемент.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-13">
               <h3>13. Четыре вида трезвучий</h3>
+              <p><a href="studio.html">Построить и послушать аккорд →</a></p>
               <p>В основном виде <strong>трезвучие</strong> складывается из двух терций. Снизу вверх идут основной звук, терция и квинта. Сыграй от до все четыре вида и послушай, как меняется характер звучания.</p>
               <div class="table-wrap"><table>
                 <thead><tr><th scope="col">Вид</th><th scope="col">Терции снизу вверх</th><th scope="col">От до</th></tr></thead>
@@ -679,13 +387,13 @@
               <p class="exercise"><strong>Построй от соль.</strong> Сначала выпиши буквенный каркас соль–си–ре. Какие знаки нужны для соль минора и уменьшённого трезвучия от соль?</p>
               <details><summary>Ответ</summary><p>Соль минор: соль–си♭–ре. Уменьшённое: соль–си♭–ре♭.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-14">
               <h3>14. Обращения и буквенные обозначения</h3>
               <p>В <strong>основном виде</strong> в басу основной тон. В первом обращении (секстаккорд, 6) в басу терция, во втором (квартсекстаккорд, 6/4) — квинта. Возьми до–ми–соль и по очереди переноси нижний звук на октаву вверх: ми–соль–до, соль–до–ми.</p>
               <p>Запись <strong>C/E</strong> в аккомпанементе предлагает аккорд до мажор с ми в басу. Основной тон остаётся до. При смене F → C/E можно оставить общий звук до наверху, а в басу спуститься фа → ми. Такой ход связывает аккорды.</p>
               <p class="exercise"><strong>За инструментом.</strong> Сыграй F–C/E–Dm. Левой возьми басы фа–ми–ре. Правой оставь общие ноты на месте, где это удобно, а остальные перемести на небольшое расстояние.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-15">
               <h3>15. Тоника, субдоминанта и доминанта</h3>
               <p>В до мажоре главные трезвучия — <strong>I</strong> (тоника, до–ми–соль), <strong>IV</strong> (субдоминанта, фа–ля–до) и <strong>V</strong> (доминанта, соль–си–ре). Если сложить трезвучия по белым клавишам от всех ступеней, получится I–ii–iii–IV–V–vi–vii°. Здесь прописными цифрами отмечены мажорные, строчными — минорные, ° — уменьшённое.</p>
               <p><strong>Каданс</strong> — гармоническое завершение фразы. V → I (автентический оборот) даёт возвращение к опоре. IV → I — плагальный оборот, остановка на V — половинный каданс, V → vi часто служит прерванным кадансом в мажоре. Сыграй варианты и послушай, какой из них звучит как пауза, а какой как точка.</p>
@@ -767,15 +475,16 @@
               <h2 id="step-6-title">Партитура и игра</h2>
               <p>Соедини две руки, различай знаки исполнения и найди пульс в составном размере.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-16">
               <h3>16. Размер 6/8 и триоли</h3>
               <p>В обычном <strong>6/8</strong> шесть восьмых собираются в две доли по три: <strong>раз</strong>-два-три, <strong>два</strong>-два-три. Доля равна четверти с точкой. В <strong>3/4</strong> те же шесть восьмых группируются по две, давая три доли. 9/8 обычно имеет три доли по три восьмых, 12/8 — четыре.</p>
               <p><strong>Триоль</strong> — три равные длительности на месте двух того же вида. В 4/4 триоль из восьмых помещается в одну четверть. В 6/8 три обычные восьмые уже составляют долю, для них триольный знак не требуется.</p>
               <p class="exercise"><strong>Смени группировку.</strong> Сыграй шесть ровных восьмых трижды. Сперва выдели 1-ю, 3-ю и 5-ю, затем 1-ю и 4-ю. Повтори с ритмическим тренажёром в 6/8.</p>
               <p>В <a href="#rhythm-title">тренажёре ритма</a> сравни первые такты 3/4 и 6/8. Высота и скорость восьмых одинаковы. В 3/4 щелчки совпадают с первой, третьей и пятой восьмыми, в 6/8 — с первой и четвёртой. Рёбра над нотами показывают те же группы. Затем запиши один из <a href="#rhythm-dictation-title">ритмических диктантов</a>.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-17">
               <h3>17. Темп, динамика, штрихи и педаль</h3>
+              <p><a href="school.html#expression">Сравнить пять исполнений одной фразы →</a></p>
               <div class="table-wrap"><table>
                 <thead><tr><th scope="col">Что читаешь</th><th scope="col">Как сыграть</th></tr></thead>
                 <tbody>
@@ -791,7 +500,7 @@
               <p>Правая педаль позволяет звукам продолжаться после отпускания клавиш. Для связной смены сыграй новую гармонию, сразу подними педаль, чтобы очистить старую, затем снова нажми. Сначала отработай смену на паре аккордов.</p>
               <p class="exercise"><strong>Послушай разницу.</strong> Сыграй до–ре–ми связно, затем короткими звуками. Повтори с постепенным усилением. На смене C → G попробуй один раз держать педаль, а второй раз обновить её и сравнить чистоту баса.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-18">
               <h3>18. Две руки и навигация по нотам</h3>
               <p>Знакомясь с пьесой, найди размер, ключевые знаки, затакт, крайние ноты, совпадения рук и места смены позиции. Разбери каждую руку отдельно. Потом соединяй по одной доле или по одному такту, отмечая точки встречи. Если фрагмент часто ломается, замедли его и включи в повтор следующую долю.</p>
               <figure class="score" id="duet-example">
@@ -815,14 +524,14 @@
               <h2 id="step-7-title">Хроматика и лады</h2>
               <p>Различай краску отдельной ноты и смену тонального центра. Послушай, как септаккорд ведёт к разрешению.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-19">
               <h3>19. Септаккорды и разрешение</h3>
               <p>У септаккорда четыре звука, которые можно уложить по терциям. Добавь к G ноту фа: получится <strong>G7</strong> (соль–си–ре–фа), доминантсептаккорд в до мажоре и до миноре. Сыграй тритон си–фа и разреши его в до–ми в мажоре или до–ми♭ в миноре.</p>
               <p>По басу определяют основной вид (7) и три обращения: <strong>6/5</strong> с терцией в басу, <strong>4/3</strong> с квинтой, <strong>2</strong> с септимой. В G7 отметь, как си поднимается в до, а фа спускается к терции тоники.</p>
               <p class="exercise"><strong>Сыграй и подпиши.</strong> Сравни Cmaj7 (до–ми–соль–си), C7 (до–ми–соль–си♭), Cm7 (до–ми♭–соль–си♭) и Cdim7 (до–ми♭–соль♭–си𝄫). Си𝄫 — си, пониженное на два полутона. Какие из них содержат малую септиму от до?</p>
               <details><summary>Ответ</summary><p>C7 и Cm7. В Cmaj7 септима большая, в Cdim7 уменьшённая.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-20">
               <h3>20. Хроматика, отклонение и модуляция</h3>
               <p><strong>Диатонические</strong> звуки принадлежат исходному звукоряду. <strong>Хроматический</strong> звук может пройти между двумя соседними ступенями, как фа♯ в ходе фа–фа♯–соль в до мажоре. Хроматическая гамма — все 12 высот октавы по полутонам. Написание ступеней выбирают по тональности и роли звука.</p>
               <p>В гармоническом ля миноре найди четыре <strong>характерных интервала</strong> с повышенной VII ступенью. Фа–соль♯ образуют увеличенную секунду, до–соль♯ — увеличенную квинту. Их обращения — уменьшённая септима соль♯–фа и уменьшённая кварта соль♯–до. Сыграй пары и веди соль♯ в ля, чтобы услышать тяготение.</p>
@@ -831,7 +540,7 @@
               <p class="exercise"><strong>Перенеси оборот.</strong> Сыграй C–D7–G–C, затем перенеси его в фа мажор. Подпиши функции и найди хроматическую ноту.</p>
               <details><summary>Ответ</summary><p>F–G7–C–F. G7 — V7/V, и в нём си-бекар вместо ключевого си♭.</p></details>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-21">
               <h3>21. Диатонические лады и пентатоника</h3>
               <p>Сыграй белые клавиши от ре до ре над басом ре: получишь <strong>дорийский</strong> звукоряд. По сравнению с натуральным ре минором VI ступень здесь выше (си вместо си♭). От соль до соль на белых, с опорой на соль, получится <strong>миксолидийский</strong> звукоряд с пониженной VII относительно соль мажора (фа вместо фа♯). Мажорному звукоряду соответствует ионийский, натуральному минору — эолийский.</p>
               <p>Остальные диатонические лады на белых: фригийский от ми (пониженная II по сравнению с натуральным минором), лидийский от фа (повышенная IV по сравнению с мажором), локрийский от си (пониженные II и V по сравнению с натуральным минором). В мелодии лад слышится благодаря опоре и характерным ступеням.</p>
@@ -864,7 +573,7 @@
               <h2 id="step-8-title">Разбор пьесы</h2>
               <p>Примени теорию к музыке, которую собираешься играть. По результату разбора выбери, что стоит потренировать дальше.</p>
             </header>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-22">
               <h3>22. Мотив, фраза, период и форма</h3>
               <p><strong>Мотив</strong> — короткий узнаваемый оборот. Он может повторяться, менять ритм или переноситься на другую высоту. <strong>Секвенция</strong> — повтор оборота на другой высоте. Пример по ступеням: 1–2–3, затем 2–3–4, затем 3–4–5.</p>
               <p>Несколько мотивов могут образовать фразу. В простом <strong>периоде</strong> первое предложение звучит как вопрос, второе — как ответ с более определённым кадансом. На уровне целой пьесы ищи разделы: <strong>AB</strong> — два раздела, <strong>ABA</strong> — возвращение первого после середины, <strong>ABACA</strong> — один из вариантов рондо.</p>
@@ -882,7 +591,7 @@
               <p>Запомни разницу между остановкой и возвращением к тонике. Проверь себя в <a href="#harmony-ear-title">тренажёре кадансов</a>.</p>
               <p class="exercise"><strong>Слушай с карандашом.</strong> Выбери 8–16 тактов своей пьесы. Найди повторяющийся мотив, проведи границы фраз, отметь две остановки. Послушай, какая сильнее завершает мысль.</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-23">
               <h3>23. Голоса, фактура и чтение</h3>
               <p>В фактуре «мелодия и сопровождение» выделяй ведущий голос. В <strong>полифонии</strong> у нескольких голосов есть своя линия. Проследи, где тема переходит в другую руку. Если бас и мелодия приходят на одну долю, вслушайся в их баланс.</p>
               <p>В <strong>каноне</strong> второй голос вступает позже и повторяет мелодию первого. В этом примере правая рука начинает одна, а левая через такт играет ту же мелодию октавой ниже.</p>
@@ -899,8 +608,9 @@
               <p class="exercise"><strong>Спой один голос.</strong> Изучи оба голоса примера из шестой ступени. Сыграй бас и пропой верхний голос. Затем сыграй верхний голос и пропой бас, при необходимости перенеси его в удобную октаву. В пьесе с несколькими голосами выдели карандашом линии, которые держатся дольше других.</p>
               <p>Для чтения с листа возьми незнакомый лёгкий фрагмент. До игры проверь размер, ключи, знаки и позицию рук. Сыграй один проход в пульсе. После него назови конкретное затруднение: «не увидел смену ключа», «потерял счёт на паузе», «запаздывает левая».</p>
             </section>
-            <section class="lesson">
+            <section class="lesson" tabindex="-1" id="lesson-24">
               <h3>24. Итоговый практикум</h3>
+              <p><a href="school.html#piece">Разучить менуэт по шагам →</a></p>
               <ol>
                 <li>На незнакомых 8–16 тактах найди ключи, размер, знаки, возможную тонику и фразы. Проверь тональность по опорам и завершению.</li>
                 <li>Пропой первые два такта с названиями нот. Прохлопай сложный ритм и прочитай обе руки в медленном темпе.</li>
@@ -1063,6 +773,7 @@
         <noscript><p>Включи JavaScript, чтобы открыть тренажёры со звуком и ответами.</p></noscript>
         <section class="tool playground requires-js" id="playground" aria-labelledby="playground-title">
           <h3 id="playground-title">Сыграй по нотам</h3>
+          <p><a href="training.html">Играть двумя руками и проверить ритм, длительности и динамику →</a></p>
           <p>Выбери гамму или пьесу. Играй слева направо на MIDI-клавиатуре или на экране. Верная нота исчезает, при ошибке остаётся. Упражнение проверяет высоту и октаву, паузы пропускает.</p>
           <div class="controls">
             <label for="practice-kind">Материал <select id="practice-kind"><option value="scale">Гамма</option><option value="piece">Пьеса</option></select></label>
@@ -1082,6 +793,7 @@
             </div>
             <button type="button" class="button primary" id="start-practice">Начать</button>
             <button type="button" class="button" id="listen-practice">Послушать пример</button>
+            <a class="button" id="timed-practice" href="training.html">Проверить в темпе →</a>
           </div>
           <div class="controls">
             <label class="finger-option"><input id="show-fingers" type="checkbox" checked> Показывать аппликатуру</label>
@@ -1210,6 +922,7 @@
 
     <section class="shell repertoire" id="piano-exercises" aria-labelledby="piano-exercises-title">
       <h2 class="section-title" id="piano-exercises-title">Практика игры на пианино</h2>
+        <p><a href="school.html#technique">Десять навыков с нотами и метрономом →</a></p>
       <p class="section-intro">Выбери одно упражнение на нужный навык и сыграй его за инструментом. Затем попробуй тот же приём в пьесе. Цифры у нот обозначают пальцы, от большого (1) до мизинца (5).</p>
       <nav class="tool exercise-route" id="piano-exercise-route" aria-labelledby="piano-exercise-route-title">
         <h3 id="piano-exercise-route-title">Маршрут от простого к сложному</h3>
@@ -2781,6 +2494,7 @@
       <h2 class="section-title" id="kids-songs-title">Детские песни на аккордах</h2>
       <p><a class="button primary" href="assets/children-piano.pdf">Ноты для двух рук · 26 песен · PDF</a></p>
       <p class="section-intro">У всех 26 песен есть ноты для двух рук. Это учебные переложения в размере 4/4. Повторяющиеся куплеты записаны один раз, оркестровые проигрыши и разговорные сцены сокращены. Тональность и ритм могут отличаться от оригинала.</p>
+      <p>В детском сборнике <a href="assets/children-piano.pdf#page=3">«В лесу родилась ёлочка»</a> и <a href="assets/children-piano.pdf#page=32">Jingle Bells</a> даны в до мажоре. В <a href="#new-year-songs">новогоднем разделе</a> можно сыграть версии по печатным нотам.</p>
       <nav class="repertoire-links" aria-label="Детские песни">
         <a href="#song-toys">Спят усталые игрушки</a>
         <a href="#song-grasshopper">В траве сидел кузнечик</a>
@@ -2828,16 +2542,6 @@
         <p><strong class="song-chart">Am | E7 | E7 | Am</strong></p>
         <p>Сыграй ля–до–ми и си–ре–соль♯. Найди чёрную клавишу слева от ля. Повтори E7 во втором и третьем тактах, затем вернись к Am. Сыграй правой коротко на «два» и «четыре».</p>
         <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=27">Аккорды песни · MuzLand</a>
-      </article>
-
-      <article class="tool" id="song-fir-tree" data-key-signs="0" data-bpm="80" data-rhythm="duet"
-        data-tune="G3/q/1 E4/q/4 E4/q/4 D4/q/3 | E4/q/4 C4/q/2 G3/q/1 G3/q/1 | G3/q/1 E4/q/4 E4/q/4 F4/q/5 | D4/h/2 G4/h/5 | A3/q/1 F4/q/5 F4/q/5 E4/q/4 | D4/h/3 C4/h/2 | G3/q/1 E4/q/4 E4/q/4 D4/q/3 | E4/h/4 C4/h/2 | A3/q/1 F4/q/5 F4/q/5 E4/q/4 | D4/h/3 C4/h/2 | G3/q/1 E4/q/4 E4/q/4 D4/q/3 | E4/h/4 C4/h/2 |">
-        <h3>В лесу родилась ёлочка</h3>
-        <p>Новогодняя песня. Музыка — Леонид Бекман, слова — Раиса Кудашева.</p>
-        <p>Полная учебная версия · 12 тактов. Повтор второй половины куплета выписан полностью.</p>
-        <p><strong class="song-chart">C | C | C F | G7 | F | G7 C | C G7 | C | F | G7 C | C G7 | C</strong></p>
-        <p>Найди соль ниже среднего до и ми над ним. Потренируй скачок между ними отдельно. В четвёртом такте сыграй верхнее соль, затем перенеси руку вниз к ля.</p>
-        <a class="footnote" href="https://ru.muzland.ru/songs.html?auth=18&amp;song=61">Аккорды песни · MuzLand</a>
       </article>
 
       <article class="tool" id="song-smile" data-key-signs="0" data-bpm="88" data-rhythm="pulse">
@@ -2985,14 +2689,6 @@
         <p>Сразу оставь пятый палец для ля. На повторном ре замени большой палец вторым, чтобы удобно закончить на до.</p>
       </article>
 
-      <article class="tool" id="song-jingle" data-key-signs="0" data-bpm="106" data-rhythm="duet"
-        data-tune="G3/q/1 E4/q/4 D4/q/3 C4/q/2 | G3/dh/1 G3/e/1 G3/e/1 | G3/q/1 E4/q/4 D4/q/3 C4/q/2 | A3/dh/1 R/q | A3/q/1 F4/q/5 E4/q/4 D4/q/3 | B3/dh/1 R/q | G4/q/5 G4/q/5 F4/q/4 D4/q/2 | E4/dh/3 R/q | G3/q/1 E4/q/4 D4/q/3 C4/q/2 | G3/dh/1 G3/e/1 G3/e/1 | G3/q/1 E4/q/4 D4/q/3 C4/q/2 | A3/dh/1 R/q | A3/q/1 F4/q/5 E4/q/4 D4/q/3 | B3/dh/1 R/q | G4/q/5 G4/q/5 F4/q/4 D4/q/2 | G4/w/5 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 G4/q/5 C4/dq/1 D4/e/2 | E4/w/3 | F4/q/4 F4/q/4 F4/dq/4 F4/e/4 | F4/q/4 E4/q/3 E4/q/3 E4/e/3 E4/e/3 |  E4/q/3 D4/q/2 D4/q/2 E4/q/3 | D4/h/2 G4/h/5 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 E4/q/3 E4/h/3 | E4/q/3 G4/q/5 C4/dq/1 D4/e/2 | E4/w/3 | F4/q/4 F4/q/4 F4/dq/4 F4/e/4 | F4/q/4 E4/q/3 E4/q/3 E4/e/3 E4/e/3 |  G4/q/5 G4/q/5 F4/q/4 D4/q/2 | C4/w/1 |">
-        <h3>Jingle Bells</h3>
-        <p>Полная учебная версия · 32 тактов · куплет и припев.</p>
-        <p><strong class="song-chart">C | C | C | F | F | G7 | G7 | C | C | C | C | F | F | G7 | G7 | G7 | C | C | C | C | F | C | G7 | G7 | C | C | C | C | F | C | G7 | C</strong></p>
-        <p>Припев начинается с такта 17. Не спеши после двух коротких ми. Третье ми длится две доли. Для следующего куплета вернись к такту 1.</p>
-      </article>
-
       <article class="tool" id="song-mary" data-key-signs="0" data-bpm="88" data-rhythm="duet"
         data-tune="E4/q/3 D4/q/2 C4/q/1 D4/q/2 | E4/q/3 E4/q/3 E4/h/3 | D4/q/2 D4/q/2 D4/h/2 | E4/q/3 G4/q/5 G4/h/5 | E4/q/3 D4/q/2 C4/q/1 D4/q/2 | E4/q/3 E4/q/3 E4/q/3 E4/q/3 | D4/q/2 D4/q/2 E4/q/3 D4/q/2 | C4/w/1 |">
         <h3>Mary Had a Little Lamb</h3>
@@ -3042,8 +2738,175 @@
       </article>
     </section>
 
+    <section class="shell repertoire" id="new-year-songs" aria-labelledby="new-year-title">
+      <h2 class="section-title" id="new-year-title">Новогодние песни</h2>
+      <p class="section-intro">Восемь учебных переложений для двух рук. Правая ведёт мелодию по указанным нотам, левая играет бас. Рядом с каждой песней можно открыть источник и сравнить партии.</p>
+      <p>Аппликатура и упражнения на аккорды добавлены для занятий. Темп выбран для разучивания, если в источнике нет метрономного обозначения. У народных песен есть разные варианты мелодии. Для русских песен приведены доступные нотные публикации. Их статус как первых авторских изданий не подтверждён.</p>
+      <p><a class="button primary" href="assets/new-year-piano.pdf">8 песен и 2 фортепианные партии · PDF</a></p>
+      <nav class="repertoire-links" aria-label="Новогодние песни">
+        <a href="#song-little-tree">Маленькой ёлочке холодно зимой</a>
+        <a href="#song-fir-tree">В лесу родилась ёлочка</a>
+        <a href="#song-forest-scent">Ёлочка, ёлка — лесной аромат</a>
+        <a href="#song-winter">Кабы не было зимы</a>
+        <a href="#song-jingle">Jingle Bells</a>
+        <a href="#song-deck">Deck the Halls</a>
+        <a href="#song-wish">We Wish You a Merry Christmas</a>
+        <a href="#song-auld">Auld Lang Syne</a>
+      </nav>
+      <p class="exercise">Начни с песни «Маленькой ёлочке холодно зимой». В меню «Как играть» выбери «Мелодия» и разучи первые четыре такта. Переключись на «Только бас» и сыграй правую руку под аккомпанемент. Затем соедини партии в медленном темпе. Для игры с певцом выбери «Фортепиано по нотам · обе руки». В сборнике эти партии находятся на страницах 10 и 11.</p>
+
+      <article class="tool" id="song-little-tree" data-key-signs="2" data-bpm="84" data-rhythm="duet" data-meter="2/4"
+        data-tune="A4/q/5 F#4/e/3 F#4/e/3 | A4/q/5 F#4/e/3 F#4/e/3 | A4/e/5 G4/e/4 F#4/e/3 E4/e/2 | D4/h/1 |
+          B4/q/3 D5/e/5 B4/e/3 | A4/q/2 F#4/e/1 F#4/e/1 | A4/e/5 G4/e/4 F#4/e/3 E4/e/2 | D4/h/1 |
+          B4/q/3 D5/e/5 B4/e/3 | A4/q/2 F#4/e/1 F#4/e/1 | A4/e/5 G4/e/4 F#4/e/3 E4/e/2 | D4/h/1 |"
+        data-bass="D3/e A2/q A3/e | F#3/e C#3/q A3/e | E3/e B2/e A2/q | D3/q A2/e A3/e |
+          G3/e D3/q G3/e | F#3/e A2/q D3/e | E3/q A2/q | D3/q D4/q |
+          G3/e D3/q G3/e | F#3/e A2/q D3/e | E3/q A2/q | D3/q D4/q |"
+        data-piano="D5+F#5+A5/q A4+D5+F#5/e A4+D5+F#5/e | C#5+F#5+A5/q A4+C#5+F#5/e A4+C#5+F#5/e |
+          B4+E5+A5/e B4+E5+G5/e G4+C#5+F#5/e G4+C#5+E5/e | F#4+A4+D5/e D4/s F#4/s A4/s D5/s F#5/s A5/s |
+          D5+G5+B5/q G5+B5+D6/e D5+G5+B5/e | D5+F#5+A5/q A4+D5+F#5/e A4+D5+F#5/e |
+          B4+E5+A5/e B4+E5+G5/e G4+C#5+F#5/e G4+C#5+E5/e | F#4+A4+D5/e F#5/s A5/s F#5+A5+D6/q |
+          D5+G5+B5/q G5+B5+D6/e D5+G5+B5/e | D5+F#5+A5/q A4+D5+F#5/e A4+D5+F#5/e |
+          B4+E5+A5/e B4+E5+G5/e G4+C#5+F#5/e G4+C#5+E5/e | F#4+A4+D5/e F#5/s A5/s F#5+A5+D6/q |"
+        data-piano-hint="В четвёртом такте певец держит ре, а правая рука пианиста играет восходящую фигуру шестнадцатыми. Повтори такты 5–8 по выписанным нотам.">
+        <h3>Маленькой ёлочке холодно зимой</h3>
+        <p class="song-credit">Михаил Красев · слова Зои Александровой · ре мажор · 2/4 · Не очень скоро</p>
+        <div class="song-edition">
+          <p>Вокальная мелодия и левая рука фортепиано из «Ёлочки». Повтор последних четырёх тактов выписан полностью. Аккорды взяты из этой же публикации.</p>
+          <p>В режиме «Фортепиано по нотам» звучит сопровождение из публикации.</p>
+          <a class="song-source" href="https://notarhiv.ru/detskie/3/1%20%28428%29.pdf">«Ёлочка» · М. Красев · голос и фортепиано, Нотный архив</a>
+        </div>
+        <p><strong class="song-chart">D | F♯m | Em A7 | D | G | D | Em A7 | D | G | D | Em A7 | D</strong></p>
+        <p class="song-hint">На «раз» возьми ля, на «два-и» сыграй два фа-диеза. В пятом такте перенеси руку вверх к си и ре второй октавы.</p>
+      </article>
+
+      <article class="tool" id="song-fir-tree" data-key-signs="-1" data-bpm="76" data-rhythm="duet" data-meter="2/4" data-pickups="1"
+        data-tune="C4/e/1 | A4/e/4 A4/e/4 G4/e/3 A4/e/4 | F4/e/2 C4/e/1 C4/e/1 C4/e/1 | A4/e/3 A4/e/3 Bb4/e/4 G4/e/2 | C5/dq/5 C5/e/5 |
+          D4/e/1 D4/e/1 Bb4/e/5 Bb4/e/5 | A4/e/4 G4/e/3 F4/e/2 F4/e/2 | A4/e/4 A4/e/4 G4/e/3 A4/e/4 | F4/dq/2 |"
+        data-bass="R/e | F3/q Bb3/q | A3/dq R/e | F3/q G3/q | A3/dq R/e | Bb3/q G3/q | C#3+A3/q D3+A3/q | C3+A3/q C2+C3/q | F2+C3/dq |"
+        data-piano="C4/e | C4+F4+A4/e A4/e C4+E4+G4/e A4/e | C4+F4/e C4/e C4/e C4/e | C4+F4+A4/e A4/e C4+E4+Bb4/e G4/e | C4+F4+C5/dq C5/e |
+          D4/e D4/e D4+Bb4/e Bb4/e | E4+A4/e G4/e D4+F4/e F4/e | C4+F4+A4/e A4/e Bb3+F4+G4/e E4+A4/e | A3+C4+F4/dq |"
+        data-piano-hint="В шестом такте сыграй в басу до-диез и ля вместе. В седьмом вернись к до-бекару. Для следующего куплета снова сыграй затакт.">
+        <h3>В лесу родилась ёлочка</h3>
+        <p class="song-credit">Леонид Бекман · слова Раисы Кудашевой · фа мажор · 2/4 · Неторопливо</p>
+        <div class="song-edition">
+          <p>Один куплет по нотам «Ёлочки». Сохранены вокальная мелодия, левая рука фортепиано, затакт и укороченный последний такт. Аккорды для упражнений подобраны отдельно.</p>
+          <p>В режиме «Фортепиано по нотам» звучит сопровождение из публикации.</p>
+          <a class="song-source" href="https://notarhiv.ru/detskie/3/1%20%28423%29.pdf">«Ёлочка» · Л. Бекман · голос и фортепиано, Нотный архив</a>
+          <div class="footnote"><a href="https://search.rsl.ru/ru/record/01001884459">Каталог РГБ · Музгиз, 1947</a> · <a href="https://music-museum.ru/collections/expomusic/v-lesu-rodilas-yolochka.html">История песни в Музее музыки</a> · <a href="assets/children-piano.pdf#page=3">Упрощённая версия в до мажоре</a></div>
+        </div>
+        <p><strong class="song-chart">— | F C7 | F/A | F C7 | F/A | B♭ Gm | A7/C♯ Dm | F/C C7 | F</strong></p>
+        <p class="song-hint">Сыграй затакт до правой рукой на «и». Первый бас фа совпадает с ля на «раз». В конце оставь для затакта следующего куплета одну восьмую.</p>
+      </article>
+
+      <article class="tool" id="song-forest-scent" data-key-signs="-1" data-bpm="60" data-rhythm="duet" data-meter="6/8" data-meters="9:3/8 10:6/8"
+        data-tune="C4/e/1 C4/e/1 C4/e/1 F4/e/4 F4/e/4 F4/e/4 | C4/e/1 C4/e/1 C4/e/1 C4/dq/1 | G4/e/5 G4/e/5 F4/e/4 E4/e/3 D4/e/2 E4/e/3 | F4/e/4 F4/e/4 D4/e/2 C4/dq/1 |
+          A4/e/3 A4/e/3 A4/e/3 C5/e/5 C5/e/5 C5/e/5 | G4/e/2 G4/e/2 G4/e/2 Bb4/dq/4 | G4/e/2 G4/e/2 G4/e/2 A4/e/3 A4/e/3 A4/e/3 | F4/e/1 F4/e/1 F4/e/1 G4/dq/2 |
+          C4/e/1 C4/e/1 C4/e/1 | F4/dq/4 R/q R/e |">
+        <h3>Ёлочка, ёлка — лесной аромат</h3>
+        <p class="song-credit">Оскар Фельцман · слова Игоря Шаферана · фа мажор · 6/8 → 3/8 → 6/8 · Andantino</p>
+        <div class="song-edition">
+          <p>«Ёлочка-ёлка» из мультфильма «Новогодняя сказка». Первый куплет без вступления и проигрыша. Бас и аккорды упрощены.</p>
+          <a class="song-source" href="https://notarhiv.ru/ruskomp/fel%27zman/noti/1%20%28159%29.pdf">«Ёлочка-ёлка» · голос и фортепиано, с. 1–2 · набор В. Захарова</a>
+          <div class="footnote"><a href="https://api.unilibrary.uz/storage/PublisherResourceFile/301113/images/1683105780.pdf#page=31">Вокальная мелодия в учебнике, с. 31</a></div>
+        </div>
+        <p><strong class="song-chart">F | C7 | C7 | F | F F7 | B♭ | Gm Dm | F/C C7 | C7 | F</strong></p>
+        <p class="song-hint">Считай по три восьмые на каждый взмах. В девятом такте один взмах вместо двух. В десятом вернись к двум и выдержи паузы после фа.</p>
+      </article>
+
+      <article class="tool" id="song-winter" data-key-signs="1" data-bpm="76" data-rhythm="duet" data-meter="3/4" data-meters="13:4/4" data-tempos="13:124"
+        data-tune="B3/e/1 B3/e/1 B4/dq/5 F#4/e/2 | A4/e/4 G4/e/3 E4/h/1 | D4/e/1 D4/e/1 D5/dq/5 C5/e/4 | C5/q/4 B4/h/3 |
+          D5/e/5 C5/e/4 A4/dq/2 F#4/e/1 | C5/e/4 B4/e/3 B4/h/3 | B3/e/1 B3/e/1 B4/dq/5 A4/e/4 | A4/q/4 G4/h/3 |
+          B3/e/1 B3/e/1 B4/dq/5 F#4/e/2 | A4/e/4 G4/e/3 E4/h/1 | D4/e/1 D4/e/1 D5/dq/5 C5/e/4 | C5/q/4 B4/q/3 R/e E5/e~/5 |
+          E5/e/5 C5/e/4 A4/e/2 F#4/e/1 C5/e/4 B4/e/3 B4/q/3 | B3/e/1 B3/e/1 B4/de/5 A4/s/4 A4/e/4 G4/e/3 R/e E5/e~/5 |
+          E5/e/5 C5/e/4 A4/e/2 F#4/e/1 C5/e/4 B4/e/3 B4/q/3 | B3/e/1 B3/e/1 B4/de/5 D#4/s/2 F#4/e/4 E4/e/3 R/q |"
+        data-bass="B2/dh | E2/dh | D3/dh | G2/dh | A2/dh | E3/dh | B2/dh | E2/dh | B2/dh | E2/dh | D3/dh | G2/h R/q | A2/q C3/q B2/q E3/q | B2/q D#3/q C3/q E3/q | A2/q C3/q B2/q E3/q | B2/q D#3/q E3/q G3/q |">
+        <h3>Кабы не было зимы</h3>
+        <p class="song-credit">Евгений Крылатов · слова Юрия Энтина · ми минор · 3/4 → 4/4 · Широко, свободно → Быстро</p>
+        <div class="song-edition">
+          <p>«Зима в Простоквашино». Первая вокальная строфа без фортепианного вступления. Аккорды по нотам, бас сокращён. Замедление и фермату перед быстрой частью исполни свободно.</p>
+          <a class="song-source" href="https://notarhiv.ru/ruskomp/krilatov/noti/1%20%2829%29.pdf">«Кабы не было зимы» · голос и фортепиано, с. 1–2 · Нотный архив</a>
+          <div class="footnote"><a href="https://search.rsl.ru/ru/record/01001938256">Каталог РГБ · песня в сборнике Е. Крылатова «Крылатые качели», 1997</a></div>
+        </div>
+        <p><strong class="song-chart">B7 | Em | D7 | G | Am6 | Em | B7 | Em | B7 | Em | D7 | G | Am Em | B7 C | Am6 Em | B7 Em</strong></p>
+        <p class="song-hint">Сначала найди два си на расстоянии октавы. На стыке тактов 12 и 13 удержи верхнее ми под лигой. С переходом на 4/4 ускорь пульс.</p>
+      </article>
+
+      <article class="tool" id="song-jingle" data-key-signs="-4" data-bpm="92" data-rhythm="duet" data-meter="2/4" data-refrain="17"
+        data-tune="Eb4/e/2 C5/e/5 Bb4/e/4 Ab4/e/3 | Eb4/q/2 R/e Eb4/s/2 Eb4/s/2 | Eb4/e/2 C5/e/5 Bb4/e/4 Ab4/e/3 | F4/dq~/1 F4/e/1 |
+          F4/e/1 Db5/e/5 C5/e/4 Bb4/e/3 | G4/dq~/1 G4/e/1 | G4/e/1 F5/e/5 Eb5/e/4 Db5/e/3 | C5/dq/2 R/e |
+          Eb4/e/1 C5/e/5 Bb4/e/4 Ab4/e/3 | Eb4/dq~/1 Eb4/e/1 | Eb4/e/1 C5/e/5 Bb4/e/4 Ab4/e/3 | F4/dq~/1 F4/e/1 |
+          F4/e/1 Db5/e/5 C5/e/4 Bb4/e/3 | G4/e/1 Eb5/e/4 D5/e/3 Eb5/e/4 | F5/e/5 Eb5/e/4 Db5/e/3 Bb4/e/2 | Ab4/h/1 |
+          C5/e/2 C5/e/2 C5/q/2 | Eb5/e/4 Eb5/e/4 Eb5/q/4 | C5/e/2 C5/e/2 F5/de/5 F5/s/5 | E5/h/4 |
+          F5/e/5 Db5/e/3 Ab4/e/1 F5/e/5 | Eb5/e/4 C5/e/3 Ab4/e/1 Ab4/s/1 Bb4/s/2 | C5/e/3 Bb4/e/2 Ab4/e/1 Bb4/e/2 | C5/h/3 |
+          C5/e/2 C5/e/2 C5/q/2 | Eb5/e/4 Eb5/e/4 Eb5/q/4 | C5/e/2 C5/e/2 F5/e/5 F5/e/5 | E5/h/4 |
+          F4/e/1 Db5/e/5 C5/e/4 Bb4/e/3 | Ab4/e/2 Eb5/e/4 D5/e/3 Eb5/s/4 Eb5/s/4 | F5/e/5 Eb5/e/4 Db5/e/3 Bb4/e/2 | Ab4/q/1 R/q |">
+        <h3>Jingle Bells</h3>
+        <p class="song-credit">Джеймс Пирпонт · The One Horse Open Sleigh · Бостон, 1857 · ля-бемоль мажор · 2/4 · Allegro</p>
+        <div class="song-edition">
+          <p>Первый куплет и верхний голос припева из издания Oliver Ditson &amp; Co. Вступление, заключение и остальные голоса хора опущены. Затакт второго куплета здесь не играется. Бас и аккорды упрощены.</p>
+          <a class="song-source" href="https://www.loc.gov/item/2023812429/">J. Pierpont · The One Horse Open Sleigh · 1857 · Библиотека Конгресса США</a>
+          <div class="footnote"><a href="assets/pierpont-1857.pdf">Скан издания 1857 года · 4 листа</a> · <a href="assets/children-piano.pdf#page=32">Привычный вариант в до мажоре</a></div>
+        </div>
+        <p><strong class="song-chart">A♭ | A♭ | A♭ | D♭ | B♭m/D♭ | E♭ | E♭ | A♭ | A♭ | A♭ | A♭ | D♭ | B♭m/D♭ | E♭ | E♭7 | A♭ | A♭ | E♭ | Fm | C | D♭ | A♭/E♭ | E♭7 | A♭ | A♭ | E♭/G | Fm | C | D♭ | A♭/E♭ | E♭7 | A♭</strong></p>
+        <p class="song-hint">У ключа четыре бемоля. В припеве первую тройку звуков сыграй на до, вторую на ми-бемоле. В четвёртом такте припева обрати внимание на ми-бекар.</p>
+      </article>
+
+      <article class="tool" id="song-deck" data-key-signs="-1" data-bpm="132" data-rhythm="duet" data-meter="4/4"
+        data-tune="C5/dq/5 Bb4/e/4 A4/q/3 G4/q/2 | F4/q/1 F4/q/1 A4/q/3 F4/q/1 | G4/e/2 A4/e/3 Bb4/e/4 G4/e/2 A4/dq/3 G4/e/2 | F4/q/2 E4/q/1 F4/h/2 |
+          C5/dq/5 Bb4/e/4 A4/q/3 G4/q/2 | F4/q/1 F4/q/1 A4/q/3 F4/q/1 | G4/e/2 A4/e/3 Bb4/e/4 G4/e/2 A4/dq/3 G4/e/2 | F4/q/2 E4/q/1 F4/h/2 |
+          G4/dq/1 A4/e/2 Bb4/q/3 G4/q/1 | A4/dq/2 Bb4/e/3 C5/q/4 G4/q/1 | A4/q/1 A4/e/1 Bb4/e/2 C5/q/3 F5/q/5 | E5/q/4 D5/q/3 C5/h/2 |
+          C5/dq/5 Bb4/e/4 A4/dq/3 G4/e/2 | F4/dq/1 G4/e/2 A4/q/3 F4/q/1 | G4/e/1 D5/e/5 Bb4/e/3 G4/e/1 C5/dq/4 Bb4/e/3 | A4/q/3 G4/q/2 F4/h/1 |">
+        <h3>Deck the Halls</h3>
+        <p class="song-credit">Валлийская мелодия Nos Galan · обработка Дж. Томаса · англ. слова Т. Олифанта · фа мажор · 4/4</p>
+        <div class="song-edition">
+          <p>Вокальная партия первого куплета по версии 1862 года, такты 5–20. Вступление опущено. Бас и аккорды упрощены. В издании указано Moderato, con spirito, 132 четверти в минуту.</p>
+          <a class="song-source" href="https://handyfinch.com/wp-content/uploads/2020/11/1862-Nos-Galan-Welsh-Melodies-Thomas-concat.pdf">Nos Galan · Welsh Melodies, 1862 · скан и набор Фионы Поттс, с. 4–5 PDF</a>
+          <div class="footnote"><a href="https://upload.wikimedia.org/wikipedia/commons/1/1d/Original_printed_version_of_Deck_the_Hall_with_Boughs_of_Holly.pdf">Первая страница издания · с. 139</a></div>
+        </div>
+        <p><strong class="song-chart">F C | F | C7 F | C7 F | F C | F | C7 F | C7 F | C7 | F C | F | G7 C | F C | F | Gm C7 | F</strong></p>
+        <p class="song-hint">Такты 5–8 повторяют первую фразу. В последней строке рисунок меняется. Обрати внимание на скачок с соль на ре второй октавы в предпоследнем такте.</p>
+      </article>
+
+      <article class="tool" id="song-wish" data-key-signs="1" data-bpm="100" data-rhythm="duet" data-meter="3/4" data-pickups="1 10" data-refrain="10"
+        data-tune="D4/e~/1 D4/e/1 | G4/q/3 G4/e/3 A4/e/4 G4/e/3 F#4/e/2 | E4/q/2 C4/q/1 E4/e~/2 E4/e/2 | A4/q/4 A4/e/4 B4/e/5 A4/e/4 G4/e/3 | F#4/q/2 D4/q/1 D4/e~/1 D4/e/1 |
+          B4/q/4 B4/e/4 C5/e/5 B4/e/4 A4/e/3 | G4/q/2 E4/q/1 D4/e~/1 D4/e/1 | E4/q/2 A4/q/5 F#4/q/3 | G4/h/4 |
+          D4/q/1 | G4/q/4 G4/q/4 G4/q/4 | F#4/h/3 F#4/q/3 | G4/q/4 F#4/q/3 E4/q/2 | D4/h/1 A4/q/4 |
+          B4/q/5 A4/q/4 G4/q/3 | D5/q/5 D4/q/1 D4/e/1 D4/e/1 | E4/q/2 A4/q/5 F#4/q/3 | G4/h/4 |">
+        <h3>We Wish You a Merry Christmas</h3>
+        <p class="song-credit">Английская народная песня · обработка Артура Сидни Уоррелла · соль мажор · 3/4</p>
+        <div class="song-edition">
+          <p>Мелодия по партии первой скрипки из опубликованной партитуры. Лиги на повторяющихся восьмых сохранены. Бас и аккорды учебные. Возврат к началу оставлен для самостоятельной игры.</p>
+          <a class="song-source" href="https://s9.imslp.org/files/imglnks/usimg/2/26/IMSLP407378-PMLP659526-We_Wish_You_a_Merry_Christmas_Full_Score.pdf#page=2">A. S. Warrell · партитура и партия Violin 1, с. 1–2 PDF · IMSLP</a>
+        </div>
+        <p><strong class="song-chart">— | G | C | A7 | D | B7 | Em | D7 | G | — | G | D | Em | D | G | G | D7 | G</strong></p>
+        <p class="song-hint">Начинай с ре на третьей доле. После второй части вернись к началу и закончи на соль в восьмом такте, как указывает D.C. al Fine.</p>
+      </article>
+
+      <article class="tool" id="song-auld" data-key-signs="-1" data-bpm="66" data-rhythm="duet" data-meter="2/4" data-pickups="1 10" data-refrain="10"
+        data-tune="C4/e/1 | F4/de/2 F4/s/2 F4/e/2 A4/e/4 | G4/de/3 F4/s/2 G4/e/3 A4/e/4 | F4/e/1 F4/e/1 A4/e/2 C5/e/3 | D5/dq/4 F5/e/5 |
+          C5/de/4 A4/s/3 A4/e/3 F4/e/1 | G4/de/2 F4/s/1 G4/e/2 A4/e/3 | F4/de/4 D4/s/2 D4/e/2 C4/e/1 | F4/dq/4 |
+          D5/e/5 | C5/s/4 A4/de/3 A4/e/3 F4/e/1 | G4/de/2 F4/s/1 G4/e/2 A4/e/3 | C5/s/4 A4/de/2 A4/e/2 C5/e/4 | D5/dq/4 F5/e/5 |
+          C5/de/4 A4/s/3 A4/e/3 F4/e/1 | G4/de/2 F4/s/1 G4/e/2 A4/e/3 | F4/s/4 D4/de/2 D4/e/2 C4/e/1 | F4/dq/4 R/e |"
+        data-bass="R/e | F2+F3/q F2+F3/q | C3/q C2/q | F2/q F3/q | Bb2/q Bb2/q |
+          A2/q F2/q | C3/q C2/q | A1+A2/q Bb1+Bb2/q | F1/q F2/e |
+          R/e | F2+F3/q F2+F3/q | C2+C3/q C2+C3/q | F2+F3/q F1+F2/q | Bb1+Bb2/q Bb1+Bb2/q |
+          A1+A2/q F1+F2/q | C2+C3/dq F1+F2/e | Bb1+Bb2/q Bb2+F3/q | F2/q F3/e R/e |">
+        <h3>Auld Lang Syne</h3>
+        <p class="song-credit">Шотландская песня · слова Роберта Бёрнса · обработка Дж. Т. Сюренна · фа мажор · 2/4 · Moderato</p>
+        <div class="song-edition">
+          <p>Вокальная мелодия и левая рука по изданию 1849 года. Вступление и заключение опущены. Аккорды для упражнений подобраны отдельно. В источнике указан темп 66 четвертей в минуту.</p>
+          <a class="song-source" href="https://s9.imslp.org/files/imglnks/usimg/7/7b/IMSLP319200-PMLP202395-songsofscotlanv21849ingl_bw.pdf#page=48">The Songs of Scotland · т. II, Эдинбург, 1849, с. 36–37 · IMSLP</a>
+          <div class="footnote"><a href="assets/auld-lang-syne-1849.pdf#page=2">Скан титула и нот 1849 года</a> · <a href="https://blogs.loc.gov/music/2018/12/auld-lang-syne-sharing-a-cup-of-kindness-with-old-friends/">История мелодии в Библиотеке Конгресса</a></div>
+        </div>
+        <p><strong class="song-chart">— | F | C7 | F | B♭ | F | C7 | F/A B♭ | F | — | F | C7 | F | B♭ | F | C7 | B♭ C7 | F</strong></p>
+        <p class="song-hint">В куплете первая нота пунктирной пары длиннее второй. В начале припева порядок меняется. Сыграй короткую до перед длинной ля.</p>
+      </article>
+    </section>
+
     <section class="shell repertoire" id="music-workshop" aria-labelledby="music-workshop-title">
       <h2 class="section-title" id="music-workshop-title">Музыкальная мастерская</h2>
+        <p><a href="studio.html#compose">Сочинить и записать миниатюру →</a></p>
       <p class="section-intro">Сними мелодию с записи, подыграй песне, придумай ответ или сыграй партию в дуэте.</p>
       <nav class="repertoire-links" aria-label="Разделы мастерской">
         <a href="#workshop-ear">От записи к клавишам</a>
@@ -3256,142 +3119,19 @@
   <footer>
     <div class="shell"><span>Клавир · Учебное пособие</span><a href="#top">К началу страницы</a></div>
   </footer>
+  <script src="music.js"></script>
+  <script src="scales.js"></script>
+  <script src="midi.js"></script>
   <script src="song-scores.js"></script>
+  <script src="song-plan.js"></script>
   <script>
     'use strict';
 
-    const byId = (id) => document.getElementById(id);
-    const letters = 'CDEFGAB';
-    const syllables = ['до', 'ре', 'ми', 'фа', 'соль', 'ля', 'си'];
-    const semitones = [0, 2, 4, 5, 7, 9, 11];
-    const marks = { '#': '♯', '##': '𝄪', b: '♭', bb: '𝄫', n: '♮', '': '' };
-    const alteration = { '#': 1, '##': 2, b: -1, bb: -2, n: 0, '': 0 };
-    const duration = { w: 4, dh: 3, h: 2, q: 1, dq: 1.5, e: .5, de: .75, s: .25, te: 1 / 3, ts: 1 / 6 };
-    const durationNames = { w: 'целая', h: 'половинная', q: 'четверть', dq: 'четверть с точкой', e: 'восьмая', s: 'шестнадцатая' };
-    const pitchName = (pitch) => syllables[letters.indexOf(pitch[0])] + marks[pitch.slice(1)];
-    const spelled = (pitch) => pitch[0] + marks[pitch.slice(1)];
-    const pick = (items) => items[Math.floor(Math.random() * items.length)];
-    const midiOf = (pitch, octave) => 12 * (octave + 1) + semitones[letters.indexOf(pitch[0])]
-      + alteration[pitch.slice(1)];
-
-    // A physical key and each exercise share the same tuning. Exercises use
-    // a separate output so that a new example can stop the previous one.
-    let audio;
-    let exampleOutput;
-    let exampleRequest = 0;
-    let activePreview;
-    let pendingPreview;
-    const exampleVoices = new Set();
-
-    function clearExampleOutput() {
-      clearSongHighlights();
-      exampleOutput?.disconnect();
-      exampleOutput = undefined;
-      exampleVoices.forEach((stop) => stop(audio.currentTime));
-      exampleVoices.clear();
-      if (activePreview) {
-        clearTimeout(activePreview.timer);
-        activePreview.button.textContent = activePreview.label;
-        activePreview = undefined;
-      }
-    }
-
-    function stopExample() {
-      exampleRequest++;
-      pendingPreview = undefined;
-      clearExampleOutput();
-    }
-
-    async function withSound(play, isExample = true) {
-      const request = isExample ? ++exampleRequest : null;
-      try {
-        const Audio = window.AudioContext || window.webkitAudioContext;
-        audio ??= new Audio();
-        if (audio.state !== 'running') await audio.resume();
-        if (isExample) {
-          if (request !== exampleRequest) return true;
-          clearExampleOutput();
-          exampleOutput = audio.createGain();
-          exampleOutput.connect(audio.destination);
-        }
-        play(audio.currentTime + .025, isExample ? exampleOutput : audio.destination);
-        byId('sound-error').hidden = true;
-        return true;
-      } catch {
-        if (isExample && request !== exampleRequest) return true;
-        if (isExample) clearExampleOutput();
-        byId('sound-error').hidden = false;
-        return false;
-      }
-    }
-
-    function stopPreview(button) {
-      if (activePreview?.button === button || pendingPreview?.button === button) {
-        stopExample();
-        return true;
-      }
-      return false;
-    }
-
-    function togglePreview(button, durationSeconds, play) {
-      if (stopPreview(button)) return;
-      const pending = { button };
-      pendingPreview = pending;
-      withSound((time, output) => {
-        play(time, output);
-        const label = button.textContent;
-        button.textContent = 'Остановить';
-        const timer = setTimeout(clearExampleOutput, (time - audio.currentTime + durationSeconds) * 1000);
-        activePreview = { button, label, timer };
-      }).then(() => {
-        if (pendingPreview === pending) pendingPreview = undefined;
-      });
-    }
-
-    function makeVoice(midi, time, output, partials = [1, 2, 3]) {
-      const envelope = audio.createGain();
-      envelope.gain.setValueAtTime(.0001, time);
-      envelope.connect(output);
-      const isExample = output === exampleOutput;
-      const oscillators = partials.map((partial, index) => {
-        const oscillator = audio.createOscillator();
-        const balance = audio.createGain();
-        balance.gain.value = [1, .28, .11][index];
-        oscillator.frequency.value = 440 * 2 ** ((midi - 69) / 12) * partial;
-        oscillator.connect(balance).connect(envelope);
-        oscillator.start(time);
-        return oscillator;
-      });
-      const stop = (end) => oscillators.forEach((oscillator) => oscillator.stop(end));
-      if (isExample) exampleVoices.add(stop);
-      oscillators[0].onended = () => {
-        envelope.disconnect();
-        if (isExample) exampleVoices.delete(stop);
-      };
-      return { gain: envelope.gain, stop };
-    }
-
-    function tone(midi, time, length, output, volume = .15, partials) {
-      const { gain, stop } = makeVoice(midi, time, output, partials);
-      gain.exponentialRampToValueAtTime(volume, time + .012);
-      gain.exponentialRampToValueAtTime(volume * .37, time + length * .72);
-      gain.exponentialRampToValueAtTime(.0001, time + length + .045);
-      stop(time + length + .05);
-    }
-
-    const click = (time, accent, output) => tone(accent ? 91 : 83, time, .055, output, accent ? .12 : .08, [1]);
-
-    const keyboard = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const keyButtons = new Map();
     const midiHeld = new Map();
     const flashes = new Map();
     const fullPiano = byId('full-piano');
     const keyScroll = byId('key-scroll');
-
-    function midiLabel(midi) {
-      const pitch = keyboard[midi % 12];
-      return pitchName(pitch) + ' (' + spelled(pitch) + (Math.floor(midi / 12) - 1) + ')';
-    }
 
     function showPress(midi) {
       const lit = midiHeld.has(midi) || flashes.has(midi);
@@ -3421,43 +3161,6 @@
       showPress(midi);
       registerPress(midi);
       withSound((time, out) => tone(midi, time, .55, out), false);
-    }
-
-    function makeKeyboard(container, low, high, whiteTotal, onPress) {
-      const keys = new Map();
-      let whiteCount = 0;
-      for (let midi = low; midi <= high; midi++) {
-        const pitch = keyboard[midi % 12];
-        const octave = Math.floor(midi / 12) - 1;
-        const black = pitch.endsWith('#');
-        const key = document.createElement('button');
-        key.type = 'button';
-        key.className = 'key ' + (black ? 'black-key' : 'white-key');
-        key.dataset.midi = midi;
-        key.setAttribute('aria-label', midiLabel(midi));
-        key.tabIndex = midi === 60 ? 0 : -1;
-        if (black) key.style.left = (100 * whiteCount / whiteTotal) + '%';
-        else whiteCount++;
-        if (pitch === 'C' || midi === low || midi === high) key.textContent = pitch + octave;
-        key.addEventListener('focus', () => {
-          container.querySelector('.key[tabindex="0"]')?.setAttribute('tabindex', '-1');
-          key.tabIndex = 0;
-        });
-        key.addEventListener('click', () => onPress(midi));
-        keys.set(midi, key);
-        container.append(key);
-      }
-      container.addEventListener('keydown', (event) => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const key = event.target;
-        const destination = {
-          ArrowLeft: key.previousElementSibling, ArrowRight: key.nextElementSibling,
-          Home: container.firstElementChild, End: container.lastElementChild
-        };
-        destination[event.key]?.focus();
-      });
-      return keys;
     }
 
     for (const [id, low, high, whiteTotal] of [['keys', 60, 84, 15], ['full-keys', 21, 108, 52]]) {
@@ -3650,128 +3353,17 @@
 
     // Track held notes per input and channel. A release on another channel
     // or device must not turn off a key that is still held.
-    const midiPorts = new Map();
-    let midiAccess;
-
-    function releaseMidiNote(held, id) {
-      const entry = held.get(id);
-      if (!entry) return;
-      held.delete(id);
-      entry.stop?.();
-      const count = midiHeld.get(entry.note) - 1;
-      if (count) midiHeld.set(entry.note, count);
-      else midiHeld.delete(entry.note);
-      showPress(entry.note);
-    }
-
-    function handleMidi(event, held) {
-      const [status, note, velocity] = event.data;
-      const channel = status & 15;
-      const command = status & 240;
-      const id = channel * 128 + note;
-      if (command === 128 || (command === 144 && velocity === 0)) {
-        releaseMidiNote(held, id);
-        return;
-      }
-      if (command === 176 && [120, 123].includes(note)) {
-        for (const id of held.keys()) {
-          if (Math.floor(id / 128) === channel) releaseMidiNote(held, id);
-        }
-        return;
-      }
-      if (command !== 144 || note === undefined || velocity === undefined) return;
-      releaseMidiNote(held, id);
-      const entry = { note };
-      held.set(id, entry);
+    setupMidi((note) => {
       midiHeld.set(note, (midiHeld.get(note) || 0) + 1);
       showPress(note);
       revealKey(note);
       registerPress(note);
-      if (!byId('midi-sound').checked) return;
-      withSound((time, out) => {
-        if (held.get(id) !== entry || !byId('midi-sound').checked) return;
-        const { gain, stop } = makeVoice(note, time, out);
-        const peak = .023 + .11 * velocity / 127;
-        gain.exponentialRampToValueAtTime(peak, time + .012);
-        gain.exponentialRampToValueAtTime(peak * .35, time + .42);
-        gain.exponentialRampToValueAtTime(.0001, time + 12);
-        entry.stop = () => {
-          const end = Math.max(audio.currentTime, time + .015);
-          if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(end);
-          else gain.cancelScheduledValues(end);
-          gain.setTargetAtTime(.0001, end, .05);
-          stop(end + .3);
-        };
-      }, false);
-    }
-
-    function removeMidiPort(id, close) {
-      const { port, held } = midiPorts.get(id);
-      midiPorts.delete(id);
-      port.onmidimessage = null;
-      for (const noteId of held.keys()) releaseMidiNote(held, noteId);
-      if (close) port.close().catch(() => {});
-    }
-
-    function refreshMidiPorts() {
-      const inputs = [...midiAccess.inputs.values()].filter((port) => port.state === 'connected');
-      for (const [id, { port }] of midiPorts) {
-        if (!inputs.includes(port)) removeMidiPort(id, false);
-      }
-      for (const port of inputs) {
-        if (midiPorts.has(port.id)) continue;
-        const held = new Map();
-        midiPorts.set(port.id, { port, held });
-        port.onmidimessage = (event) => handleMidi(event, held);
-      }
-      byId('midi-status').textContent = inputs.length
-        ? 'MIDI · ' + inputs.map((port) => port.name || 'клавиатура').join(', ')
-        : 'MIDI включён. Подключи клавиатуру, чтобы начать.';
-    }
-
-    const midiButton = byId('midi-connect');
-    if (!navigator.requestMIDIAccess) {
-      midiButton.disabled = true;
-      byId('midi-status').textContent = 'MIDI недоступен в этом окне. Открой страницу в Chrome или Edge.';
-    }
-    midiButton.addEventListener('click', async () => {
-      if (midiAccess) {
-        midiAccess.onstatechange = null;
-        for (const id of midiPorts.keys()) removeMidiPort(id, true);
-        midiAccess = null;
-        midiButton.textContent = 'Подключить MIDI';
-        byId('midi-status').textContent = 'MIDI отключён.';
-        return;
-      }
-      midiButton.disabled = true;
-      byId('midi-status').textContent = 'Ожидаю разрешение MIDI в браузере.';
-      if (byId('midi-sound').checked) withSound(() => {}, false);
-      try {
-        midiAccess = await navigator.requestMIDIAccess({ sysex: false });
-        midiAccess.onstatechange = refreshMidiPorts;
-        midiButton.textContent = 'Отключить MIDI';
-        fullPiano.open = true;
-        refreshMidiPorts();
-      } catch (error) {
-        byId('midi-status').textContent = ['NotAllowedError', 'SecurityError'].includes(error.name)
-          ? 'Браузер не дал доступ к MIDI. Проверь разрешения этой страницы.'
-          : 'Не удалось открыть MIDI. Переподключи клавиатуру и попробуй снова.';
-      } finally {
-        midiButton.disabled = false;
-      }
-    });
-    byId('midi-sound').addEventListener('change', (event) => {
-      if (event.target.checked) {
-        withSound(() => {}, false);
-        return;
-      }
-      for (const { held } of midiPorts.values()) {
-        for (const entry of held.values()) {
-          entry.stop?.();
-          entry.stop = null;
-        }
-      }
-    });
+    }, (note) => {
+      const count = midiHeld.get(note) - 1;
+      if (count) midiHeld.set(note, count);
+      else midiHeld.delete(note);
+      showPress(note);
+    }, () => { fullPiano.open = true; });
 
     const stages = [...document.querySelectorAll('article.stage')];
     const stageLinks = [...document.querySelectorAll('.trail a')];
@@ -3838,506 +3430,10 @@
       printAnswers.forEach((answer) => { answer.open = false; });
     });
 
-    function readScorePitch(written) {
-      return { pitch: written.slice(0, -1), octave: Number(written.at(-1)) };
-    }
-
-    function parseVoice(text) {
-      let ticks = 0;
-      return text.trim().split(/\s+/).map((token) => {
-        const beat = ticks / 12;
-        if (token === '|') return { bar: true, beat };
-        const [note, written, fingers = '', ornament] = token.split('/');
-        const value = written.replace(/[~!]$/, '');
-        const event = { beat, value };
-        if (note === 'S') event.hidden = true;
-        if (note !== 'R' && note !== 'S') {
-          const [first, ...other] = note.split('+').map((pitch, index) => ({
-            ...readScorePitch(pitch), finger: Number(fingers[index]) || undefined
-          }));
-          Object.assign(event, first);
-          if (other.length) event.chord = other;
-          if (written.endsWith('~')) event.tie = true;
-          if (written.endsWith('!')) event.staccato = true;
-          if (ornament) {
-            const [type, auxiliary] = ornament.split(':');
-            event.ornament = { ...readScorePitch(auxiliary), type };
-          }
-        }
-        ticks += duration[value] * 12;
-        return event;
-      });
-    }
-
-    const noteHeads = (note) => note.chord ? [note, ...note.chord] : [note];
-
-    function line(ctx, x1, y1, x2, y2, width = 1) {
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-    }
-
-    function dot(ctx, x, y, size) {
-      ctx.beginPath();
-      ctx.arc(x, y, size, 0, 2 * Math.PI);
-      ctx.fill();
-    }
-
-    const clefPaths = {
-      treble: new Path2D(
-        'M 1 6 C -6 3 -7 -3 -3 -8 C 1 -13 9 -13 13 -7 C 19 2 12 14 2 15 ' +
-        'C -9 16 -19 7 -18 -4 C -17 -15 -5 -23 3 -31 C 8 -36 8 -41 6 -45 ' +
-        'C 3 -44 -1 -38 -1 -32 C -1 -26 1 -15 4 -3 L 10 22 ' +
-        'C 12 30 7 35 1 34 C -4 34 -7 31 -7 27 C -7 23 -2 22 0 25 ' +
-        'C 2 28 0 31 -3 31 C 2 35 10 31 8 23 L 2 -2 ' +
-        'C -1 -15 -4 -25 -4 -32 C -4 -40 0 -48 5 -50 C 10 -48 12 -41 11 -35 ' +
-        'C 10 -26 3 -20 -5 -13 C -12 -7 -15 -2 -14 4 C -13 11 -4 14 3 12 ' +
-        'C 10 10 13 4 10 -1 C 7 -6 1 -6 -2 -2 C -4 1 -3 4 1 6 Z'
-      ),
-      bass: new Path2D(
-        'M -13 0 C -13 -7 -6 -12 2 -11 C 11 -10 15 -4 13 3 ' +
-        'C 11 14 0 22 -11 26 C -2 20 5 11 7 3 C 8 -3 4 -8 -1 -9 ' +
-        'C -5 -10 -10 -7 -11 -3 Z'
-      )
-    };
-
-    const sharpsOnStaff = ['F5', 'C5', 'G5', 'D5', 'A4', 'E5', 'B4'];
-    const flatsOnStaff = ['B4', 'E5', 'A4', 'D5', 'G4', 'C5', 'F4'];
-    const signaturePositions = (count) => (count < 0 ? flatsOnStaff : sharpsOnStaff).slice(0, Math.abs(count));
-
-    function drawStaff(ctx, width, top, clef, meter, keySigns = 0) {
-      const lineGap = 10;
-      for (let i = 0; i < 5; i++) line(ctx, 13, top + i * lineGap, width - 13, top + i * lineGap);
-      ctx.save();
-      ctx.translate(32, top + (clef === 'treble' ? 30 : 10));
-      ctx.fill(clefPaths[clef]);
-      if (clef === 'bass') {
-        dot(ctx, -10, 0, 3.9);
-        dot(ctx, 18, -5, 1.85);
-        dot(ctx, 18, 5, 1.85);
-      }
-      ctx.restore();
-      signaturePositions(keySigns).forEach(([pitch, octave], index) => {
-        const { y } = locationOnStaff({ pitch, octave: Number(octave) - (clef === 'bass' ? 2 : 0) }, top, clef);
-        drawAccidental(ctx, keySigns < 0 ? 'b' : '#', (clef === 'bass' ? 63 : 57) + index * 12, y);
-      });
-      if (meter) {
-        ctx.save();
-        ctx.font = 'bold 26px "Times New Roman", serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'alphabetic';
-        meter.split('/').forEach((number, index) => {
-          const { actualBoundingBoxAscent, actualBoundingBoxDescent, actualBoundingBoxLeft, actualBoundingBoxRight } = ctx.measureText(number);
-          const centerY = top + (index * 2 + 1) * lineGap;
-          const x = 67 + Math.abs(keySigns) * 12 + (actualBoundingBoxLeft - actualBoundingBoxRight) / 2;
-          const y = centerY + (actualBoundingBoxAscent - actualBoundingBoxDescent) / 2;
-          ctx.fillText(number, x, y);
-        });
-        ctx.restore();
-      }
-    }
-
-    function locationOnStaff(note, top, clef) {
-      const step = note.octave * 7 + letters.indexOf(note.pitch[0]) - (clef === 'treble' ? 30 : 18);
-      return { step, y: top + 40 - step * 5 };
-    }
-
-    function drawClefComparison(canvas) {
-      const ctx = canvas.getContext('2d');
-      const notes = ['G3', 'A3', 'B3', 'C4', 'D4', 'E4', 'F4'];
-      const trebleTop = 37;
-      const bassTop = 183;
-      const noteX = (index) => 70 + 51 * index;
-      const middleC = noteX(notes.indexOf('C4'));
-      ctx.save();
-      ctx.scale(2, 2);
-      ctx.fillStyle = '#e3edd8';
-      ctx.fillRect(middleC - 19, 25, 38, 204);
-      ctx.strokeStyle = ctx.fillStyle = '#182820';
-      drawStaff(ctx, canvas.width / 2, trebleTop, 'treble');
-      drawStaff(ctx, canvas.width / 2, bassTop, 'bass');
-      ctx.textBaseline = 'middle';
-      ctx.font = 'bold 17px system-ui, sans-serif';
-      ctx.fillText('Скрипичный ключ', 13, 12);
-      ctx.fillText('Басовый ключ', 13, 154);
-      ctx.textAlign = 'center';
-      notes.forEach(([pitch, octave], index) => {
-        const x = noteX(index);
-        const note = { pitch, octave: Number(octave), value: 'w' };
-        const isMiddleC = x === middleC;
-        ctx.strokeStyle = ctx.fillStyle = isMiddleC ? '#285b47' : '#182820';
-        drawNote(ctx, note, x, trebleTop, 'treble');
-        drawNote(ctx, note, x, bassTop, 'bass');
-        ctx.fillStyle = isMiddleC ? '#285b47' : '#182820';
-        ctx.font = 'bold 18px system-ui, sans-serif';
-        ctx.fillText(pitchName(pitch), x, 120);
-        ctx.font = '16px system-ui, sans-serif';
-        ctx.fillText(pitch + octave, x, 140);
-      });
-      ctx.restore();
-    }
-
-    function drawHead(ctx, x, y, open) {
-      ctx.beginPath();
-      ctx.ellipse(x, y, 6.4, 4.25, -.27, 0, 2 * Math.PI);
-      if (open) {
-        ctx.fillStyle = '#f4f7f1';
-        ctx.fill();
-        ctx.fillStyle = '#182820';
-        ctx.lineWidth = 1.45;
-        ctx.stroke();
-      } else ctx.fill();
-    }
-
-    function drawRest(ctx, x, top, value) {
-      if (value === 'h' || value === 'dh' || value === 'w') {
-        ctx.fillRect(x - 5, top + (value === 'w' ? 10 : 15), 10, 5);
-        if (value === 'dh') dot(ctx, x + 9, top + 17, 1.65);
-        return;
-      }
-      if (value === 'q') {
-        ctx.save();
-        ctx.translate(x, top + 8);
-        ctx.lineWidth = 1.8;
-        ctx.stroke(new Path2D('M -2 0 L 4 9 L -1 15 L 4 23 C -5 19 -5 25 1 29'));
-        ctx.restore();
-      } else {
-        dot(ctx, x - 3, top + 16, 2.5);
-        line(ctx, x - 2, top + 18, x + 4, top + 13, 1.5);
-        line(ctx, x + 4, top + 13, x - 2, top + 32, 1.6);
-        if (value === 's') {
-          dot(ctx, x - 6, top + 24, 2.5);
-          line(ctx, x - 5, top + 26, x + 1, top + 22, 1.5);
-        }
-        if (value === 'de') dot(ctx, x + 10, top + 17, 1.65);
-      }
-    }
-
-    function drawAccidental(ctx, sign, x, y) {
-      ctx.font = '22px "Cambria Math", "Segoe UI Symbol", serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(marks[sign], x, y + 7);
-    }
-
-    const flagPath = new Path2D('M 0 0 C 1 6 11 8 7 18 C 8 10 2 11 0 7 Z');
-    const isSixteenth = (note) => note?.value === 's' || note?.value === 'ts';
-    const mordentPath = new Path2D('M -9 2 L -6 -2 L -3 2 L 0 -2 L 3 2 L 6 -2 L 9 2');
-
-    function drawMordent(ctx, x, y, lower = false) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.lineWidth = 1.7;
-      ctx.stroke(mordentPath);
-      if (lower) line(ctx, 0, -6, 0, 6, 1.2);
-      ctx.restore();
-    }
-
-    function drawNote(ctx, note, x, top, clef, beam, { fingerY, stemUp, restOffset = 0 } = {}) {
-      if (!note.pitch) { drawRest(ctx, x, top + restOffset, note.value); return; }
-      const heads = noteHeads(note).map((head) => ({ ...head, ...locationOnStaff(head, top, clef) }));
-      const bottom = heads[0];
-      const highest = heads.at(-1);
-      const up = beam?.up ?? stemUp ?? (bottom.step + highest.step < 8);
-      const tipY = beam?.y ?? (up ? highest.y - 27 : bottom.y + 27);
-      const { ornament } = note;
-      if (ornament?.type === 'grace') {
-        const { y } = locationOnStaff(ornament, top, clef);
-        ctx.save();
-        ctx.translate(x - 26, y);
-        ctx.scale(.65, .65);
-        drawNote(ctx, { ...ornament, value: 'e' }, 0, top - y, clef);
-        ctx.restore();
-      } else if (ornament) {
-        drawMordent(ctx, x, Math.min(top - 10, highest.y - 12), ornament.type === 'mordent');
-      }
-      const fingers = heads.map((head) => head.finger).filter(Boolean);
-      if (fingers.length) {
-        ctx.save();
-        ctx.fillStyle = '#285b47';
-        ctx.font = 'bold 14px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(fingers.join('–'), x, fingerY ?? Math.max(12, Math.min(top - 7, highest.y - 10)));
-        ctx.restore();
-      }
-      for (let ledger = -2; ledger >= bottom.step; ledger -= 2) {
-        line(ctx, x - 10, top + 40 - ledger * 5, x + 10, top + 40 - ledger * 5);
-      }
-      for (let ledger = 10; ledger <= highest.step; ledger += 2) {
-        line(ctx, x - 10, top + 40 - ledger * 5, x + 10, top + 40 - ledger * 5);
-      }
-      let lastAccidentalY = Infinity;
-      heads.forEach(({ pitch, sign = pitch.slice(1), y, step }) => {
-        if (sign) {
-          drawAccidental(ctx, sign, x - (lastAccidentalY - y < 19 ? 26 : 15), y);
-          lastAccidentalY = y;
-        }
-        drawHead(ctx, x, y, ['h', 'dh', 'w'].includes(note.value));
-        if (note.value.startsWith('d')) dot(ctx, x + 12, y - (step % 2 === 0 ? 5 : 0), 1.65);
-      });
-      if (note.staccato) {
-        const head = up ? bottom : highest;
-        const gap = head.step % 2 === 0 ? 15 : 10;
-        dot(ctx, x, head.y + (up ? gap : -gap), 1.8);
-      }
-      if (note.value === 'w') return;
-      const stemX = x + (up ? 5.7 : -5.7);
-      line(ctx, stemX, up ? bottom.y : highest.y, stemX, tipY, 1.5);
-      if (['e', 'de', 's', 'te', 'ts'].includes(note.value) && !beam) {
-        ctx.save();
-        ctx.translate(stemX, tipY);
-        ctx.scale(1, up ? 1 : -1);
-        ctx.fill(flagPath);
-        if (isSixteenth(note)) {
-          ctx.translate(0, 7);
-          ctx.fill(flagPath);
-        }
-        ctx.restore();
-      }
-    }
-
-    function drawNotationSymbol(canvas) {
-      const ctx = canvas.getContext('2d');
-      const { notationSymbol: symbol } = canvas.dataset;
-      ctx.strokeStyle = ctx.fillStyle = '#182820';
-      if (symbol === 'treble' || symbol === 'bass') {
-        ctx.scale(.53, .53);
-        drawStaff(ctx, canvas.width / .53, 21, symbol);
-      } else if (symbol.startsWith('rest-')) {
-        const value = symbol.slice(5);
-        if (value === 'w' || value === 'h') {
-          line(ctx, 2, 13, 26, 13);
-          line(ctx, 2, 23, 26, 23);
-          drawRest(ctx, 14, 3, value);
-        } else {
-          drawRest(ctx, 14, -2, value);
-        }
-      } else if (symbol === 'mordent' || symbol === 'arpeggio') {
-        ctx.lineWidth = 1.7;
-        ctx.stroke(new Path2D(symbol === 'mordent'
-          ? 'M 2 20 L 6 15 L 10 20 L 14 15 L 18 20 L 22 15 L 26 18'
-          : 'M 14 4 Q 19 7 14 10 T 14 16 T 14 22 T 14 28 T 14 34'));
-      } else if (symbol === 'grace') {
-        ctx.translate(5, 6);
-        ctx.scale(.7, .7);
-        drawNote(ctx, { pitch: 'G', octave: 4, value: 'e' }, 10, 0, 'treble');
-        line(ctx, 9, 17, 24, 8, 1.7);
-      } else {
-        drawNote(ctx, { pitch: 'G', octave: 4, value: symbol }, 10, -1, 'treble');
-      }
-    }
-
-    function tiedHeads(note, next) {
-      if (!note?.tie || !next?.pitch) return [];
-      return noteHeads(note).filter((head) => noteHeads(next).some((other) =>
-        head.pitch === other.pitch && head.octave === other.octave));
-    }
-
-    function drawVoice(ctx, notes, top, clef, meter, atX, { barBottom, continues, ...noteStyle } = {}) {
-      const subdivision = ['3/8', '6/8', '9/8', '12/8'].includes(meter) ? 1.5 : 1;
-      const beams = new Map();
-      function beamGroup(group) {
-        if (group.length < 2) return;
-        const positions = group.flatMap(noteHeads).map((note) => locationOnStaff(note, top, clef).y);
-        const up = noteStyle.stemUp ?? (positions.reduce((sum, y) => sum + y, 0) / positions.length > top + 20);
-        const y = up ? Math.min(...positions) - 26 : Math.max(...positions) + 26;
-        const offset = up ? 5.7 : -5.7;
-        const first = atX(group[0].beat) + offset;
-        const last = atX(group.at(-1).beat) + offset;
-        line(ctx, first, y, last, y, 3.5);
-        group.forEach((note, index) => {
-          if (!isSixteenth(note)) return;
-          const previous = group[index - 1];
-          const next = group[index + 1];
-          const x = atX(note.beat) + offset;
-          const secondaryY = y + (up ? 6 : -6);
-          if (isSixteenth(next)) line(ctx, x, secondaryY, atX(next.beat) + offset, secondaryY, 3.5);
-          else if (!isSixteenth(previous)) line(ctx, x, secondaryY, x + (next ? 8 : -8), secondaryY, 3.5);
-        });
-        group.forEach((note) => beams.set(note, { up, y }));
-        if (group[0].value === 'te' || group[0].value === 'ts') {
-          ctx.save();
-          ctx.font = 'bold 13px "Times New Roman", serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          const labelY = up ? y - 9 : Math.max(y + 10, top + 49);
-          ctx.fillText('3', (first + last) / 2, labelY);
-          ctx.restore();
-        }
-      }
-      let measureStart = 0;
-      let group = [];
-      const beamSpan = (note) => note.value === 'ts' ? .5 : subdivision;
-      const beatGroup = (note) => Math.floor((note.beat - measureStart) / beamSpan(note));
-      for (const note of notes) {
-        const beamable = note.pitch && !note.hidden && ['e', 'de', 's', 'te', 'ts'].includes(note.value);
-        if (!beamable || (group.length && (beamSpan(group[0]) !== beamSpan(note) || beatGroup(group[0]) !== beatGroup(note)))) {
-          beamGroup(group);
-          group = [];
-        }
-        if (note.bar) measureStart = note.beat;
-        if (beamable) group.push(note);
-      }
-      beamGroup(group);
-
-      notes.forEach((note, index) => {
-        if (note.hidden) return;
-        if (!note.bar) {
-          drawNote(ctx, note, atX(note.beat), top, clef, beams.get(note), noteStyle);
-          const next = notes[index + (notes[index + 1]?.bar ? 2 : 1)];
-          const held = tiedHeads(note, next);
-          if (held.length) {
-            const position = locationOnStaff(note, top, clef);
-            const tieAbove = noteStyle.stemUp ?? !(beams.get(note)?.up ?? position.step < 4);
-            const direction = tieAbove ? -1 : 1;
-            const left = atX(note.beat) + 5;
-            const right = atX(next.beat) - 5;
-            ctx.lineWidth = 1.4;
-            for (const head of held) {
-              const y = locationOnStaff(head, top, clef).y + direction * 6;
-              ctx.beginPath();
-              ctx.moveTo(left, y);
-              ctx.quadraticCurveTo((left + right) / 2, y + direction * 12, right, y);
-              ctx.stroke();
-            }
-          }
-          return;
-        }
-        if (barBottom === undefined) return;
-        const final = index === notes.length - 1;
-        const x = atX(note.beat) - (final ? 13 : 20);
-        line(ctx, x, top, x, barBottom);
-        if (final && !continues) line(ctx, x + 4, top, x + 4, barBottom, 2.7);
-      });
-    }
-
-    function drawScore(canvas, upper, meter, lower, clef = 'treble') {
-      const ctx = canvas.getContext('2d');
-      const { width, height } = canvas;
-      ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = ctx.fillStyle = '#182820';
-      const { bassClef = 'bass', bassInner, scoreInner } = canvas.dataset;
-      const continues = canvas.hasAttribute('data-continues');
-      const unbarred = canvas.hasAttribute('data-unbarred');
-      const annotated = (lower || continues) && upper.some((note) => note.finger);
-      const highestStep = Math.max(0, ...upper.filter((note) => note.pitch)
-        .flatMap(noteHeads).map((head) => locationOnStaff(head, 0, clef).step));
-      const top = annotated ? Math.max(37 + (clef === 'bass' ? 10 : 0), highestStep * 5 - 12) : 23;
-      const end = upper.at(-1).beat;
-      const keySigns = canvas.hasAttribute('data-key-signs') ? Number(canvas.dataset.keySigns) : null;
-      const bassTop = top + (bassInner || scoreInner ? 110 : 78);
-      const bottom = (lower ? bassTop : top) + 40;
-      const start = (meter ? 101 : 78) + Math.abs(keySigns) * 12;
-      const bars = unbarred ? [] : upper.slice(0, -1).filter((note) => note.bar);
-      const spacing = end ? (width - start - 13 - 22 * bars.length) / end : 0;
-      const atX = (beat) => end ? start + spacing * beat + 22 * bars.filter((bar) => bar.beat <= beat).length : width * .53;
-      drawStaff(ctx, width, top, clef, meter, keySigns);
-      if (lower) {
-        drawStaff(ctx, width, bassTop, bassClef, meter, keySigns);
-        line(ctx, 13, top, 13, bottom, 1.8);
-        ctx.save();
-        ctx.translate(0, top);
-        ctx.scale(1, (bottom - top) / 118);
-        ctx.lineWidth = 1.9;
-        ctx.stroke(new Path2D('M 11 0 C -1 19 12 49 3 59 C 12 69 -1 99 11 118'));
-        ctx.restore();
-        const fingerY = height - 7;
-        drawVoice(ctx, scoreAccidentals(lower, keySigns), bassTop, bassClef, meter, atX, { fingerY, stemUp: bassInner ? false : undefined });
-        if (bassInner) {
-          drawVoice(ctx, scoreAccidentals(parseVoice(bassInner), keySigns), bassTop, bassClef, meter, atX, { fingerY, stemUp: true, restOffset: -28 });
-        }
-      }
-      if (scoreInner) {
-        drawVoice(ctx, scoreAccidentals(parseVoice(scoreInner), keySigns), top, clef, meter, atX, { stemUp: false });
-      }
-      drawVoice(ctx, scoreAccidentals(upper, keySigns), top, clef, meter, atX, {
-        barBottom: unbarred ? undefined : bottom, continues, fingerY: annotated ? 15 : undefined,
-        stemUp: scoreInner ? true : undefined, restOffset: scoreInner ? -16 : 0
-      });
-    }
-
-    function scoreAccidentals(notes, keySigns) {
-      if (keySigns === null) return notes;
-      const keyLetters = signaturePositions(keySigns).map(([pitch]) => pitch);
-      const keySign = keySigns < 0 ? 'b' : '#';
-      const local = new Map();
-      const withSign = (note) => {
-        const letter = note.pitch[0];
-        const position = letter + note.octave;
-        const actual = note.pitch.slice(1).replace('n', '');
-        const expected = local.get(position) ?? (keyLetters.includes(letter) ? keySign : '');
-        local.set(position, actual);
-        return { ...note, sign: actual === expected ? '' : actual || 'n' };
-      };
-      return notes.map((note) => {
-        if (note.bar) local.clear();
-        if (!note.pitch) return note;
-        const grace = note.ornament?.type === 'grace' ? withSign(note.ornament) : null;
-        const head = withSign(note);
-        if (grace) head.ornament = grace;
-        if (note.chord) head.chord = note.chord.map(withSign);
-        return head;
-      });
-    }
-
-    function playVoice(notes, time, beatLength, out, volume = .15) {
-      const events = notes.filter((note) => !note.bar);
-      for (let index = 0; index < events.length; index++) {
-        const note = events[index];
-        if (!note.pitch) continue;
-        const carried = tiedHeads(events[index - 1], note);
-        const attack = time + note.beat * beatLength;
-        const heads = noteHeads(note);
-        heads.forEach((head) => {
-          const matches = (other) => other.pitch === head.pitch && other.octave === head.octave;
-          if (carried.some(matches)) return;
-          let ending = index;
-          let length = 0;
-          while (tiedHeads(events[ending], events[ending + 1]).some(matches)) {
-            length += duration[events[ending].value];
-            ending++;
-          }
-          const release = events[ending].staccato ? .43 : .86;
-          length = (length + duration[events[ending].value] * release) * beatLength;
-          let start = attack;
-          const { ornament } = note;
-          if (ornament && head === note) {
-            const auxiliary = midiOf(ornament.pitch, ornament.octave);
-            const quick = Math.min(beatLength / 8, length / 3, .075);
-            if (ornament.type === 'grace') {
-              tone(auxiliary, attack - quick, quick, out, volume * .72);
-            } else {
-              tone(midiOf(head.pitch, head.octave), attack, quick, out, volume);
-              tone(auxiliary, attack + quick, quick, out, volume * .8);
-              start += quick * 2;
-            }
-          }
-          tone(midiOf(head.pitch, head.octave), start, length - (start - attack), out, volume / Math.sqrt(heads.length));
-        });
-      }
-    }
-
-    function playScaleNotes(notes, time, out, spacing) {
-      notes.forEach((note, index) => tone(note.midi, time + index * spacing, spacing * .9, out));
-    }
-
-    function practicePulse(meter) {
-      const [numerator, denominator] = meter.split('/').map(Number);
-      const perPulse = denominator === 8 && numerator % 3 === 0 ? 3 : 1;
-      return { count: numerator / perPulse, quarters: 4 * perPulse / denominator };
-    }
-
     const practiceTempo = byId('piano-tempo');
     const metronomeButton = byId('piano-metronome');
     const countIn = byId('piano-count-in');
     const practicePulseLength = () => 60 / Number(practiceTempo.value);
-
-    function clickPulses(time, spacing, pulses, beatsPerBar, out) {
-      for (let index = 0; index < pulses; index++) {
-        click(time + index * spacing, index % beatsPerBar === 0, out);
-      }
-    }
 
     metronomeButton.addEventListener('click', () => {
       const { count } = practicePulse(byId('piano-metronome-meter').value);
@@ -4348,24 +3444,7 @@
       });
     });
 
-    // Bass note followed by a close right-hand voicing, low to high.
-    const songVoicings = {
-      C: 'C3 C4 E4 G4', G: 'G2 B3 D4 G4', Am: 'A2 A3 C4 E4', F: 'F2 C4 F4 A4',
-      C7: 'C3 E4 G4 Bb4', Cmaj7: 'C3 B3 E4 G4', D: 'D3 D4 F#4 A4',
-      E: 'E3 B3 E4 G#4', B: 'B2 B3 D#4 F#4', 'F♯m': 'F#2 C#4 F#4 A4',
-      Em7: 'E3 D4 G4 B4', A7: 'A2 C#4 E4 G4', Dm: 'D3 D4 F4 A4',
-      'Dm/C': 'C3 D4 F4 A4', A: 'A2 C#4 E4 A4', 'E/G♯': 'G#2 B3 E4 G#4',
-      Dm7: 'D3 C4 F4 A4', 'B♭': 'Bb2 D4 F4 Bb4', Fsus2: 'F2 C4 F4 G4',
-      G7: 'G2 B3 D4 F4', E7: 'E3 B3 D4 G#4', 'Dm/A': 'A2 D4 F4 A4',
-      'F/C': 'C3 C4 F4 A4', 'G♯dim7': 'G#2 B3 D4 F4',
-      Em: 'E3 B3 E4 G4', Fm: 'F2 C4 F4 Ab4', 'C/G': 'G2 C4 E4 G4',
-      'F/A': 'A2 C4 F4 A4', 'G/B': 'B2 B3 D4 G4',
-      Cm: 'C3 C4 Eb4 G4', 'B♭7': 'Bb2 D4 F4 Ab4', 'E♭': 'Eb3 Bb3 Eb4 G4',
-      D7: 'D3 C4 F#4 A4', B7: 'B2 A3 D#4 F#4', Gm: 'G2 Bb3 D4 G4',
-      F7: 'F2 C4 Eb4 A4', 'C/E': 'E3 C4 E4 G4', 'C♯m': 'C#3 C#4 E4 G#4',
-      Bm: 'B2 B3 D4 F#4'
-    };
-
+    document.addEventListener('previewend', clearSongHighlights);
     function clearSongHighlights() {
       document.querySelectorAll('.song-chart .playing, .song-keys .playing').forEach(el => el.classList.remove('playing'));
       document.querySelector('.song-line.current')?.classList.remove('current');
@@ -4376,7 +3455,14 @@
     function setupSong(article) {
       const chart = article.querySelector('.song-chart');
       const score = songScores[article.id.slice(5)];
+      const meter = article.dataset.meter || '4/4';
+      const compound = meter === '6/8';
+      const waltz = meter === '3/4';
       const sections = new Map();
+      if (article.dataset.refrain) {
+        sections.set(0, 'Куплет');
+        sections.set(Number(article.dataset.refrain) - 1, 'Припев');
+      }
       if (score) {
         const credit = article.querySelector('h3 + p');
         if (credit && !credit.querySelector('a')) credit.classList.add('song-credit');
@@ -4412,7 +3498,13 @@
         source.textContent = 'Материал для сверки · ' + source.hostname;
         exercise.before(source);
       }
-      const bars = chart.textContent.split(' | ').map(bar => bar.split(' '));
+      const plan = songPlan(article);
+      const bars = plan.chords;
+      const meters = new Set(plan.bars.map(b => b.meter));
+      const speeds = [...new Set(plan.bars.map(b => b.bpm))];
+      const tempo = factor => speeds.map(bpm => Math.round(bpm * factor)).join(' → ');
+      const offbeat = meters.size > 1 || meter === '2/4' ? 'На слабые доли' :
+        waltz ? 'Вальс · на два и три' : 'На два и четыре';
       chart.replaceChildren();
       const positions = bars.map((bar, i) => bar.map((name, j) => {
         const symbol = document.createElement('span');
@@ -4425,10 +3517,11 @@
         <div class="song-keys"></div>
         <div class="controls">
           <label>Как играть<select>
-            ${article.dataset.tune ? '<option value="duet">Мелодия и бас</option><option value="solo">Мелодия</option>' : ''}
+            ${article.dataset.tune ? '<option value="duet">Мелодия и бас</option><option value="solo">Мелодия</option><option value="bass">Только бас</option>' : ''}
+            ${plan.piano ? '<option value="piano">Фортепиано по нотам · обе руки</option>' : ''}
             <option value="hold">Держать аккорд</option>
             <option value="pulse">На каждую долю</option>
-            <option value="offbeat">На два и четыре</option>
+            <option value="offbeat">${offbeat}</option>
             <option value="broken">Перебор восьмыми</option>
           </select></label>
           <button type="button" class="button primary">Послушать</button>
@@ -4447,19 +3540,23 @@
       const defaultOption = select.selectedOptions[0];
       defaultOption.defaultSelected = true;
       const instructions = {
-        duet: 'Правая играет мелодию, левая берёт бас при каждой смене по схеме.',
+        duet: 'Правая играет мелодию, левая ведёт бас по нижнему стану.',
+        piano: article.dataset.pianoHint,
         solo: 'Играй только мелодию правой рукой. Левая отдыхает.',
+        bass: 'Слушай бас левой руки и играй мелодию правой по верхнему стану.',
         hold: 'Левой возьми бас, правой одновременно три ноты. Держи до следующего обозначения.',
         pulse: 'Левой держи бас, правой повторяй аккорд на каждую долю.',
-        offbeat: 'Левой возьми бас на «раз» и при смене аккорда. Правой коротко сыграй на «два» и «четыре».',
+        offbeat: offbeat === 'На слабые доли' ? 'Левой играй бас, правой вступай на слабых долях.' : waltz ? 'Левой возьми бас на «раз», правой коротко сыграй на «два» и «три».' :
+          'Левой возьми бас на «раз» и при смене аккорда. Правой коротко сыграй на «два» и «четыре».',
         broken: 'Левой держи бас. Правой играй восьмые снизу вверх и обратно к средней ноте.'
       };
       const kind = mode => ['duet', 'solo'].includes(mode) ? 'Мелодия' : 'Сопровождение без мелодии';
       panel.querySelector('.song-default').textContent =
-        `По умолчанию — «${defaultOption.text}», ${article.dataset.bpm} уд/мин. ${kind(initial)}. ${instructions[initial]}`;
+        `По умолчанию — «${defaultOption.text}», ${tempo(1)} уд/мин. ${compound ? 'Один удар — три восьмые. ' : ''}${kind(initial)}. ${instructions[initial]}`;
       defaultOption.text += ' (по умолчанию)';
       const chords = new Map();
       for (const name of new Set(bars.flat())) {
+        if (name === '—') continue;
         const [bass, ...right] = songVoicings[name].split(' ');
         const label = note => pitchName(readScorePitch(note).pitch);
         const midi = note => noteMidi(readScorePitch(note));
@@ -4468,7 +3565,7 @@
         key.className = 'button';
         key.innerHTML = `<strong>${name}</strong><small>Левая · ${label(bass)}</small><small>Правая · ${right.map(label).join('–')}</small>`;
         keys.append(key);
-        const chord = { key, bass: midi(bass), right: right.map(midi), upper: right.join('+'), lower: bass };
+        const chord = { key, bass: midi(bass), right: right.map(midi) };
         chords.set(name, chord);
         key.addEventListener('click', () => withSound((time, out) => {
           tone(chord.bass, time, 1.4, out, .1);
@@ -4491,63 +3588,54 @@
         });
         panel.querySelector('.controls').append(print);
       }
-      const staff = pattern => parseVoice(bars.map(bar => bar.map(name =>
-        pattern(chords.get(name), 4 / bar.length)
-      ).join(' ') + ' |').join(' '));
-      const bass = staff(({ lower }, beats) => lower + (beats === 4 ? '/w' : '/h'));
       const rows = [];
       let upper, lower;
       function showArrangement() {
         buttons.forEach(stopPreview);
         const mode = select.value;
-        const melody = mode === 'duet' || mode === 'solo';
-        upper = melody ? parseVoice(article.dataset.tune) : staff(({ upper }, beats) => {
-          if (mode === 'hold') return upper + (beats === 4 ? '/w' : '/h');
-          if (mode === 'pulse') return Array(beats).fill(upper + '/q').join(' ');
-          if (mode === 'offbeat') return Array(beats / 2).fill('R/q ' + upper + '/q!').join(' ');
-          const notes = upper.split('+');
-          return Array.from({ length: beats * 2 }, (_, i) => notes[[0, 1, 2, 1][i % 4]] + '/e').join(' ');
-        });
-        lower = mode === 'solo' ? null : bass;
+        const melody = ['duet', 'solo', 'bass'].includes(mode);
+        if (melody || mode === 'piano') {
+          upper = melody ? plan.tune : plan.piano;
+          lower = mode === 'solo' ? null : plan.bass;
+        } else {
+          upper = plan.accompaniment(mode);
+          lower = plan.roots;
+        }
         drawSongLines();
       }
       function drawSongLines() {
         const mode = select.value;
         const barsPerLine = phoneMusic.matches ? 1 : narrowMusic.matches ? 2 : 4;
         lines.replaceChildren();
-        for (let first = 0; first < bars.length;) {
+        for (const {first, end, meter, label} of plan.ranges(barsPerLine, sections)) {
           if (sections.has(first)) {
             const title = document.createElement('h4');
             title.textContent = sections.get(first);
             lines.append(title);
           }
-          let end = first + 1;
-          while (end < bars.length && end - first < barsPerLine && !sections.has(end)) end++;
-          // The closing barline belongs to this system, the next attack to the next one.
-          const system = notes => notes.filter(({ beat, bar }) => bar
-            ? beat > first * 4 && beat <= end * 4
-            : beat >= first * 4 && beat < end * 4
-          ).map(note => ({ ...note, beat: note.beat - first * 4 }));
+          const system = notes => plan.system(notes, first, end);
           const row = document.createElement('div');
           row.className = 'score-wide song-line';
           row.tabIndex = 0;
           const heading = document.createElement('strong');
-          const label = end === first + 1 ? 'Такт ' + end : 'Такты ' + (first + 1) + '–' + end;
-          heading.textContent = label + ' · ' +
+          const change = plan.bars[first];
+          heading.textContent = label + ' · ' + (meters.size > 1 ? meter + ' · ' : '') +
+            (speeds.length > 1 ? change.bpm + ' уд/мин · ' : '') +
             bars.slice(first, end).map(bar => bar.join(' ')).join(' | ');
           const canvas = document.createElement('canvas');
           canvas.dataset.keySigns = article.dataset.keySigns;
+          if (article.querySelector('.song-edition')) canvas.dataset.song = '1';
           canvas.toggleAttribute('data-continues', end < bars.length);
           canvas.setAttribute('aria-hidden', 'true');
-          canvas.height = lower ? (mode === 'duet' && !score ? 195 : 170) : 110;
+          canvas.height = lower ? (['duet', 'bass'].includes(mode) && !score ? 195 : 170) : 110;
+          if (plan.lowBass && lower === plan.bass) canvas.height = 215;
           const top = system(upper);
           const dense = top.some(n => n.value === 's' || n.value === 'de');
           canvas.width = 140 + (end - first) * (dense ? 310 : mode === 'broken' ? 236 : 178);
           row.append(heading, canvas);
           lines.append(row);
-          drawScore(canvas, top, '4/4', lower && system(lower));
+          drawScore(canvas, top, meter, lower && system(lower));
           for (let i = first; i < end; i++) rows[i] = row;
-          first = end;
         }
         panel.querySelector('figcaption').textContent = mode === initial
           ? 'Верхний стан — правая рука, нижний — левая.'
@@ -4558,23 +3646,22 @@
       phoneMusic.addEventListener('change', drawSongLines);
       showArrangement();
       buttons.forEach((button, index) => {
-        const bpm = Math.round(article.dataset.bpm * (index ? .75 : 1));
-        button.textContent += ' · ' + bpm + ' уд/мин';
+        const speed = index ? .75 : 1;
+        button.textContent += ' · ' + tempo(speed) + ' уд/мин';
         button.addEventListener('click', () => {
-          const beat = 60 / bpm;
-          togglePreview(button, bars.length * 4 * beat, (start, out) => {
-            playVoice(upper, start, beat, out);
-            if (lower) playVoice(lower, start, beat, out, .11);
+          const seconds = beat => plan.seconds(beat) / speed;
+          togglePreview(button, plan.time / speed, (start, out) => {
+            if (select.value !== 'bass') playVoice(upper, start, seconds, out);
+            if (lower) playVoice(lower, start, seconds, out, .11);
             bars.forEach((bar, i) => bar.forEach((name, j) => {
-              const { key } = chords.get(name);
-              const beats = 4 / bar.length;
-              const time = start + (4 * i + beats * j) * beat;
+              const { beat, length } = plan.bars[i];
+              const time = start + seconds(beat + length * j / bar.length);
               setTimeout(() => {
                 if (exampleOutput !== out) return;
                 clearSongHighlights();
                 positions[i][j].classList.add('playing');
                 rows[i].classList.add('current');
-                key.classList.add('playing');
+                chords.get(name)?.key.classList.add('playing');
               }, (time - audio.currentTime) * 1000);
             }));
           });
@@ -4709,43 +3796,6 @@
     byId('clef').addEventListener('change', nextReadingNote);
     nextReadingNote();
 
-    const majorKeys = 'Cb Gb Db Ab Eb Bb F C G D A E B F# C#'.split(' ');
-    const minorKeys = 'Ab Eb Bb F C G D A E B F# C# G# D# A#'.split(' ');
-    const commonTonics = 'C C# D Eb E F F# G Ab A Bb B'.split(' ');
-    const romanDegrees = 'I II III IV V VI VII VIII IX X XI XII'.split(' ');
-    const scaleGroups = [
-      ['Мажор и минор', {
-        major: { name: 'Мажор · ионийский', intervals: [0, 2, 4, 5, 7, 9, 11], signature: 'major' },
-        minor: { name: 'Натуральный минор · эолийский', intervals: [0, 2, 3, 5, 7, 8, 10], signature: 'minor' },
-        harmonic: { name: 'Гармонический минор', intervals: [0, 2, 3, 5, 7, 8, 11], signature: 'minor' },
-        melodic: { name: 'Мелодический минор', intervals: [0, 2, 3, 5, 7, 9, 11], signature: 'minor', down: 'minor' },
-        jazzMinor: { name: 'Джазовый мелодический минор', intervals: [0, 2, 3, 5, 7, 9, 11], signature: 'minor' },
-        harmonicMajor: { name: 'Гармонический мажор', intervals: [0, 2, 4, 5, 7, 8, 11], signature: 'major' }
-      }],
-      ['Лады', {
-        dorian: { name: 'Дорийский', intervals: [0, 2, 3, 5, 7, 9, 10], signature: 'major', relative: 1 },
-        phrygian: { name: 'Фригийский', intervals: [0, 1, 3, 5, 7, 8, 10], signature: 'major', relative: 2 },
-        lydian: { name: 'Лидийский', intervals: [0, 2, 4, 6, 7, 9, 11], signature: 'major', relative: 3 },
-        mixolydian: { name: 'Миксолидийский', intervals: [0, 2, 4, 5, 7, 9, 10], signature: 'major', relative: 4 },
-        locrian: { name: 'Локрийский', intervals: [0, 1, 3, 5, 6, 8, 10], signature: 'major', relative: 6 },
-        phrygianDominant: { name: 'Фригийский доминантовый', intervals: [0, 1, 4, 5, 7, 8, 10], signature: 'minor', relative: 4 }
-      }],
-      ['Пентатоника и блюз', {
-        pentMajor: { name: 'Мажорная пентатоника', intervals: [0, 2, 4, 7, 9], letters: [0, 1, 2, 4, 5], signature: 'major' },
-        pentMinor: { name: 'Минорная пентатоника', intervals: [0, 3, 5, 7, 10], letters: [0, 2, 3, 4, 6], signature: 'minor' },
-        bluesMajor: { name: 'Мажорная блюзовая', intervals: [0, 2, 3, 4, 7, 9], letters: [0, 1, 2, 2, 4, 5], signature: 'major' },
-        bluesMinor: { name: 'Минорная блюзовая', intervals: [0, 3, 5, 6, 7, 10], letters: [0, 2, 3, 3, 4, 6], signature: 'minor' }
-      }],
-      ['Симметричные гаммы', {
-        chromatic: { name: 'Хроматическая', intervals: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] },
-        wholeTone: { name: 'Целотоновая', intervals: [0, 2, 4, 6, 8, 10] },
-        diminishedHalf: { name: 'Октатоническая · полутон–тон', intervals: [0, 1, 3, 4, 6, 7, 9, 10], letters: [0, 1, 2, 2, 3, 4, 5, 6] },
-        diminishedWhole: { name: 'Октатоническая · тон–полутон', intervals: [0, 2, 3, 5, 6, 8, 9, 11], letters: [0, 1, 2, 3, 3, 4, 5, 6] }
-      }]
-    ];
-    const scales = Object.assign({}, ...scaleGroups.map(([, group]) => group));
-    const descendingChromatic = 'C Db D Eb E F Gb G Ab A Bb B'.split(' ');
-
     function drawScaleScore(canvas, notes, keySigns, skipped = 0) {
       const ctx = canvas.getContext('2d');
       const { width, height } = canvas;
@@ -4770,52 +3820,6 @@
         drawNote(ctx, { ...note, value: 'w', sign: accidental }, firstNote + index * spacing, top, clef);
       });
     }
-
-    function spellScaleNote(letter, midi) {
-      const natural = letters[letter % 7];
-      const octave = 4 + Math.floor(letter / 7);
-      const delta = midi - midiOf(natural, octave);
-      return { pitch: natural + (delta < 0 ? 'b' : '#').repeat(Math.abs(delta)), octave, midi };
-    }
-
-    function keysInMode(mode) {
-      const { signature, relative = 0 } = scales[mode];
-      if (!signature) return commonTonics;
-      const parents = signature === 'minor' ? minorKeys : majorKeys;
-      const interval = scales[signature].intervals[relative];
-      return parents.map((pitch) => spellScaleNote(letters.indexOf(pitch[0]) + relative, midiOf(pitch, 4) + interval).pitch);
-    }
-
-    function buildScale(root, mode, degree = 0) {
-      const rootMidi = midiOf(root, 4);
-      const rootLetter = letters.indexOf(root[0]);
-      const build = (type, downward = false) => scales[type].intervals.map((interval, index) => {
-        const midi = rootMidi + interval;
-        if (type === 'chromatic' && index) {
-          const pitch = (downward ? descendingChromatic : keyboard)[midi % 12];
-          return { pitch, octave: Math.floor(midi / 12) - 1, midi };
-        }
-        return spellScaleNote(rootLetter + (scales[type].letters?.[index] ?? index), midi);
-      });
-      const up = build(mode);
-      const down = build(scales[mode].down || mode, true);
-      const shift = up[degree].midi >= 72 ? 1 : 0;
-      function rotate(notes) {
-        return Array.from({ length: notes.length + 1 }, (_, index) => {
-          const position = degree + index;
-          const note = notes[position % notes.length];
-          const octaveOffset = Math.floor(position / notes.length) - shift;
-          return { ...note, octave: note.octave + octaveOffset, midi: note.midi + 12 * octaveOffset };
-        });
-      }
-      return {
-        ascending: rotate(up),
-        descending: rotate(down).reverse(),
-        keySigns: scales[mode].signature ? keysInMode(mode).indexOf(root) - 7 : 0
-      };
-    }
-
-    const descentStart = (up, down) => Number(up.at(-1).midi === down[0].midi);
 
     let scaleNotes;
     const scalePreview = byId('play-scale');
@@ -4875,28 +3879,6 @@
       togglePreview(scalePreview, notes.length * .32, (time, out) => playScaleNotes(notes, time, out, .32));
     });
 
-    const practicePieces = {
-      answer: [
-        'C4/q D4/q E4/q G4/q | E4/h D4/h |',
-        'E4/q F4/q G4/q E4/q | D4/h R/h |',
-        'C4/q E4/q G4/q E4/q | F4/h E4/h |',
-        'D4/q E4/q D4/q B3/q | C4/w |'
-      ],
-      joy: [
-        'E4/q E4/q F4/q G4/q | G4/q F4/q E4/q D4/q |',
-        'C4/q C4/q D4/q E4/q | E4/dq D4/e D4/h |',
-        'E4/q E4/q F4/q G4/q | G4/q F4/q E4/q D4/q |',
-        'C4/q C4/q D4/q E4/q | D4/dq C4/e C4/h |'
-      ],
-      blues: [
-        'C4/q Eb4/e F4/e Gb4/q G4/q | Bb4/q G4/q F4/h |',
-        'C4/q Eb4/e F4/e G4/q Bb4/q | G4/h Eb4/q R/q |',
-        'F4/q G4/q Bb4/q C5/q | Bb4/dq G4/e F4/h |',
-        'C4/q Eb4/q G4/q Bb4/q | C5/h Bb4/q R/q |',
-        'G4/q Bb4/q C5/q D5/q | C5/q Bb4/q F4/h |',
-        'C5/q Bb4/e G4/e Gb4/q F4/q | Eb4/q C4/q G4/h |'
-      ]
-    };
     const pieceFingers = {
       answer: ['123532', '34532', '135343', '23212'],
       joy: ['33455432', '1123322', '33455432', '1123211'],
@@ -4982,7 +3964,7 @@
     const listenPractice = byId('listen-practice');
 
     const noteMidi = (note) => note.midi ?? midiOf(note.pitch, note.octave);
-    document.querySelectorAll('#songs article, #kids-songs article').forEach(setupSong);
+    document.querySelectorAll('#songs article, #kids-songs article, #new-year-songs article').forEach(setupSong);
     window.addEventListener('afterprint', () => {
       document.body.classList.remove('print-song');
       document.querySelectorAll('.print-section').forEach(el => el.classList.remove('print-section'));
@@ -5059,6 +4041,10 @@
           return { notes, name: 'Такты ' + (index * 2 + 1) + '–' + (index * 2 + 2) };
         });
       }
+      const selection = scale ? {
+        scale: byId('practice-mode').value, root: byId('practice-tonic').value, degree: byId('practice-degree').value
+      } : { piece: byId('practice-piece').value };
+      byId('timed-practice').href = 'training.html?' + new URLSearchParams(selection) + '#trainer';
       practiceNotes = [];
       for (const row of practiceRows) {
         row.start = practiceNotes.length;
@@ -5356,6 +4342,13 @@
       });
     });
     updateDictation();
+    for (const article of document.querySelectorAll(':is(#repertoire,#arrangements,#songs,#kids-songs,#new-year-songs) article.tool[id]')) {
+      const link=document.createElement('a');
+      link.className='button study-link';
+      link.href='training.html?study='+encodeURIComponent(article.id)+'#trainer';
+      link.textContent=article.id.startsWith('song-') ? 'Разучить песню с проверкой' : 'Разучить фрагмент с проверкой';
+      article.querySelector('h3').after(link);
+    }
     document.body.classList.add('ready');
     if (location.hash === '#full-piano') requestAnimationFrame(openFullPianoLink);
   </script>

@@ -608,5 +608,10 @@ play.addEventListener('click', () => {
 });
 window.addEventListener('pagehide', stopPlayback);
 
+const studioTempo = Number(new URLSearchParams(location.search).get('lofi'));
+if (studioTempo >= 40 && studioTempo <= 160) {
+  genre = genres.find(item => item.name === 'Lo-fi hip-hop');
+  drafts.set(genre, { bpm: studioTempo, swing: genre.swing, bars: originalBars(genre) });
+}
 selectGenre(genre);
 workspace.hidden = false;

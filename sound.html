@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Физика звука · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="sound.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a>
+        <a href="school.html">Школа игры</a>
+        <a href="training.html">Тренажёры</a>
+        <a href="studio.html">Студия</a>
+        <a href="sound.html">Физика</a>
+        <a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Физика звука</h1>
+      <p>Загляни под крышку рояля, собери тембр из синусоид, сравни два способа настройки и поэкспериментируй со сведением.</p>
+      <nav class="actions" aria-label="На странице"><a href="#action">Механика</a> <a href="#wave">Тембр</a> <a href="#beats">Биения</a> <a href="#tuning">Строй</a> <a href="#effects">Сведение</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="action">
+      <p class="kicker">Опыт 1 · Струны и резонанс</p>
+      <h2>Путь от клавиши до струны</h2>
+      <svg viewBox="0 0 640 225" role="img" aria-label="Упрощённая схема рояля. Клавиша поворачивается на опоре, толкатель подбрасывает молоточек под струну. Демпфер поднимается.">
+        <rect width="640" height="225" rx="12" fill="#e7eee3"/>
+        <g fill="#285b47" font-size="17">
+          <text x="34" y="146">Клавиша</text><text x="152" y="52">Струна</text>
+          <text x="214" y="122">Молоточек</text><text x="468" y="26">Демпфер</text>
+          <text x="314" y="212">Толкатель</text>
+        </g>
+        <path d="M183 190L199 172L215 190Z" fill="#285b47"/>
+        <path id="lever" d="M30 158H374V172H30Z" fill="#fffdf3" stroke="#285b47" stroke-width="2"/>
+        <path d="M135 62H586" stroke="#b37c3a" stroke-width="3"/>
+        <path d="M440 163L488 118H506V163Z" fill="#658372"/>
+        <g id="hammer"><path d="M488 118L359 114" stroke="#aa7344" stroke-width="9"/><rect x="333" y="85" width="38" height="37" rx="14" fill="#285b47"/></g>
+        <path id="push" d="M353 157L364 121" stroke="#936735" stroke-width="9"/>
+        <path id="damper" d="M488 61H540L533 43H495Z" fill="#24342e"/>
+      </svg>
+      <div class="controls"><button class="button primary" id="action-play">Показать по шагам</button><output id="phase" role="status">Клавиша свободна. Демпфер касается струны.</output></div>
+      <p>На схеме движения замедлены. Механика освобождает молоточек перед ударом. После отскока струна продолжает колебаться, передавая энергию через подставку деке. Дека колеблет воздух, и мы слышим звук. У самых высоких струн демпферов обычно нет.</p>
+      <p class="exercise"><b>Найди резонанс.</b> На акустическом инструменте очень медленно и беззвучно опусти до первой октавы и держи. Другой рукой коротко и отчётливо сыграй до на октаву ниже. Услышь отклик верхней струны и отпусти её. Для сравнения повтори с зажатым до-диезом. Резонанс возникает, когда возбуждение попадает вблизи собственной частоты колебаний.</p>
+    </section>
+    <section class="tool" id="wave">
+      <p class="kicker">Опыт 2 · Конструктор тембра</p>
+      <h2>Что скрыто в одном звуке</h2>
+      <p>Частота показывает число циклов колебания за секунду. Один цикл в секунду — один герц. Для совместной игры музыкантам нужна общая точка отсчёта. Стандарт ISO 16 задаёт ля первой октавы 440 Гц. Это договорённость. При удвоении частоты получается октава, поскольку за период нижнего звука верхний совершает два цикла.</p>
+      <div class="controls">
+        <label>Высота<select id="freq"></select></label>
+        <button class="button" id="sine">Чистый тон</button><button class="button" id="rich">С обертонами</button>
+        <button class="button primary" id="wave-play">Слушать 5 секунд</button>
+      </div>
+      <div class="columns">
+        <div id="mix"></div>
+        <div class="strip">
+          <p>Осциллограмма · 10 мс</p>
+          <canvas id="scope" width="750" height="240" aria-label="Сумма волн за 10 миллисекунд"></canvas>
+          <p>Спектрограмма · последние 5 секунд</p>
+          <canvas id="spectrum" width="750" height="300" aria-label="Частота по вертикали, время вправо, яркость соответствует сигналу"></canvas>
+          <p class="caption">Внизу 0 Гц, вверху 6000 Гц. Запусти звук и двигай ползунки.</p>
+        </div>
+      </div>
+      <p>Первая гармоника — основной тон. У остальных частоты кратны ему. Вторая гармоника — первый обертон. Их относительные уровни влияют на тембр. Здесь модель идеальной струны. У живого инструмента важны также начало звука и разная скорость затухания обертонов.</p>
+      <p class="exercise">Оставь только первую и вторую гармоники. Плавно убери первую. Как изменилась слышимая высота? Сравни результат с чистым тоном октавой выше.</p>
+    </section>
+    <section class="tool" id="beats">
+      <p class="kicker">Опыт 3 · Интерференция</p>
+      <h2>Почему пульсирует громкость</h2>
+      <p>Две близкие частоты то усиливают, то ослабляют друг друга. Количество биений за секунду равно модулю разности частот. Поставь 2 Гц, посчитай усиления за четыре секунды, затем попробуй 0 Гц.</p>
+      <div class="controls"><label>Расстройка, Гц<input type="range" min="0" max="12" value="2" step=".5" id="delta"></label><output id="beat-info"></output><button class="button primary" id="beat-play">Слушать 4 секунды</button></div>
+      <canvas class="strip" id="envelope" width="900" height="135" aria-label="Огибающая биений за две секунды"></canvas>
+      <p class="caption">Огибающая за 2 секунды. Чем шире полоса, тем сильнее звучит пара.</p>
+      <details><summary>Проверить наблюдение</summary><p>440 и 442 Гц дают два биения в секунду и восемь за четыре секунды. При равных частотах громкость постоянна.</p></details>
+    </section>
+    <section class="tool" id="tuning">
+      <p class="kicker">Опыт 4 · Интервалы</p>
+      <h2>Чистый и равномерно темперированный строй</h2>
+      <p>В натуральном строе для выбранной тональности используют простые отношения частот. В чистой квинте за два колебания нижней ноты верхняя совершает три. В равномерной темперации октава делится на 12 одинаковых по отношению частот шагов. Каждый полутон умножает частоту на 2<sup>1/12</sup>. Так сохраняется размер интервала при переносе в любую тональность.</p>
+      <div class="controls">
+        <label>Интервал от ля малой октавы<select id="interval"><option>Большая терция</option><option>Малая терция</option><option>Квинта</option><option>Октава</option></select></label>
+        <button class="button primary" id="just">Натуральный строй</button>
+        <button class="button" id="equal">Темперация</button>
+      </div>
+      <p id="ratios" class="exercise"></p>
+      <p>В чистой большой терции пятая гармоника нижней ноты совпадает с четвёртой верхней. При небольшой расстройке они дают биения. Близкие компоненты сложного звука могут создавать ощущение шероховатости. Музыкальное напряжение зависит также от регистра, гармонии и ожидания следующего аккорда.</p>
+      <a href="index.html#step-4">Интервалы и слух</a> · <a href="studio.html">Собрать аккорд</a>
+    </section>
+    <section class="tool" id="effects">
+      <p class="kicker">Опыт 5 · Слушаем обработку</p>
+      <h2>Лаборатория сведения</h2>
+      <p>Сравни две версии одной фразы. Изменяй по одной настройке. Для панорамы используй наушники. Начни с небольшой громкости.</p>
+      <div id="mix-faders" class="columns"></div>
+      <div class="controls">
+        <button id="dry" class="button">Без обработки</button>
+        <button id="wet" class="button primary">С обработкой</button>
+        <button id="flat" class="button">Сбросить</button>
+      </div>
+      <div class="intonation"><span>Сжатие</span><meter id="reduction" value="0" min="0" max="36" aria-label="Подавление пиков в децибелах"></meter><output id="db">0 дБ</output></div>
+      <canvas class="strip" id="eq-curve" width="840" height="135" aria-label="Амплитудная характеристика эквалайзера, от 80 до 8000 герц"></canvas>
+      <p class="caption">Эквалайзер усиливает или ослабляет область вокруг выбранной частоты. Опусти порог компрессора, чтобы уменьшить разницу между акцентами и тихими нотами. Сатурация меняет тембр. Задержка повторяет звук, реверберация оставляет затухающий след.</p>
+      <h3>Узнай частоту на слух</h3>
+      <p>В каждой записи усилена одна область шума. Сравни с исходным звучанием и выбери центр подъёма.</p>
+      <div class="controls"><button id="base-noise" class="button">Исходный шум</button><button id="quiz-noise" class="button">С подъёмом</button><button id="next-noise" class="button">Новый пример</button></div>
+      <div class="controls" id="frequencies"></div>
+      <output id="noise-answer" role="status"></output>
+    </section>
+    <p class="caption">Источники · <a href="https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism003.html">Механика рояля, Yamaha</a> · <a href="https://www.iso.org/standard/3601.html">ISO 16</a> · <a href="https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance">Резонанс и биения, OpenStax</a> · <a href="https://www.phys.unsw.edu.au/jw/tartini-temperament.html">Строй, UNSW</a>.</p>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

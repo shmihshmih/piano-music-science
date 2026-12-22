@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моё занятие · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="session.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a>
+        <a href="school.html">Школа игры</a>
+        <a href="training.html">Тренажёры</a>
+        <a href="studio.html">Студия</a>
+        <a href="sound.html">Физика</a>
+        <a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Моё занятие</h1>
+      <p>Сколько времени есть сегодня? Выбери уровень, пройди план и оставь себе одну конкретную задачу на следующий раз.</p>
+      <nav class="actions" aria-label="На странице"><a href="#plan">План на сегодня</a> <a href="#skills">Карта навыков</a> <a href="#diary">Дневник</a> <a href="#library">Мой репертуар</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="plan">
+      <p class="kicker">01 · За инструментом</p>
+      <h2>План на сегодня</h2>
+      <div class="controls">
+        <label>Время<select id="minutes"><option value="15">15 минут</option><option value="30" selected>30 минут</option><option value="45">45 минут</option><option value="60">60 минут</option></select></label>
+        <label>Уровень<select id="experience"><option>Первые шаги</option><option>Играю двумя руками</option><option>Разбираю сложные пьесы</option></select></label>
+        <button class="button" id="restart">Снять отметки плана</button>
+      </div>
+      <p>Открывай задания в соседней вкладке. Возвращайся сюда, чтобы отметить выполненное. Можно заменить предложенную пьесу своей.</p>
+      <div id="tasks"></div>
+      <div id="suggestion"></div>
+      <output id="completed" class="feedback" role="status"></output>
+      <p class="caption">Отметки относятся к выбранному плану и сегодняшней дате. Между блоками сделай паузу.</p>
+    </section>
+    <section class="tool" id="skills">
+      <p class="kicker">Прогресс и повторение</p>
+      <h2>Карта навыков</h2>
+      <p>Измерения появляются после сохранения результата из тренажёра в дневник. Полоса показывает среднее за последние пять попыток с этим навыком. Сравнивай результаты при похожей сложности.</p>
+      <div id="skill-map"></div>
+      <div id="tempo-history" hidden>
+        <h3>Темп и точность</h3>
+        <div class="controls"><label class="wide-field">Пьеса или упражнение<select id="trace-work"></select></label></div>
+        <div id="tempo-trace"></div>
+        <p class="caption">До восьми последних записей. Длина полосы показывает темп относительно максимума в этой выборке. Рядом указана точность нот или ритмического рисунка, если она измерялась.</p>
+      </div>
+      <details>
+        <summary>Входная проверка и контроль недели</summary>
+        <p id="check-result"></p>
+        <button id="use-level" class="button" hidden>Выбрать предложенный уровень</button>
+        <p>Выбери первый уровень и 60 ударов в минуту. Один раз пройди <a href="training.html#reading">чтение под метроном</a>, <a href="training.html#rhythm">ритм</a>, <a href="training.html#both">две руки под метроном</a> и <a href="training.html#ear">подбор по слуху</a>. Сохрани каждую попытку. Через неделю повтори проверку на новых заданиях с теми же настройками.</p>
+      </details>
+      <h3>Что повторить</h3>
+      <p class="caption">После первого занятия вернись к пьесе через день. При точности от 85% во всех измеренных навыках следующий интервал вырастет до 3, 7, 14 и 30 дней. Если возникли трудности, повтори завтра.</p>
+      <div id="revisions"></div>
+      <h3>Цель на месяц</h3>
+      <form class="controls" id="goal-form">
+        <label class="wide-field">Что хочу сыграть<input id="aim" type="text" maxlength="160" placeholder="Например, менуэт наизусть"></label>
+        <label>Минут за месяц<input id="target" type="number" min="1" max="20000" value="300" required></label>
+        <button class="button" type="submit">Сохранить цель</button>
+      </form>
+      <output id="goal-progress" role="status"></output>
+    </section>
+    <section class="tool" id="diary">
+      <p class="kicker">02 · Личная запись</p>
+      <h2>Дневник занятий</h2>
+      <form id="entry">
+        <p class="exercise" id="measurement" hidden></p>
+        <div class="controls">
+          <label>Пьеса или упражнение<input id="work" type="text" list="works" maxlength="120" placeholder="Например, Менуэт" required></label>
+          <datalist id="works"></datalist>
+          <label>Время, мин<input id="spent" type="number" min="1" max="600" required value="30"></label>
+          <label>Темп, BPM<input type="number" id="achieved" min="15" max="300"></label>
+          <label>Состояние<select id="state"><option>Разбираю</option><option>Играю целиком</option><option>Выучено</option></select></label>
+        </div>
+        <label>Что получилось и с чего начать в следующий раз
+          <textarea id="notes" rows="3" maxlength="1500" placeholder="Такты 2–3 получились три раза подряд. Завтра начну с третьего такта без подсказки."></textarea>
+        </label>
+        <div class="controls"><button type="submit" class="button primary">Добавить запись</button><button type="button" class="button" id="export">Скачать дневник</button></div>
+        <output id="save-status" class="feedback" role="status"></output>
+      </form>
+      <p class="caption">Записи хранятся в этом браузере на этом устройстве. Скачай текстовую копию перед очисткой данных.</p>
+      <div id="history"></div>
+    </section>
+    <section class="tool" id="library">
+      <p class="kicker">03 · От первых тактов до исполнения</p>
+      <h2>Мой репертуар</h2>
+      <p>Для каждой пьесы показаны последнее состояние и последний записанный темп. Используй то же название в следующей записи, чтобы обновить их.</p>
+      <div id="collection"></div>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

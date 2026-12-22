@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Слушаем композиторов · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="study-scores.js"></script>
+  <script defer src="analysis.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a><a href="training.html">Тренажёры</a><a href="listening.html">Слух</a>
+        <a href="ensemble.html">Ансамбль</a><a href="analysis.html">Разбор</a><a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Слушаем композиторов</h1>
+      <p>У каждой пьесы есть своя задача для слуха. Выключай голоса, следи за выделенным фрагментом, затем проверь наблюдение за инструментом.</p>
+      <nav class="actions" aria-label="На странице"><a href="#layers">Слои партитуры</a> <a href="#memory">Игра наизусть</a> <a href="#projects">Творческие задания</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="layers">
+      <p class="kicker">01 · Ноты крупным планом</p>
+      <h2>Слои партитуры</h2>
+      <div class="controls">
+        <label class="wide-field">Фрагмент<select id="piece"></select></label>
+        <label>Темп, ♩/мин<input id="speed" type="number" min="35" max="140" value="60"></label>
+      </div>
+      <p class="exercise" id="listen-for"></p>
+      <div class="controls">
+        <label class="check"><input id="upper" type="checkbox" checked>Верхний стан</label>
+        <label class="check"><input id="lower" type="checkbox" checked>Нижний стан</label>
+        <label class="check"><input id="inside" type="checkbox" checked>Средний голос</label>
+        <label class="check"><input id="rhythm" type="checkbox">Только ритм</label>
+        <label class="check"><input id="paint" type="checkbox" checked>Выделить детали</label>
+      </div>
+      <div class="score score-wide" id="excerpt" tabindex="0"><div><canvas id="layer-score" width="950" height="255" role="img"></canvas><i id="cursor" hidden></i></div></div>
+      <div class="controls">
+        <button class="button primary" id="play">Слушать</button>
+        <a id="open-study" class="button">Сыграть с проверкой</a>
+        <a id="original">К разбору в книге</a>
+      </div>
+      <details id="explain"><summary>Сверить наблюдение</summary><p id="answer"></p></details>
+    </section>
+    <section class="tool" id="memory">
+      <p class="kicker">02 · Игра наизусть</p>
+      <h2>Как вспомнить музыку с середины</h2>
+      <p>Возьми четыре такта менуэта Петцольда. До первого прослушивания попробуй вспомнить бас. После каждого шага закрой ноты и проверь себя.</p>
+      <div class="columns">
+        <div><h3>Слух</h3><p>Спой ре–соль–ля–си–до. Представь продолжение в тишине, затем допой вслух. Проверь высоту первой ноты второго такта.</p></div>
+        <div><h3>Зрительная память</h3><p>Нарисуй линию мелодии. Вспомни, в каком такте появляется знак украшения. Найди глазами начало второго подъёма.</p></div>
+        <div><h3>Движение</h3><p>Без звука поставь обе руки на первые ноты третьего такта. Представь движение к четвёртому. Проверь каждую руку по отдельности.</p></div>
+        <div><h3>Строение фразы</h3><p>Назови бас первых долей. Найди различия между тактами 1 и 3. Сравни, с какой высоты звучат одинаковые ритмические фигуры.</p></div>
+      </div>
+      <details><summary>Четыре опоры менуэта</summary><p>В басу соль–си–до–си. Верх начинается с ре, ре, ми и соль второй октавы. В третьем такте появляется мордент на до. В тренировочной версии сначала сыграй основную линию без украшения.</p></details>
+      <p class="exercise">Репетиция выступления. Намеренно оставь одну долю пустой, продолжай считать и вступи на следующую. Затем сыграй без остановок и прослушай запись. Завтра начни с третьего такта.</p>
+      <a class="button" href="training.html?study=petzold-minuet&amp;view=blind&amp;from=2&amp;to=3#trainer">Проверить такты 3–4 наизусть</a>
+    </section>
+    <section class="tool" id="projects">
+      <p class="kicker">03 · От анализа к сочинению</p>
+      <h2>Семь творческих заданий</h2>
+      <ol>
+        <li>Запиши левую руку своей версии прелюдии. Добавь к ней <a href="beats.html?lofi=74">бит Lo-fi</a>. Найди место, где бас и бочка мешают друг другу.</li>
+        <li>Перенеси ритм вальса в четыре доли. Оставь четвёртую пустой, затем заполни её ответом ударных.</li>
+        <li>Сочини музыку дождливого вечера. В <a href="ensemble.html#color">лаборатории гармонии</a> сравни два регистра и запиши, какой звук дал ощущение пространства.</li>
+        <li>Выбери три ноты и придумай три разных ритма. Заверши каждую фразу паузой.</li>
+        <li>Сыграй восемь тактов над двумя аккордами. В пятом такте смени плотность баса.</li>
+        <li>Экспортируй своё соло в WAV. Раздели запись на четыре фразы и переставь их на пэдах <a href="studio.html#sample">SP-404MKII</a>.</li>
+        <li>Возьми одну тему и сыграй её в пяти <a href="studio.html#styles">стилях</a>. Придумай признак, по которому слушатель узнает каждый вариант.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

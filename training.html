@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игра с проверкой · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="scales.js"></script>
+  <script defer src="harmony.js"></script>
+  <script defer src="song-scores.js"></script>
+  <script defer src="song-plan.js"></script>
+  <script defer src="study-scores.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="takes.js"></script>
+  <script defer src="training.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a>
+        <a href="school.html">Школа игры</a>
+        <a href="training.html">Тренажёры</a>
+        <a href="studio.html">Студия</a>
+        <a href="sound.html">Физика</a>
+        <a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Игра с проверкой</h1>
+      <p>Выбери задачу. Для первого прохода подойдёт экранная клавиатура. На MIDI можно измерить время нажатия, длительность и скорость атаки.</p>
+      <nav class="actions" aria-label="На странице"><a href="#study">Разучить пьесу</a> <a href="#trainer">Упражнения</a> <a href="#input">Клавиатура</a> <a href="#report">Результат</a> <a href="#takes">Записи</a> <a href="#poly">Полиритмия</a> <a href="listening.html">Слух и пение</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="trainer">
+      <p class="kicker">01 · За клавиатурой</p>
+      <h2>Разбор и игра в темпе</h2>
+      <div class="controls">
+        <label>Навык<select id="mode">
+          <option value="reading">Чтение с листа</option>
+          <option value="study">Разучивание пьесы</option>
+          <option value="rhythm">Ритм и длительности</option>
+          <option value="both">Две руки</option>
+          <option value="speed">Аккорды на скорость</option>
+          <option value="memory">Музыкальная память</option>
+          <option value="velocity">Динамика</option>
+          <option value="ear">Подбор по слуху</option>
+          <option value="pulse">Внутренний пульс</option>
+          <option value="balance">Баланс рук</option>
+          <option value="pedal">Смена педали</option>
+          <option value="echo">Ритмическое эхо</option>
+        </select></label>
+        <label>Сложность<select id="level"><option>1 · Начало</option><option>2 · Уверенно</option><option>3 · Вызов</option></select></label>
+        <label id="bars-label" hidden>Фрагмент<select id="lines"></select></label>
+        <label id="pace-label">Режим<select id="pace"><option value="free">В своём темпе</option><option value="timed">Под метроном</option></select></label>
+        <label>Темп, ♩/мин<input type="number" id="tempo" min="40" max="140" value="60"></label>
+        <button class="button" id="new">Новое задание</button>
+      </div>
+      <details id="study-panel" open hidden>
+        <summary id="study-title">Выбор пьесы и тактов</summary>
+        <div class="controls">
+          <label>Подборка<select id="shelf"></select></label>
+          <label class="wide-field">Произведение<select id="work-select"></select></label>
+          <label>Партия<select id="player"></select></label>
+          <a id="lesson-back">К разбору ↗</a>
+        </div>
+        <div class="controls">
+          <label>Начало<select id="from-bar"></select></label>
+          <label>Конец<select id="to-bar"></select></label>
+          <button class="button" id="whole">Весь пример</button>
+          <button class="button" id="random-bar">Случайный такт</button>
+          <label>Играть<select id="hands"><option value="both">Обеими руками</option><option value="right">Правой</option><option value="left">Левой</option></select></label>
+          <label>Задача<select id="view"><option value="score">По нотам</option><option value="fade">Исчезающие ноты</option><option value="blind">Наизусть</option><option value="clap">Только ритм</option></select></label>
+        </div>
+        <div class="controls">
+          <label>Перенос<select id="shift"><option value="0">Исходная высота</option><option value="5">На кварту вверх</option><option value="-5">На кварту вниз</option></select></label>
+          <label class="check" hidden><input type="checkbox" id="transpose-test">Читать оригинал, играть с переносом</label>
+          <label class="check"><input type="checkbox" id="partner" checked>Слышать вторую партию под метроном</label>
+          <label class="check"><input type="checkbox" id="loop">Три прохода с отсчётом</label>
+          <button class="button" id="isolate">Послушать выбранную партию</button>
+        </div>
+        <p id="study-detail" class="caption"></p>
+      </details>
+      <p id="guide" class="exercise"></p>
+      <div class="score" id="example" tabindex="0"></div>
+      <div class="chips" id="targets"></div>
+      <div class="controls">
+        <button class="button" id="listen">Слушать пример</button>
+        <button class="button primary" id="start">Начать</button>
+        <button class="button" id="finish" disabled>Закончить</button>
+        <button class="button" id="answer" hidden>Открыть ноты</button>
+      </div>
+      <output id="message" class="feedback" aria-live="polite"></output>
+      <div class="strip" id="input">
+        <p>Клавиатуру можно прокручивать. На компьютере нижний ряд Z–M играет до–си малой октавы, ряд A–J — первой, K — до второй.</p>
+        <div class="key-scroll"><div class="keys" id="trainer-keys"></div></div>
+        <div class="controls">
+          <button class="button" id="tap" hidden>Простучать долю</button>
+          <button class="button" id="pedal-key" hidden>Педаль</button>
+          <label id="force-label" hidden>Атака экранной клавиши<input type="range" min="1" max="127" id="force" value="64"></label>
+          <output id="last-key">Нажми клавишу</output>
+        </div>
+      </div>
+      <div class="controls midi-controls">
+        <button class="button" id="midi-connect">Подключить MIDI</button>
+        <label class="check"><input type="checkbox" id="midi-sound" checked>Звук MIDI на странице</label>
+        <span id="midi-status" role="status">Подключи инструмент по USB и разреши доступ в браузере.</span>
+      </div>
+      <details>
+        <summary>Как проходит проверка</summary>
+        <p>В свободном темпе следующая группа открывается после всех её нот. На экране можно набрать созвучие по звукам. В режиме с метрономом после четырёх щелчков играй до конца, даже если ошибся. Во всех размерах темп задан в четвертях. В репертуаре такты отсчитываются от начала примера. Украшения при разборе опускаются, лиги продлевают звук. Для стаккато цель — примерно половина длительности.</p>
+        <p>В темпе допускается отклонение до 15% четверти, но не больше 120 мс. Длительность сравнивается с записью с допуском 30%. Измеряется время удержания клавиши до отпускания, без педали. Для длинных нот удерживай кнопку мыши или палец. Задержка аудиоустройства может давать постоянное смещение.</p>
+        <p>Точность нот — доля найденных звуков среди всех ожидаемых и лишних нажатий. Для ритма и длительности считаются верные ноты среди всех ожидаемых. Показатель «Руки вместе» учитывает общие вступления с разбросом до 80 мс. В подборках сложность оценивается по самому короткому звуку в примере.</p>
+        <p>Скорость MIDI-атаки зависит от механики и настроек твоего инструмента. Здесь тихо соответствует 1–45, умеренно 46–85, громко 86–127. Без MIDI можно задать значение ползунком для опыта.</p>
+      </details>
+      <div id="report">
+        <h3>Результат попытки</h3>
+        <p id="summary" role="status">Здесь появятся твои результаты.</p>
+        <div id="review"></div>
+        <div id="coach"></div>
+        <div class="controls" id="take-actions" hidden>
+          <button class="button" id="replay">Моя игра</button>
+          <button class="button" id="save-take">Сохранить исполнение</button>
+          <button class="button" id="download-take">Скачать MIDI</button>
+        </div>
+        <output id="take-status" role="status"></output>
+      </div>
+      <a id="diary-link" href="session.html#diary">Записать в дневник</a> · <a href="index.html#playground">Гаммы и пьесы</a>
+    </section>
+    <section class="tool" id="takes">
+      <p class="kicker">Сравнение исполнений</p>
+      <h2>Мои записи</h2>
+      <p>Сохраняются нажатия с MIDI, экрана или клавиатуры компьютера. Сравни два прохода, слушая сначала пульс, затем баланс. Здесь остаются последние 20 сохранённых попыток в этом браузере.</p>
+      <div id="take-list"></div>
+    </section>
+    <section class="tool" id="poly">
+      <p class="kicker">02 · Координация</p>
+      <h2>Полиритмия</h2>
+      <p>Каждая строка делит одну долю по-своему. Столбцы показывают равные шаги. Начни с одного голоса, затем подключи второй. Играй по кругу на двух клавишах или хлопай по коленям.</p>
+      <div class="controls">
+        <label>Правая к левой<select id="ratio"><option>3 против 2</option><option>2 против 3</option><option>4 против 3</option><option>3 против 4</option></select></label>
+        <label>Долей в минуту<input type="number" id="poly-tempo" min="20" max="100" value="36"></label>
+        <label class="check"><input type="checkbox" id="right" checked>Правая</label>
+        <label class="check"><input type="checkbox" id="left" checked>Левая</label>
+        <button class="button primary" id="poly-play">Слушать 8 долей</button>
+      </div>
+      <div id="poly-grid" role="img"></div>
+      <p class="caption" id="poly-hint"></p>
+      <p>Пройди упражнение по нотам в <a href="school.html?skill=9#technique">школе техники</a>. Найди совпадения рук в <a href="index.html#debussy-arabesque">«Арабеске» Дебюсси</a> и <a href="index.html#chopin-fantaisie-impromptu">«Фантазии-экспромте» Шопена</a>.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

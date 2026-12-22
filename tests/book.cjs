@@ -1,0 +1,437 @@
+'use strict';
+
+// Optional browser checks. Run with Node.js, Playwright and local Chrome.
+const { chromium } = require('playwright');
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFile } = require('node:fs/promises');
+const { pathToFileURL } = require('node:url');
+const path = require('node:path');
+const root = pathToFileURL(path.resolve(__dirname, '..') + path.sep);
+
+test('Клавир · локальный учебник', async t => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const open = file => page.goto(new URL(file, root).href);
+  const click = id => page.locator('#' + id).click();
+  const select = (id, value) => page.selectOption('#' + id, String(value));
+  page.setDefaultTimeout(5000);
+
+  await t.test('Оглавление, якоря, поиск и ширина страниц', async () => {
+    await open('index.html');
+    const urls = await page.evaluate(() => bookCatalog.map(([url]) => url));
+    for (const file of new Set([...urls.map(url => url.split('#')[0]),'scores.html'])) {
+      await open(file);
+      const anchors = urls.filter(url => url.startsWith(file+'#')).map(url => url.split('#')[1]);
+      const missing = await page.evaluate(ids => ids.filter(id =>
+        !document.getElementById(id) && ![...document.querySelectorAll('#mode option')].some(o => o.value===id)
+      ), anchors);
+      assert.deepEqual(missing, [], file);
+      for (const width of [375,1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth), file);
+      }
+    }
+    await page.locator('.masthead .book-open').click();
+    await page.fill('#book-query', 'первые шаги в джазе');
+    await page.locator('.book-list a').first().click();
+    await page.waitForSelector('#jazz:visible');
+  });
+
+  await t.test('Упражнения и стили имеют полные такты', async () => {
+    await open('school.html');
+    const drills = await page.evaluate(() => skills.flatMap(([, ,...levels]) =>
+      levels.map(([,up,low]) => [up,low].map(voice => parseVoice(voice+' |').at(-1).beat))));
+    assert.equal(drills.length, 20);
+    assert.ok(drills.flat().every(beats => beats===4));
+    await open('studio.html');
+    const lengths = await page.evaluate(() => styles.map(([, ,up,low]) => [up,low].map(
+      voice => parseVoice(voice).filter(note => note.bar).map(note => note.beat))));
+    assert.equal(lengths.length,12);
+    for (const hands of lengths) assert.deepEqual(hands, [[4,8],[4,8]]);
+  });
+
+  await t.test('Новогодние песни · размер, аппликатура, партии и проигрывание', async () => {
+    await open('index.html#new-year-songs');
+    const songs = page.locator('#new-year-songs article');
+    assert.equal(await songs.count(),8);
+    const issues = await page.evaluate(() => {
+      const bad = [];
+      // Expected lengths are in quarters, including each written pickup and partial bar.
+      const fill = (n, v) => Array(n).fill(v);
+      const expected = {
+        'little-tree': [2, 'A4', fill(12,2), ['2/4']],
+        'fir-tree': [-1, 'C4', [.5,...fill(7,2),1.5], ['2/4']],
+        'forest-scent': [-1, 'C4', [...fill(8,3),1.5,3], ['6/8','3/8','6/8']],
+        winter: [1, 'B3', [...fill(12,3),...fill(4,4)], ['3/4','4/4']],
+        jingle: [-4, 'Eb4', fill(32,2), ['2/4']],
+        deck: [-1, 'C5', fill(16,4), ['4/4']],
+        wish: [1, 'D4', [1,...fill(7,3),2,1,...fill(7,3),2], ['3/4']],
+        auld: [-1, 'C4', [.5,...fill(7,2),1.5,.5,...fill(8,2)], ['2/4']]
+      };
+      const originalDraw = window.drawScore;
+      try {
+        for (const article of document.querySelectorAll('#new-year-songs article')) {
+          const id = article.id.slice(5);
+          const [key, start, lengths, meters] = expected[id];
+          const plan = songPlan(article);
+          const melody = plan.tune;
+          const source = article.querySelector('.song-source');
+          if (Number(article.dataset.keySigns)!==key || melody[0].pitch+melody[0].octave!==start ||
+              melody.some(n => n.pitch && !(n.finger>=1 && n.finger<=5)) ||
+              !source?.href.startsWith('https://') || plan.bars.length!==lengths.length) bad.push(id);
+          if (['little-tree','fir-tree'].includes(id) && (!plan.piano?.some(n=>n.chord) ||
+              !article.querySelector('option[value="piano"]'))) bad.push(id+' piano');
+          if (id==='forest-scent' && Math.abs(plan.time-19)>1e-6) bad.push('6/8 pulse');
+          if (id==='winter' && (Math.abs(plan.seconds(36)-36*60/76)>1e-6 ||
+              Math.abs(plan.time-plan.seconds(36)-16*60/124)>1e-6 ||
+              !plan.system(melody,12,16)[0].tieIn || !plan.system(melody,8,12).at(-2).tieOut)) bad.push('winter transition');
+          if (id==='jingle' && melody.find(n=>n.beat===32 && n.pitch)?.pitch!=='C') bad.push('1857 chorus');
+          const select = article.querySelector('select');
+          for (const option of select.options) {
+            let first = 0;
+            const changes = [];
+            window.drawScore = (canvas,top,time,lower) => {
+              if (changes.at(-1)!==time) changes.push(time);
+              if (Boolean(lower)!==(select.value!=='solo')) bad.push(id+' hands');
+              const ends = top.filter(n=>n.bar);
+              if (!ends.length || time!==plan.bars[first]?.meter) bad.push(id+' meter');
+              for (const voice of [top,lower].filter(Boolean)) {
+                const bars = voice.filter(n=>n.bar);
+                if (bars.length!==ends.length || bars.some((n,i)=>n.beat-(bars[i-1]?.beat||0)!==lengths[first+i]))
+                  bad.push(id+' '+select.value);
+              }
+              first += ends.length;
+              originalDraw(canvas,top,time,lower);
+            };
+            select.value=option.value;
+            select.dispatchEvent(new Event('change'));
+            if (first!==lengths.length || changes.join()!==meters.join()) bad.push(id+' systems');
+          }
+        }
+      } finally { window.drawScore=originalDraw; }
+      return bad;
+    });
+    assert.deepEqual(issues,[]);
+    const attacks = await page.evaluate(() => {
+      const plan = songPlan(document.querySelector('#song-winter'));
+      const originalTone = window.tone;
+      const events = [];
+      try {
+        window.tone = (midi,start,length) => events.push({midi,start,length});
+        playVoice(plan.tune,0,plan.seconds,null);
+      } finally { window.tone = originalTone; }
+      return events.filter(event=>event.midi===76);
+    });
+    // The E crossing the 3/4 to 4/4 boundary sounds once, at the preceding tempo.
+    assert.equal(attacks.length,2);
+    assert.ok(Math.abs(attacks[0].start - 35.5*60/76)<1e-6);
+    assert.ok(Math.abs(attacks[0].length - (.5*60/76 + .43*60/124))<1e-6);
+    for (const [file,pages] of [['new-year-piano',11],['auld-lang-syne-1849',3],['pierpont-1857',4]]) {
+      const pdf = await readFile(new URL('assets/'+file+'.pdf',root));
+      assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length,pages);
+    }
+    await page.selectOption('#song-wish select','bass');
+    const slow = page.locator('#song-wish .controls button').nth(1);
+    await slow.click();
+    await page.waitForSelector('#song-wish .song-line.current');
+    await slow.click();
+    assert.equal(await page.locator('#song-wish .current').count(),0);
+    await page.setViewportSize({width:375,height:800});
+    await page.waitForFunction(()=>document.querySelectorAll('#song-wish .song-line').length===16);
+    await page.setViewportSize({width:1280,height:800});
+  });
+
+  await t.test('Обращения сохраняют состав и выбранный бас', async () => {
+    await open('studio.html');
+    const issues = await page.evaluate(() => {
+      const bad = [];
+      for (const root of roots) chordTypes.forEach(([, , ,steps],kind) => {
+        const pitches = steps.map(step => (midiOf(root,4)+step)%12);
+        steps.forEach((_,i) => {
+          const chord = buildChord(root,kind,i);
+          const written = [chord.lower,...chord.upper].map(n => midiNumber(readScorePitch(n)));
+          if (written.join()!==chord.keys.join() || written[0]%12!==pitches[i] ||
+              written.map(n => n%12).sort().join()!==[...pitches].sort().join()) bad.push(chord.symbol);
+        });
+      });
+      return bad;
+    });
+    assert.deepEqual(issues, []);
+    await select('root','G');
+    await select('kind',8);
+    await select('inversion',1);
+    assert.match(await page.textContent('#symbol'), /^G7\/B/);
+  });
+
+  await t.test('Редактор восстанавливает черновик и отдаёт звучащий WAV', async () => {
+    await open('studio.html');
+    await click('variation');
+    await click('save-song');
+    await page.reload();
+    await click('load-song');
+    assert.ok(await page.isChecked('#variation'));
+    const next = page.waitForEvent('download');
+    await click('wav');
+    const wave = await readFile(await (await next).path());
+    assert.equal(wave.toString('ascii',0,4),'RIFF');
+    assert.equal(wave.readUInt32LE(24),48000);
+    assert.equal(wave.readUInt16LE(34),16);
+    assert.equal(wave.length,44+2*Math.round(48000*8*240/74));
+    assert.ok(wave.subarray(44).some(b => b!==0));
+  });
+
+  await t.test('Перенос гаммы и пьесы сохраняет все ноты', async () => {
+    for (const kind of ['scale','piece']) {
+      await open('index.html');
+      await select('practice-kind',kind);
+      if (kind==='piece') await select('practice-piece','joy');
+      else {
+        await select('practice-mode','melodic');
+        await select('practice-tonic','C#');
+        await select('practice-degree',6);
+      }
+      const notes = await page.evaluate(() => practiceNotes.map(noteMidi));
+      await click('timed-practice');
+      await page.waitForURL('**/training.html?*#trainer');
+      assert.deepEqual(await page.evaluate(() => exercise.events.map(n => n.midi)), notes);
+    }
+  });
+
+  await t.test('MIDI, разбор ошибки и явное сохранение в дневнике', async () => {
+    await page.addInitScript(() => {
+      const port = {id:'test',state:'connected',name:'Test'};
+      navigator.requestMIDIAccess = async () => ({inputs:new Map([[port.id,port]])});
+      window.playTestNote = (midi,velocity) => {
+        port.onmidimessage({data:[144,midi,velocity]});
+        port.onmidimessage({data:[144,midi,0]});
+      };
+    });
+    await open('training.html#both');
+    await click('midi-connect');
+    await click('start');
+    await page.evaluate(() => exercise.events.forEach(n => playTestNote(n.midi,70)));
+    assert.match(await page.textContent('#summary'),/ошибочных нажатий 0/);
+    await page.selectOption('#pace',{index:1});
+    await click('start');
+    await page.waitForFunction(() => !!attempt);
+    await page.evaluate(() => {
+      attempt.origin = performance.now()-180;
+      playTestNote(attempt.targets[0].midi,70);
+      playTestNote(81,70);
+    });
+    await click('finish');
+    const review = await page.textContent('#review');
+    for (const pattern of [/пропуск/,/позже/,/Лишние/]) assert.match(review,pattern);
+    await click('diary-link');
+    assert.equal(await page.inputValue('#achieved'),'60');
+    assert.equal(await page.locator('#history p').count(),0);
+    await page.fill('#spent','10');
+    await page.locator('#entry [type=submit]').click();
+    await page.reload();
+    assert.match(await page.textContent('#collection'),/60 BPM/);
+  });
+
+  await t.test('Из карточки к нотам · две руки, лиги, затакты, перенос и границы клавиатуры', async () => {
+    await open('index.html');
+    assert.equal(await page.locator('.study-link').count(),94);
+    await page.click('#arr-joy .study-link');
+    await page.waitForSelector('#study-panel');
+    assert.equal(await page.evaluate(()=>exercise.events.length),19);
+    const report=await page.evaluate(()=>{
+      const bad=[];
+      let checked=0;
+      for (const item of repertoire) {
+        byId('shelf').value=item.section;
+        selectShelf();
+        byId('work-select').value=item.id;
+        selectWork();
+        for(const part in studyScores[item.id]) {
+          byId('player').value=part;
+          selectPart();
+          byId('to-bar').value=piecePlan.bars.length-1;
+          const original=studyTask().events.map(n=>n.midi);
+          for(const shift of [0,5,-5]) {
+            byId('shift').value=shift;
+            newTask();
+            checked++;
+            if(!exercise.events.length || exercise.events.length!==original.length ||
+              exercise.events.some((n,i)=>n.midi!==original[i]+shift || !keyMap.has(n.midi) ||
+                !(n.beats>0 && n.beat>=0 && n.beat+n.beats<=exercise.beats+1e-6)) ||
+              exercise.notes.some(v=>v && v.at(-1).beat!==exercise.beats) ||
+              byId('example').children.length!==piecePlan.bars.length) bad.push([item.id,part,shift]);
+          }
+        }
+      }
+      return {checked,bad};
+    });
+    assert.deepEqual(report,{checked:288,bad:[]});
+    await open('training.html?study=song-winter&from=11&to=12&hands=right#trainer');
+    assert.deepEqual(await page.evaluate(()=>exercise.measures.map(b=>b.meter)),['3/4','4/4']);
+    assert.deepEqual(await page.evaluate(()=>exercise.events.filter(e=>e.midi===76).map(n=>n.beats)),[1]);
+    await open('training.html?study=fur-elise#trainer');
+    assert.deepEqual(await page.evaluate(()=>exercise.measures.map(b=>b.beat)),[0,.5,2,3.5]);
+    await select('hands','left');
+    await select('to-bar',0);
+    assert.ok(await page.isDisabled('#start'));
+    await click('whole');
+    assert.ok(await page.isEnabled('#start'));
+    await open('training.html?study=arr-joy&shift=5&hands=right&transpose=1#trainer');
+    assert.match(await page.getAttribute('#example canvas:first-of-type','aria-label'),/E4/);
+    assert.equal(await page.evaluate(()=>exercise.events[0].midi),69);
+    await click('start');
+    await click('finish');
+    assert.match(await page.getAttribute('#example canvas:first-of-type','aria-label'),/A4/);
+  });
+
+  await t.test('Скрытые ноты, запись MIDI, повтор проблемного такта из дневника',async()=>{
+    await open('training.html?study=arr-joy&from=1&to=2&view=blind&hands=right#trainer');
+    await click('midi-connect');
+    await click('start');
+    assert.equal(await page.locator('#example .covered').count(),2);
+    await page.evaluate(()=>{
+      for(const n of exercise.events) {
+        if(n.beat===4) playTestNote(85,77);
+        playTestNote(n.midi,72);
+      }
+    });
+    assert.equal(await page.locator('#example .covered').count(),0);
+    assert.match(await page.textContent('#coach'),/Такт 3/);
+    await click('replay');
+    await page.waitForFunction(()=>byId('replay').textContent==='Остановить');
+    await click('replay');
+    await click('save-take');
+    const downloaded=page.waitForEvent('download');
+    await click('download-take');
+    const midi=await readFile(await (await downloaded).path());
+    assert.equal(midi.toString('ascii',0,4),'MThd');
+    assert.equal(midi.toString('ascii',14,18),'MTrk');
+    assert.equal(midi.readUInt32BE(18),midi.length-22);
+    assert.deepEqual([...midi.subarray(-4)],[0,255,47,0]);
+    await click('diary-link');
+    await page.fill('#spent','12');
+    await page.click('#entry [type=submit]');
+    await page.reload();
+    assert.match(await page.textContent('#skill-map'),/89/);
+    await page.click('#revisions a');
+    await page.waitForSelector('#study-panel');
+    assert.deepEqual(await page.evaluate(()=>[field('from-bar'),field('to-bar'),field('hands'),field('view')]),['2','2','right','blind']);
+    assert.match(await page.textContent('#take-list'),/9 нот/);
+  });
+
+  await t.test('Проверка атак, педали и игра под вторую партию',async()=>{
+    await open('training.html#balance');
+    await click('midi-connect');
+    await click('start');
+    await page.evaluate(()=>exercise.events.forEach(n=>playTestNote(n.midi,n.hand==='right'?90:40)));
+    assert.equal(await page.evaluate(()=>JSON.parse(new URL(byId('diary-link').href).searchParams.get('skills')).touch),100);
+    await open('training.html#pedal');
+    await click('start');
+    await page.waitForFunction(()=>attempt);
+    await page.evaluate(()=>{
+      for(const beat of [0,2,4,6,8]) {
+        attempt.origin=performance.now()-(beat+.1)*attempt.beatMs;
+        if(beat) pedalEvent(false);
+        if(beat<8) pedalEvent(true);
+      }
+    });
+    await click('finish');
+    assert.equal(await page.evaluate(()=>JSON.parse(new URL(byId('diary-link').href).searchParams.get('skills')).pedal),100);
+    await open('training.html?study=arr-joy&hands=left&pace=timed&from=0&to=0#trainer');
+    await page.evaluate(()=>{
+      const original=window.studyAudio;
+      window.studyAudio=(events,...args)=>{window.partnerNotes=events.map(n=>n.midi);original(events,...args);};
+    });
+    await click('start');
+    await page.waitForFunction(()=>attempt);
+    assert.deepEqual(await page.evaluate(()=>window.partnerNotes),[64,64,65,67]);
+    assert.deepEqual(await page.evaluate(()=>attempt.targets.map(n=>n.midi)),[48]);
+    await click('finish');
+  });
+
+  await t.test('Пение, слух, композиция и слои партитуры',async()=>{
+    await open('listening.html');
+    const detected=await page.evaluate(()=>[82.4,110,220,440,523,880].map(hz=>
+      pitchHz(Float32Array.from({length:4096},(_,i)=>Math.sin(i*2*Math.PI*hz/48000)),48000)-hz));
+    assert.ok(detected.every(d=>Math.abs(d)<.1));
+    assert.ok(await page.evaluate(()=>pitchHz(new Float32Array(4096),44100)===undefined));
+    await page.evaluate(()=>{
+      // Feed the microphone controller a locally synthesized C4 in place of hardware.
+      Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:async()=>{
+        const oscillator=audio.createOscillator();
+        oscillator.frequency.value=261.626;
+        const output=audio.createMediaStreamDestination();
+        oscillator.connect(output);
+        oscillator.start();
+        oscillator.stop(audio.currentTime+3);
+        window.testStream=output.stream;
+        return output.stream;
+      }}});
+    });
+    await click('mic');
+    await page.waitForFunction(()=>byId('voice-state').textContent.includes('Все звуки спеты'));
+    assert.ok(await page.evaluate(()=>!window.testStream.active));
+    await page.evaluate(()=>{
+      byId('choices').children[mistake].click();
+      byId('harmonies').querySelectorAll('select').forEach((el,i)=>el.value=progression[i]);
+    });
+    assert.match(await page.textContent('#finding'),/Верно/);
+    await click('compare');
+    assert.equal((await page.textContent('#match')).split('✓').length,5);
+    await click('demo');
+    await click('reply-play');
+    await page.waitForFunction(()=>byId('reply-play').textContent==='Остановить');
+    await open('analysis.html');
+    for(let i=0;i<8;i++) {
+      await select('piece',i);
+      await click('play');
+      await page.waitForSelector('#cursor:visible');
+      await click('play');
+    }
+    await open('sound.html#effects');
+    await click('wet');
+    await page.waitForFunction(()=>byId('wet').textContent==='Остановить');
+    await click('flat');
+    await click('wet');
+    await click('quiz-noise');
+    await page.waitForFunction(()=>byId('quiz-noise').textContent==='Остановить');
+  });
+
+  await t.test('Группа · модели левой руки, 12 тональностей, дорожка WAV',async()=>{
+    await open('ensemble.html');
+    const bad=await page.evaluate(()=>{
+      const issues=[];
+      for(const item of byId('pattern').options) for(const key of byId('harmony').options) {
+        item.selected=key.selected=true;
+        const {top,low,size}=modelNotes();
+        if([top,low].some(n=>parseVoice(n).at(-1).beat!==size)) issues.push(item.textContent);
+      }
+      for(const key of byId('key').options) for(const form of byId('form').options) {
+        key.selected=form.selected=true;
+        updateBand();
+        if(changes.some(c=>c.keys.some(isNaN))) issues.push(form.textContent);
+      }
+      return issues;
+    });
+    assert.deepEqual(bad,[]);
+    await click('capture');
+    await click('band-play');
+    await page.waitForFunction(()=>byId('band-play').textContent==='Остановить');
+    await page.evaluate(()=>{
+      session.start=audio.currentTime;
+      byId('band-keys').querySelector('[data-midi="60"]').click();
+    });
+    await click('band-play');
+    assert.equal(await page.evaluate(()=>solo[0].m),60);
+    await select('stem',1);
+    const downloaded=page.waitForEvent('download');
+    await click('export-band');
+    const wav=await readFile(await (await downloaded).path());
+    assert.equal(wav.length,44+2*Math.round(48000*4*240/82));
+    assert.ok(wav.subarray(44).some(b=>b!==0));
+  });
+  assert.deepEqual(errors,[]);
+});

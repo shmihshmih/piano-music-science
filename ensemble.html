@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игра в группе · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="harmony.js"></script>
+  <script defer src="song-plan.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="ensemble.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a><a href="training.html">Тренажёры</a><a href="listening.html">Слух</a>
+        <a href="ensemble.html">Ансамбль</a><a href="analysis.html">Разбор</a><a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Игра в группе</h1>
+      <p>Выбери гармонию, оставь группе бас и ударные и сыграй свою партию. Разбери движение голосов и собери петлю для сэмплера.</p>
+      <nav class="actions" aria-label="На странице"><a href="#band">Виртуальная группа</a> <a href="#backing">Школа аккомпанемента</a> <a href="#jazzlab">Джаз</a> <a href="#color">Эмоции и гармонизация</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="band">
+      <p class="kicker">01 · Репетиция</p>
+      <h2>Виртуальная группа</h2>
+      <div class="controls">
+        <label>Форма<select id="form"><option>Поп · I–V–vi–IV</option><option>Каданс · I–IV–V7–I</option><option>Джаз · ii–V–I</option><option>Блюз · 12 тактов</option><option>Минор · i–VI–iv–V7</option><option>Дорийский лад · i–IV</option></select></label>
+        <label>Тоника<select id="key"></select></label>
+        <label>Стиль<select id="feel"><option>Поп</option><option>Свинг</option><option>Босанова</option><option>Lo-fi</option></select></label>
+        <label>Темп, BPM<input type="number" id="speed" min="45" max="165" value="82"></label>
+        <label>Круги<select id="cycles"><option>1</option><option selected>2</option><option>4</option></select></label>
+      </div>
+      <div class="controls" id="players"></div>
+      <div class="chord-path" id="road"></div>
+      <p class="exercise" id="direction"></p>
+      <div class="controls">
+        <button class="button primary" id="band-play">Вступить после отсчёта</button>
+        <label class="check"><input type="checkbox" id="capture">Записать соло на время игры</label>
+      </div>
+      <div class="strip">
+        <p id="playing" role="status">Нажми на аккорд, чтобы услышать его отдельно.</p>
+        <div class="key-scroll"><div class="keys" id="band-keys"></div></div>
+      </div>
+      <div class="controls midi-controls">
+        <button class="button" id="midi-connect">Подключить MIDI</button>
+        <label class="check"><input type="checkbox" id="midi-sound" checked>Звук MIDI на странице</label>
+        <span id="midi-status" role="status">Играй на экране или подключи MIDI.</span>
+      </div>
+      <h3>От партии к сэмплу</h3>
+      <p>Записывается первый круг. Включи группу ещё раз, чтобы услышать себя в ансамбле. Соло хранится до новой записи или закрытия страницы. При смене темпа соло следует за группой, высоты остаются прежними.</p>
+      <div class="controls">
+        <label>Дорожка<select id="stem"></select></label>
+        <button class="button" id="export-band">Скачать WAV</button>
+        <a id="beat-link" href="beats.html">Рисунки ударных</a>
+        <a href="studio.html#sample">Импорт на SP-404MKII</a>
+      </div>
+      <output role="status" id="export-state"></output>
+      <p class="caption">В файл попадает один круг без отсчёта. Все дорожки одинаковой длины, моно, 48 кГц, 16 бит. Смена формы может обрезать длинное соло.</p>
+    </section>
+    <section class="tool" id="backing">
+      <p class="kicker">02 · Левая рука</p>
+      <h2>Школа аккомпанемента</h2>
+      <p>В каждой модели одна гармония на такт. Сыграй левую отдельно, затем спой верхнюю строку под свой бас. Сравни, сколько места остаётся для голоса, когда меняется рисунок.</p>
+      <div class="controls">
+        <label>Рисунок<select id="pattern"></select></label>
+        <label>Аккорд<select id="harmony"><option>C</option><option>F</option><option>G</option><option>Am</option></select></label>
+        <label>Слушать<select id="parts"><option>Обе партии</option><option>Только бас</option><option>Только мелодию</option></select></label>
+        <button class="button primary" id="model">Четыре повтора</button>
+      </div>
+      <div class="score" id="model-score"></div>
+      <p id="model-tip" class="exercise"></p>
+      <ol>
+        <li>К обозначению C найди до в басу и ми–соль сверху. В C/E нижним звуком станет ми. Сыграй C, C/E и F, проследи за басом до–ми–фа.</li>
+        <li>В цепочке C–Am–F–G правой сыграй ми–соль–до, ми–ля–до, фа–ля–до, ре–соль–си. Оставляй общие клавиши на месте. Левой добавь основные тоны.</li>
+        <li>Для певца дай исходную ноту и сыграй такт вступления в нужном темпе. Оставь место для вдоха. Между фразами ответь двумя звуками аккорда.</li>
+      </ol>
+      <a href="index.html#songs">Попробовать на песне</a>
+    </section>
+    <section class="tool" id="jazzlab">
+      <p class="kicker">03 · От оборота к соло</p>
+      <h2>Практическая школа джаза</h2>
+      <p>Начни в до. Нажми на название занятия, чтобы подготовить группу. Один круг слушай, на втором подхвати партию. Для переноса меняй тонику наверху.</p>
+      <div id="jazz-lessons"></div>
+      <p><a href="index.html#jazz">Терции и септимы в нотах</a> · <a href="studio.html#styles">Сравнить джаз, буги и неосоул</a></p>
+    </section>
+    <section class="tool" id="color">
+      <p class="kicker">04 · Музыкальные эмоции</p>
+      <h2>Одна мелодия, разная гармония</h2>
+      <p>Пропой ми–соль–ля–соль. Сначала измени один аккорд, затем перенеси тему в другой регистр. Какая версия подошла бы к начальной сцене фильма? Запомни вариант A и сравни с B.</p>
+      <div class="controls">
+        <label>Гармония<select id="colors"><option>Каданс</option><option>Поп</option><option>Джаз</option><option>Минорная субдоминанта</option><option>До минор</option></select></label>
+        <label>Регистр<select id="register"><option>Низкий</option><option selected>Средний</option><option>Высокий</option></select></label>
+        <label>Штрих<select id="gate"><option>Легато</option><option>Стаккато</option></select></label>
+        <label>Динамика<select id="nuance"><option>Тихо</option><option selected>Умеренно</option><option>Ярко</option></select></label>
+        <label>Темп, BPM<input id="color-tempo" type="number" min="40" max="160" value="86"></label>
+      </div>
+      <div id="substitutions" class="controls"></div>
+      <div id="color-score" class="score"></div>
+      <p id="shared" class="caption"></p>
+      <div class="controls">
+        <button class="button primary" id="hear-color">Слушать B</button>
+        <button class="button" id="remember">Запомнить как A</button>
+        <button class="button" id="compare-color">Слушать A</button>
+      </div>
+      <output id="saved-color" role="status"></output>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

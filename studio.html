@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фортепианная студия · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="harmony.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="compose.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a>
+        <a href="school.html">Школа игры</a>
+        <a href="training.html">Тренажёры</a>
+        <a href="studio.html">Студия</a>
+        <a href="sound.html">Физика</a>
+        <a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Фортепианная студия</h1>
+      <p>Построй аккорд, попробуй разные варианты сопровождения и запиши собственную миниатюру.</p>
+      <nav class="actions" aria-label="На странице"><a href="#chords">Аккорды</a> <a href="#chain">Последовательности</a> <a href="#styles">12 стилей</a> <a href="#compose">Сочинение</a> <a href="#sample">На SP-404MKII</a> <a href="ensemble.html">Виртуальная группа</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="chords">
+      <p class="kicker">01 · Лаборатория гармонии</p>
+      <h2>Конструктор аккордов</h2>
+      <div class="controls">
+        <label>Основной тон<select id="root"></select></label>
+        <label>Вид аккорда<select id="kind"></select></label>
+        <label>Бас и обращение<select id="inversion"></select></label>
+      </div>
+      <div class="columns">
+        <div>
+          <h3 id="symbol" aria-live="polite"></h3>
+          <div id="formula" class="chips"></div>
+          <p id="notes"></p>
+          <p id="fingers"></p>
+        </div>
+        <div id="chord-score" class="score"></div>
+      </div>
+      <div class="strip">
+        <p>Золотая клавиша — левая рука, светло-зелёные — правая. Нажми любую, чтобы послушать.</p>
+        <div class="key-scroll"><div class="keys" id="chord-keys"></div></div>
+      </div>
+      <div class="controls">
+        <button class="button primary" id="chord-play">Сыграть аккорд</button>
+        <button class="button" id="broken">По звукам</button>
+        <button class="button" id="resolve">Послушать переход</button>
+        <button class="button" id="add-chord">Добавить в цепочку ↓</button>
+      </div>
+      <p id="resolution"></p><output id="added" class="feedback" role="status"></output>
+      <p class="exercise">Собери G7. Выбери в басу си и получишь G7/B. Сыграй переход в до мажор. Проследи за ходом си–до в басу и попробуй провести фа в ми. В обозначениях с дробью после черты указан нижний звук.</p>
+      <a href="index.html#lesson-14">Разобраться в обращениях</a> · <a href="training.html#speed">Проверить себя на скорость</a>
+    </section>
+    <section class="tool" id="chain">
+      <p class="kicker">02 · Гармония в движении</p>
+      <h2>Последовательность аккордов</h2>
+      <p>Один аккорд занимает такт 4/4. Нажми название, чтобы открыть его в конструкторе. Для новой цепочки очисти пример и добавь до восьми аккордов.</p>
+      <div class="controls" id="sequence"></div>
+      <div class="controls">
+        <label>Сопровождение<select id="pattern"><option>Длинные аккорды</option><option>Поп · пульс</option><option>Баллада · перебор</option><option>Босанова · синкопы</option></select></label>
+        <label>Темп, BPM<input type="number" id="bpm" min="40" max="160" value="74"></label>
+        <button class="button primary" id="chain-play">Послушать</button>
+        <button class="button" id="undo">Убрать последний</button>
+        <button class="button" id="empty">Очистить</button>
+        <button class="button" id="to-piece">К мелодии ↓</button>
+      </div>
+      <p class="caption">В редактор перейдут первые четыре такта. Короткая цепочка повторится до четырёх.</p>
+    </section>
+    <section class="tool" id="styles">
+      <p class="kicker">03 · Слушаем и играем</p>
+      <h2>Одна тема в двенадцати стилях</h2>
+      <p>Спой ми–соль–ля–соль и ответ фа–ми–ре–до. В каждой учебной стилизации меняется один или несколько признаков. Сначала послушай левую руку. Узнаешь ли ты жанр по одному басу?</p>
+      <div class="controls">
+        <label>Стиль<select id="style"></select></label>
+        <label>Что слушать<select id="voices"><option>Обе руки</option><option>Правую</option><option>Левую</option></select></label>
+        <label>Темп, BPM<input type="number" id="style-tempo" min="40" max="160" value="84"></label>
+        <button class="button primary" id="style-play">Сыграть тему</button>
+      </div>
+      <div class="score" tabindex="0" id="style-score"></div>
+      <p id="style-tip" class="exercise"></p>
+      <p><a href="index.html#jazz">Первые шаги в джазе</a> · <a href="index.html#workshop-improv">Импровизация под бас</a> · <a href="beats.html?lofi=74">Играть под бит Lo-fi</a></p>
+    </section>
+    <section class="tool" id="compose">
+      <p class="kicker">04 · Мастерская композитора</p>
+      <h2>Сочини миниатюру</h2>
+      <ol>
+        <li>Спой три ноты. Введи их в первые три клетки и повтори одну на четвёртой доле или оставь паузу.</li>
+        <li>Продолжи мотив во втором такте. Заверши вопрос на ре или соль. В третьем повтори начало с одной переменой. В четвёртом ответь нисходящим ходом к до.</li>
+        <li>Подбирай бас к сильным долям. Для своего набора аккордов вернись к <a href="#chain">цепочке</a>. Переключи рисунок сопровождения и сравни варианты.</li>
+        <li>Попробуй вступление из одного такта сопровождения. Добавь повтор с вариацией и заключительный такт на первой гармонии. Для устойчивого конца поставь тонику в начало.</li>
+      </ol>
+      <div class="columns" id="bars"></div>
+      <div class="controls">
+        <label>Левая рука<select id="backing"><option>Бас</option><option>Разложенный аккорд</option><option>Бас и созвучие</option></select></label>
+        <label>Темп, BPM<input type="number" id="song-tempo" min="40" max="160" value="74"></label>
+        <label class="check"><input type="checkbox" id="intro">Вступление</label>
+        <label class="check"><input type="checkbox" id="variation">Вариация восьмыми</label>
+        <label class="check"><input type="checkbox" id="ending">Кода</label>
+      </div>
+      <div id="song-music" class="score" tabindex="0"></div>
+      <div class="controls">
+        <button class="button primary" id="song-play">Сыграть миниатюру</button>
+        <button class="button" id="save-song">Сохранить черновик</button>
+        <button class="button" id="load-song">Открыть черновик</button>
+        <button class="button" id="wav">Скачать WAV</button>
+      </div>
+      <output class="feedback" id="song-status" role="status"></output>
+      <p class="caption">В браузере хранится один черновик. Повторное сохранение заменит его. WAV содержит звучание нот редактора, моно, 48 кГц, 16 бит.</p>
+    </section>
+    <section class="tool" id="sample">
+      <h2>От фразы к биту на SP-404MKII</h2>
+      <p>Для петли отключи вступление и коду. Скачай WAV и скопируй в папку IMPORT на подготовленной SD-карте. На SP-404MKII нажми SHIFT + пэд 14, выбери IMPORT from SD-CARD → SAMPLE, файл и свободный пэд. Проверь назначение перед подтверждением.</p>
+      <p>Поставь темп миниатюры, введи двухтактовый рисунок и повтори его дважды на четыре такта. Начни с бочки и малого барабана, добавь хэт в паузах мелодии.</p>
+      <a id="open-beat" href="beats.html">Открыть Lo-fi в темпе миниатюры</a> · <a href="sp404.html#effects">Эффекты</a> · <a href="https://static.roland.com/manuals/sp-404mk2_reference_v4/en-US/7958977178537867.html">Руководство Roland по импорту</a>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Слух и пение · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="song-scores.js"></script>
+  <script defer src="song-plan.js"></script>
+  <script defer src="listening.js"></script>
+</head>
+<body id="top" class="chapter">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="index.html#course">Курс</a><a href="training.html">Тренажёры</a><a href="listening.html">Слух</a>
+        <a href="ensemble.html">Ансамбль</a><a href="analysis.html">Разбор</a><a href="session.html">Моё занятие</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Слух и пение</h1>
+      <p>Сравни запись с нотами, восстанови гармонию, спой короткую фразу и придумай свой ответ.</p>
+      <nav class="actions" aria-label="На странице"><a href="#mistake">Найди ошибку</a> <a href="#changes">Подбери аккорды</a> <a href="#voice">Интонация</a> <a href="#reply">Продолжи мелодию</a></nav>
+    </header>
+    <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="mistake">
+      <p class="kicker">01 · Ноты и звук</p>
+      <h2>Найди ошибку</h2>
+      <p>Спой строку про себя. В записи одна высота изменена. Нажми номер ноты, которую пианист сыграл иначе. Во втором такте счёт продолжается с пяти.</p>
+      <div class="controls">
+        <label>Сложность<select id="distance"><option>Скачок на терцию</option><option>Соседняя ступень</option><option>Полутон</option></select></label>
+        <button id="wrong" class="button primary">Слушать запись</button>
+        <button id="right" class="button">Сверить с нотами</button>
+        <button id="another" class="button">Новая строка</button>
+      </div>
+      <div id="written" class="score"></div>
+      <div class="controls" id="choices"></div>
+      <output class="feedback" id="finding" role="status"></output>
+      <a id="save-ear" hidden>Перенести результат в дневник</a>
+    </section>
+    <section class="tool" id="changes">
+      <p class="kicker">02 · Гармонический слух</p>
+      <h2>Подбери аккорды песни</h2>
+      <p>Сначала напой бас четырёх тактов. Выбери аккорд для каждого такта, сравни свой вариант с записью и проверь ответ. Первый аккорд — до мажор.</p>
+      <div class="controls">
+        <label>Словарь<select id="palette"><option>Три главных аккорда</option><option>С минорными аккордами</option><option>С септаккордами</option></select></label>
+        <button class="button primary" id="original">Слушать</button>
+        <button class="button" id="only-bass">Только бас</button>
+        <button class="button" id="new-chain">Другой оборот</button>
+      </div>
+      <div class="controls" id="harmonies"></div>
+      <div class="controls"><button class="button" id="mine">Мой вариант</button><button class="button primary" id="compare">Проверить</button></div>
+      <output id="match" class="feedback" role="status"></output>
+    </section>
+    <section class="tool" id="voice">
+      <p class="kicker">03 · Сольфеджио</p>
+      <h2>Проверка пения</h2>
+      <p>Выбери удобную высоту. Послушай образец, затем включи микрофон и спой каждый звук отдельно. Удерживай его около половины секунды. За 100 центов высота меняется на полутон.</p>
+      <div class="controls">
+        <label>Первая нота<select id="vocal-root"></select></label>
+        <label>Мотив<select id="vocal-pattern"><option>Один звук</option><option>Большая терция</option><option>Чистая квинта</option><option>Вверх и обратно</option><option>Минорное трезвучие</option></select></label>
+        <button class="button" id="reference">Послушать</button>
+        <button class="button primary" id="mic">Включить микрофон</button>
+      </div>
+      <div id="sing-notes" class="chips"></div>
+      <div class="intonation"><span>Ниже</span><meter id="cents" min="-100" max="100" low="-25" high="25" optimum="0" value="0" aria-label="Отклонение в центах"></meter><span>Выше</span></div>
+      <output id="voice-state" class="feedback" role="status"></output>
+      <p class="caption">Оценка приблизительная. Допуск ±25 центов. Убери фоновую музыку, используй наушники. Звук обрабатывается на устройстве без записи. При отказе в доступе можно петь под образец и сравнивать на слух.</p>
+    </section>
+    <section class="tool" id="reply">
+      <p class="kicker">04 · Сочинение</p>
+      <h2>Продолжи мелодию</h2>
+      <p>Послушай вопрос над до мажором и соль мажором. Придумай два такта ответа над соль мажором и до мажором. Начни с мотива вопроса или переверни его движение. Удержи последнюю ноту две доли.</p>
+      <div class="score" id="question-score"></div>
+      <div class="controls"><button class="button" id="question-play">Слушать вопрос</button><button class="button" id="new-question">Новый вопрос</button></div>
+      <div class="key-scroll"><div class="keys" id="reply-keys"></div></div>
+      <div id="reply-notes" class="chips"></div>
+      <div class="controls">
+        <button class="button" id="erase">Убрать ноту</button><button class="button" id="demo">Пример ответа</button>
+        <button class="button primary" id="reply-play">Сыграть целиком</button>
+      </div>
+      <output id="reply-tip" role="status"></output>
+      <p><a href="studio.html#compose">Сочинить свою миниатюру</a> · <a href="training.html#echo">Ритмическое эхо</a></p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>
