@@ -54,6 +54,7 @@
         <div class="keys requires-js" id="keys" role="group" aria-label="Клавиши пианино"></div>
         <div class="piano-hint">C4 — до первой октавы. <span class="requires-js"><output id="key-sound" aria-live="polite">Нажми любую клавишу.</output></span></div>
         <a class="piano-link requires-js" href="#full-piano">Развернуть 88 клавиш</a>
+        <a class="piano-link requires-js" href="#clef-map">Все ноты в двух ключах</a>
         <noscript><p>Для звука и тренажёров включи JavaScript. Текст уроков доступен и без него.</p></noscript>
       </section>
     </section>
@@ -100,6 +101,7 @@
               <p class="kicker">Ступень 1</p>
               <h2 id="step-1-title">Ноты и клавиши</h2>
               <p>Найди одну и ту же ноту на стане и на клавиатуре. Начни с трёх опорных нот — по одной для каждого ключа и общей до между ними.</p>
+              <a class="button requires-js" href="#clef-map">Скрипичный и басовый ключи над 88 клавишами →</a>
             </header>
             <section class="lesson" tabindex="-1" id="lesson-1">
               <h3>1. Как устроена клавиатура</h3>
@@ -159,6 +161,7 @@
                 <canvas class="requires-js" id="clef-comparison" width="840" height="476" role="img" aria-label="Сверху скрипичный стан, снизу басовый. В обоих ключах по порядку показаны соль, ля и си малой октавы, до, ре, ми и фа первой. Ноты одной высоты находятся в одном столбце."></canvas>
                 <figcaption>В каждом столбце одна и та же высота. Выделенная <strong>до первой октавы (C4)</strong> записана на первой добавочной линии под скрипичным станом и над басовым.</figcaption>
               </figure>
+              <p class="requires-js"><a href="#clef-map">Посмотреть все 88 нот над клавиатурой и сравнить оба ключа →</a></p>
               <figure class="score" id="clef-example">
                 <canvas class="requires-js" width="500" height="197" data-score="C4/q/1 G4/q/3 C5/q/5 |" data-bass="C4/q/1 F3/q/3 C3/q/5 |" data-meter="3/4" aria-hidden="true"></canvas>
                 <figcaption>Верхний стан: до¹ — соль¹ — до². Нижний: до¹ — фа малой октавы — до малой. Первая нота на обоих станах — одна и та же клавиша C4: под скрипичным станом и над басовым.</figcaption>
@@ -630,6 +633,48 @@
       </div>
     </section>
 
+    <section class="shell requires-js" id="clef-map" aria-labelledby="clef-map-title" tabindex="-1">
+      <h2 class="section-title" id="clef-map-title">88 клавиш в скрипичном и басовом ключах</h2>
+      <p class="section-intro">Читай сверху вниз. Нажми ноту или клавишу, чтобы услышать её и увидеть ту же высоту на обоих станах.</p>
+      <div class="controls map-tools">
+        <button type="button" class="button" id="map-prev" aria-label="На полутон ниже">←</button>
+        <button type="button" class="button" id="map-next" aria-label="На полутон выше">→</button>
+        <button type="button" class="button" id="map-c4">До · C4</button>
+        <select id="map-octave" aria-label="Перейти к октаве"></select>
+        <select id="map-sign" aria-label="Запись чёрных клавиш">
+          <option value="sharp">♯ Диезы</option>
+          <option value="flat">♭ Бемоли</option>
+        </select>
+        <button type="button" class="button" id="map-zoom">Обзор</button>
+      </div>
+      <figure class="pitch-map">
+        <figcaption id="map-selection" aria-live="polite" aria-atomic="true">
+          <span><b id="map-note"></b><span id="map-name"></span></span>
+          <span><b>Скрипичный ключ</b><span id="map-treble"></span></span>
+          <span><b>Басовый ключ</b><span id="map-bass"></span></span>
+        </figcaption>
+        <div class="map-frame">
+          <div class="map-clefs"><canvas id="map-clefs" width="128" height="880" aria-hidden="true"></canvas></div>
+          <div id="map-scroll" tabindex="0" aria-label="Ноты и клавиатура от A0 до C8. Прокручивай по горизонтали или используй стрелки.">
+            <div class="map-sheet">
+              <div class="map-staff-area">
+                <canvas id="map-staves" width="6656" height="880" role="img" aria-label="Два стана над клавиатурой. Каждая пара нот расположена над центром своей клавиши."></canvas>
+                <i aria-hidden="true"></i><i aria-hidden="true"></i>
+              </div>
+              <div id="map-keys" class="keys" role="group" aria-label="88 клавиш фортепиано от A0 до C8"></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="table-note">Каждый столбец читается отдельно. Коричневые ноты соответствуют чёрным клавишам. Зелёные полосы отмечают все до. Линии стана считаются снизу вверх. <span>Переключи ♯ и ♭, чтобы увидеть два способа записи одной высоты.</span></p>
+      <div class="actions map-links">
+        <a href="#lesson-2">Как читать ключи</a>
+        <a href="#full-piano">Подключить MIDI</a>
+        <a href="assets/clef-map.pdf" download>Скачать карту с диезами · PDF</a>
+        <button type="button" id="map-print" class="button">Печать карты / PDF</button>
+      </div>
+    </section>
+
     <section class="shell notation" id="notation" aria-labelledby="notation-title">
       <h2 class="section-title" id="notation-title">Словарь нотных знаков</h2>
       <p class="section-intro">Найди незнакомый знак и проверь, как его читать, в <a href="#notation-example">разборе двух тактов</a>.</p>
@@ -809,6 +854,7 @@
           <output id="practice-feedback" class="feedback" aria-live="polite"></output>
           <details class="full-piano" id="full-piano">
             <summary>Полная клавиатура · 88 клавиш</summary>
+            <a href="#clef-map">Найти сыгранную ноту в обоих ключах →</a>
             <div class="key-scroll" id="key-scroll">
               <div class="keys full-keys" id="full-keys" role="group" aria-label="Полная клавиатура от ля субконтроктавы до до пятой октавы"></div>
             </div>
@@ -3122,6 +3168,7 @@
   <script src="music.js"></script>
   <script src="scales.js"></script>
   <script src="midi.js"></script>
+  <script src="clef-map.js"></script>
   <script src="song-scores.js"></script>
   <script src="song-plan.js"></script>
   <script>
@@ -3152,6 +3199,7 @@
     function registerPress(midi) {
       byId('key-sound').textContent = midiLabel(midi);
       byId('full-key-sound').textContent = midiLabel(midi);
+      selectMapNote(midi);
       checkPracticeNote(midi);
     }
 
@@ -3163,6 +3211,7 @@
       withSound((time, out) => tone(midi, time, .55, out), false);
     }
 
+    const selectMapNote = setupClefMap();
     for (const [id, low, high, whiteTotal] of [['keys', 60, 84, 15], ['full-keys', 21, 108, 52]]) {
       makeKeyboard(byId(id), low, high, whiteTotal, playCourseKey).forEach((key, midi) => {
         if (!keyButtons.has(midi)) keyButtons.set(midi, []);

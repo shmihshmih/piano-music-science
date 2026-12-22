@@ -235,6 +235,65 @@ test('Клавир · локальный учебник', async t => {
     assert.match(await page.textContent('#collection'),/60 BPM/);
   });
 
+  await t.test('88 клавиш · одна вертикаль для двух станов и пианино', async () => {
+    await open('index.html#clef-map');
+    await page.waitForSelector('#map-selection');
+    assert.equal(await page.locator('#map-keys .white-key').count(),52);
+    assert.equal(await page.locator('#map-keys .black-key').count(),36);
+    assert.match(await page.textContent('#map-treble'),/1-я добавочная снизу/);
+    assert.match(await page.textContent('#map-bass'),/1-я добавочная сверху/);
+    assert.ok(await page.evaluate(()=>byId('map-scroll').scrollWidth<=byId('map-scroll').clientWidth));
+    await click('map-next');
+    assert.match(await page.textContent('#map-note'),/C♯4/);
+    await select('map-sign','flat');
+    assert.match(await page.textContent('#map-note'),/D♭4/);
+    assert.equal(await page.getAttribute('#map-keys [aria-pressed=true]','data-midi'),'61');
+    assert.match(await page.textContent('#map-treble'),/Под 1-й линией/);
+    await click('map-zoom');
+    await click('midi-connect');
+    await page.evaluate(()=>playTestNote(53,76));
+    assert.match(await page.textContent('#map-bass'),/4-я линия/);
+    await page.setViewportSize({width:375,height:800});
+    for (const sign of ['sharp','flat']) {
+      await select('map-sign',sign);
+      const bad=await page.evaluate(()=>{
+        const issues=[];
+        const notes=byId('map-staves');
+        const scroller=byId('map-scroll').getBoundingClientRect();
+        const middle=rect=>rect.left+rect.width/2;
+        const markers=[...document.querySelectorAll('.map-staff-area i')];
+        for (let midi=21;midi<=108;midi++) {
+          selectMapNote(midi);
+          const pressed=byId('map-keys').querySelector('[aria-pressed=true]');
+          const x=middle(pressed.getBoundingClientRect());
+          const [top,bottom]=markers.map(el=>el.getBoundingClientRect());
+          if (x<scroller.left || x>scroller.right || Math.abs(middle(top)-x)>1 ||
+              Math.abs(middle(bottom)-x)>1 || bottom.top<=top.bottom) issues.push(midi);
+          const rect=notes.getBoundingClientRect();
+          for(const marker of [top,bottom]) {
+            const y=marker.top+marker.height/2;
+            const pixel=notes.getContext('2d').getImageData((x-rect.left)*notes.width/rect.width,(y-rect.top)*notes.height/rect.height,1,1).data;
+            if(pixel[3]!==255 || pixel[1]>100) issues.push('Пустой стан '+midi);
+            notes.dispatchEvent(new MouseEvent('click',{clientX:x,clientY:y}));
+            if(pressed.getAttribute('aria-pressed')!=='true') issues.push('Выбор '+midi);
+          }
+        }
+        return issues;
+      });
+      assert.deepEqual(bad,[]);
+    }
+    assert.ok(await page.isDisabled('#map-next'));
+    await select('map-octave',21);
+    assert.ok(await page.isDisabled('#map-prev'));
+    await click('map-c4');
+    await page.locator('#map-keys [aria-pressed=true]').press('ArrowRight');
+    assert.match(await page.textContent('#map-note'),/D♭4/);
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1280,height:800});
+    const pdf=await readFile(new URL('assets/clef-map.pdf',root));
+    assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length,1);
+  });
+
   await t.test('Из карточки к нотам · две руки, лиги, затакты, перенос и границы клавиатуры', async () => {
     await open('index.html');
     assert.equal(await page.locator('.study-link').count(),94);
