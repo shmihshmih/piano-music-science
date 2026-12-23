@@ -568,7 +568,7 @@ function drawScore(canvas, upper, meter, lower, clef = 'treble') {
   const top = annotated ? Math.max(37 + (clef === 'bass' ? 10 : 0), highestStep * 5 - 12) : Math.max(23, highestStep * 5 - 31);
   const end = upper.at(-1).beat;
   const keySigns = canvas.hasAttribute('data-key-signs') ? Number(canvas.dataset.keySigns) : null;
-  const bassTop = top + (bassInner || scoreInner ? 110 : 78);
+  const bassTop = top + (bassInner || scoreInner ? 110 : 78) + Number(canvas.dataset.extraGap || 0);
   const bottom = (lower ? bassTop : top) + 40;
   const firstChord = upper[0]?.chord;
   const signSpace = firstChord ? Math.max(0, noteHeads(upper[0]).filter(h=>h.pitch.length>1).length-1)*12 : 0;

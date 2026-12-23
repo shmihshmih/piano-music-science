@@ -22,7 +22,14 @@ function showMusic(container, upper, lower, meter = '4/4', signs = 0, width = 66
   const describe = part => part.replaceAll(/\/([1-5]+)(?=\s|$)/g, ' ($1)');
   canvas.setAttribute('aria-label', meter + ' · Правая ' + describe(upper) + (lower ? ' · Левая ' + describe(lower) : ''));
   container.append(canvas);
-  drawScore(canvas, parseVoice(upper), meter, lower ? parseVoice(lower) : null);
+  const up=parseVoice(upper), low=lower ? parseVoice(lower) : null;
+  if(document.body.classList.contains('academy') && low) {
+    const minStep=Math.min(0,...up.filter(n=>n.pitch).flatMap(noteHeads).map(n=>locationOnStaff(n,0,'treble').step));
+    const gap=Math.max(0,(-minStep-3)*5);
+    canvas.dataset.extraGap=gap;
+    canvas.height+=gap;
+  }
+  drawScore(canvas, up, meter, low);
 }
 
 function options(id, choices) {

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школа композиции · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="writing.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Школа">
+        <a href="path.html">180 занятий</a>
+        <a href="course.html">Программа</a>
+        <a href="theory.html">Теория</a>
+        <a href="hands.html">Аппликатура</a>
+        <a href="ear.html">Подбор</a>
+        <a href="writing.html">Композиция</a>
+        <a href="editor.html">Редактор</a>
+        <a href="training.html">Проверка</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Школа композиции</h1>
+      <p>Преврати четыре ноты в пьесу. Пробуй каждое изменение на слух, сравнивай варианты и сохраняй удачные решения в нотах.</p>
+      <nav class="actions" aria-label="На странице">
+        <a href="#emotion">Музыка и эмоции</a>
+        <a href="#thinking">Тренажёр музыкального мышления</a>
+        <a href="#composition">От четырёх нот до трека</a>
+      </nav>
+    </header>
+    <noscript>Для интерактивных занятий и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
+    <section class="tool" id="emotion">
+      <h2>Музыка и эмоции</h2>
+      <p>Одна тема в восьми характерах. Названия подсказывают направление поиска. Твои ассоциации могут отличаться. Запомни вариант A, измени только один параметр и сравни обе версии.</p>
+      <div class="controls">
+        <label>Характер<select id="mood"></select></label>
+        <label>Лад<select id="mode"><option>Мажор</option><option>Натуральный минор</option><option>Дорийский</option></select></label>
+        <label>Гармония<select id="harmony"><option>I–IV–V–I</option><option>I–VI–IV–V</option><option>Тонический бас</option><option>I–II–VI–V</option></select></label>
+        <label>Регистр мелодии<select id="register"><option>Низкий</option><option>Средний</option><option>Высокий</option></select></label>
+        <label>Ритм<select id="rhythm"><option>Ровный</option><option>Пунктир</option><option>Синкопа</option></select></label>
+        <label>Динамика<select id="volume"><option>p</option><option>mf</option><option>f</option><option>Нарастание</option></select></label>
+        <label>Фактура<select id="texture"><option>Бас</option><option>Аккорды</option><option>Арпеджио</option><option>Пульсация</option></select></label>
+        <label>♩/мин<input id="bpm" type="number" min="40" max="170" value="100"></label>
+      </div>
+      <div class="score" id="mood-music"></div>
+      <div class="controls">
+        <button id="now" class="button primary">Слушать тему</button>
+        <button id="keep" class="button">Запомнить как A</button>
+        <button id="again" class="button" disabled>Слушать A</button>
+        <button id="restore" class="button" disabled>Вернуть A</button>
+        <button id="wave" class="button">Скачать WAV</button>
+      </div>
+      <output id="comparison" role="status"></output>
+      <p class="caption">В кнопке характера собраны исходные настройки. После правок звучат выбранные тобой параметры. Римские цифры здесь обозначают ступени выбранного лада, трезвучия строятся по его звукам.</p>
+    </section>
+    <section class="tool" id="thinking">
+      <h2>Тренажёр музыкального мышления</h2>
+      <p>Продолжи фразу и проверь свой слух. В творческих задачах возможны разные решения. Сравни их при одинаковом темпе.</p>
+      <label class="choose">Упражнение<select id="challenge"></select></label>
+      <p class="exercise" id="prompt"></p>
+      <div class="controls" id="choices"></div>
+      <div class="controls">
+        <button class="button primary" id="question">Послушать условие</button>
+        <button class="button" id="try">Мой ответ со звуком</button>
+        <button class="button" id="check">Разобрать</button>
+      </div>
+      <output id="thought" role="status"></output>
+    </section>
+    <section class="tool" id="composition">
+      <h2>От четырёх нот до трека</h2>
+      <p>Веди один проект в <a href="editor.html">нотном редакторе</a>. После каждого урока скачивай новый черновик. Для аккордов и экспорта аудио пригодится <a href="studio.html#compose">студия</a>.</p>
+      <h3>1. Запоминающийся мотив</h3>
+      <p>Пропой до–ми–ре–соль. Произнеси короткую фразу в её естественном ритме и наложи на него эти четыре звука. Повтори дважды, затем измени только последнюю ноту. Закрой ноты на минуту. Запиши по памяти тот вариант, который напел первым.</p>
+      <h3>2. Восемь тактов из четырёх нот</h3>
+      <p>В первом такте сыграй мотив четвертями. Во втором повтори от ре по белым клавишам. В третьем оставь только первые два звука, в четвёртом задержись на ре над басом соль. Повтори четыре такта, закончи на до над до. Обведи отличия двух окончаний.</p>
+      <h3>3. Линия баса</h3>
+      <p>Подложи до–фа–соль–соль под первую фразу и до–фа–соль–до под вторую. Между до и фа вставь на четвёртой доле ми. Удали мелодию и пропой бас отдельно. Если возник неудобный скачок, поменяй октаву одного звука.</p>
+      <h3>4. Развитие темы</h3>
+      <p>Сохрани интервалы и удвой длительности. Затем обрати направление ходов исходной темы от соль по белым клавишам — соль–ми–фа–до. Спрячь исходный мотив в левой руке и ответь правой через две доли. Проверь, узнаётся ли тема после каждого изменения.</p>
+      <h3>5. Вступление, куплет, припев и бридж</h3>
+      <p>Оставь две ноты мотива для вступления. Куплет спой в узком диапазоне, припев начни выше и верни полный мотив. После второго припева напиши четыре такта бриджа с длинными нотами над другим басом. Верни припев и закончи короткой кодой из вступления.</p>
+      <h3>6. Музыка к сцене и игре</h3>
+      <p>Для сцены длиной 24 секунды поставь ♩ = 80 и напиши восемь тактов 4/4. На двенадцатой секунде герой замечает свет. Перенеси мелодию вверх в начале пятого такта. В игровой версии замени финальный аккорд переходом к первому. Прослушай стык трижды.</p>
+      <h3>7. Четыре версии</h3>
+      <ul>
+        <li><b>Неоклассика.</b> Повторяй внизу до–соль–ми–соль восьмыми. Меняй один звук в каждом втором такте.</li>
+        <li><b>Эмбиент.</b> Растяни мотив на четыре такта. Оставь открытую квинту и длинные участки тишины. Проверь, где заканчивается послезвучие.</li>
+        <li><b>Джаз.</b> Сравни Dm7–G7–Cmaj7 и тот же оборот с G7(♭9). Начни мотив со слабой доли и выдержи его последнюю ноту над тоникой.</li>
+        <li><b>Lo-fi.</b> Поставь ♩ = 74. Сдвинь начало ответа на восьмую позже. Добавь <a href="beats.html?lofi=74">двухтактовый бит</a> и убери бас там, где он перекрывает бочку.</li>
+      </ul>
+      <h3>8. От импровизации к треку</h3>
+      <p>Запиши два круга с <a href="ensemble.html#band">виртуальной группой</a>. Выбери четыре такта, которые хочется напеть, и восстанови их в студии. Собери вступление, полную тему, паузу и вариацию. Скачай WAV и разложи фрагменты на пэдах <a href="studio.html#sample">SP-404MKII</a>. Проверь начало без лишней тишины и прослушай весь трек без остановок.</p>
+      <p class="exercise">Итоговый показ. Сыграй исходный мотив и готовую пьесу слушателю. Попроси его напеть знакомое место. Сравни ответ со своим планом и исправь один переход.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

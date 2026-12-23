@@ -93,6 +93,23 @@ function coachAttempt(a,played,result) {
   if(mode()==='pedal') text+=' Смены в четвертях от начала — '+(a.pedal.map(e=>(e.pressed?'↓':'↑')+e.at.toFixed(2)).join(' ') || 'нет')+'.';
   advice.textContent=text;
   coach.replaceChildren(grid,advice);
+  if(worst) {
+    const issue=worst[1][0][1];
+    const drills=[
+      [/педал/,'Сыграй два аккорда. Удерживая второй пальцами, отпусти педаль и нажми снова. Сравни чистоту басов.','school.html#pedals'],
+      [/выдели/,'Сыграй мелодию отдельно. Добавь вторую руку почти беззвучно, затем доведи её до тихого сопровождения.','training.html#balance'],
+      [/одновременно/,'Оставь только места встречи рук. Трижды возьми эти пары на первую долю, затем верни промежуточные ноты.','training.html#both'],
+      [/раньше времени|отпусти клавишу/,'Считай восьмые вслух. Отдельно назови момент снятия звука, затем сыграй ноту до этого момента.','course.html#lesson-4'],
+      [/запаздывает|рано|удар/,'Простучи ритм на одной клавише. Повтори его без метронома, затем проверь возвращение на первую долю.','training.html#pulse'],
+      [/./,'Остановись за одну ноту до ошибки. Назови следующую клавишу и палец. Сыграй переход трижды, добавь ноту после него.','hands.html']
+    ];
+    const [,tip,url]=drills.find(([re])=>re.test(issue));
+    const drill=document.createElement('p'), link=document.createElement('a');
+    link.href=url;
+    link.textContent='Упражнение →';
+    drill.append(tip+' ',link);
+    coach.append(drill);
+  }
   const section=studying() ? [exercise.range,byId('hands').selectedOptions[0].textContent,byId('view').selectedOptions[0].textContent,
     byId('shift').selectedOptions[0].textContent].join(' · ')+'. ' : '';
   result.set('notes',section+result.get('notes')+' '+text);
@@ -141,7 +158,7 @@ function resetTake() {
   byId('take-actions').hidden=true;
   byId('take-status').textContent='';
 }
-function completeTake(a,name) {
+function completeTake(a,name,metrics) {
   if(!a.record.length) return;
   const start=a.record[0].at;
   const notes=a.record.map(n=>({m:n.midi,v:n.velocity,t:Math.round(n.at-start),
@@ -149,7 +166,8 @@ function completeTake(a,name) {
   if(!a.isTimed) for (const [source,n] of a.held) {
     ringing.set(source,{note:notes[a.record.indexOf(n)],start:a.origin+n.at});
   }
-  latest={name:name+(exercise.range?' · '+exercise.range:''),notes,date:new Date().toLocaleString('ru-RU'),bpm:Math.round(60000/a.beatMs)};
+  latest={name:name+(exercise.range?' · '+exercise.range+' · '+byId('hands').selectedOptions[0].textContent:''),notes,
+    date:new Date().toLocaleString('ru-RU'),bpm:Math.round(60000/a.beatMs),metrics,timed:a.isTimed};
   byId('take-actions').hidden=false;
   byId('save-take').disabled=false;
 }
@@ -160,25 +178,6 @@ function replay(button,take) {
   });
 }
 
-// Standard MIDI file, single track, 480 ticks per quarter. Preserve timing between attacks.
-function midiFile(take) {
-  const tempo=Math.round(60000000/take.bpm);
-  const tick=ms=>Math.round(ms*480000/tempo);
-  const events=take.notes.flatMap(n=>[[tick(n.t),144,n.m,n.v],[tick(n.t+n.d),128,n.m,0]]);
-  events.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);
-  const data=[0,255,81,3,tempo>>16,tempo>>8,tempo];
-  let prev=0;
-  for(const [at,status,note,v] of events) {
-    let dt=at-prev;
-    const bytes=[dt&127];
-    while(dt>>=7) bytes.unshift(128|(dt&127));
-    data.push(...bytes,status,note,v);
-    prev=at;
-  }
-  data.push(0,255,47,0);
-  const size=data.length;
-  return new Uint8Array([77,84,104,100,0,0,0,6,0,0,0,1,1,224,77,84,114,107,size>>>24,size>>>16,size>>>8,size,...data]);
-}
 function downloadTake(take) {
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([midiFile(take)],{type:'audio/midi'}));
@@ -186,11 +185,50 @@ function downloadTake(take) {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
+const archiveKey='klavir-pinned-v1';
+let archive=[], versions=[];
+try {
+  const saved=JSON.parse(localStorage.getItem(archiveKey));
+  if(Array.isArray(saved)) archive=saved.filter(t=>t && Array.isArray(t.notes) && t.notes.length);
+} catch {}
+const selectedTake=id=>versions[byId(id).selectedIndex];
+function compareTakes() {
+  const a=selectedTake('take-a'), b=selectedTake('take-b');
+  if(!a||!b) return;
+  const stats=t=>{
+    const seconds=Math.max(...t.notes.map(n=>n.t+n.d))/1000;
+    const average=Math.round(t.notes.reduce((s,n)=>s+n.v,0)/t.notes.length);
+    return [t.notes.length+' нот',seconds.toFixed(1)+' с','средняя атака '+average,
+      t.timed && t.bpm+' BPM', t.metrics?.notes!=null && 'ноты '+t.metrics.notes+'%',
+      t.metrics?.timing!=null && 'вовремя '+t.metrics.timing+'%'].filter(Boolean).join(' · ');
+  };
+  byId('difference').textContent='A — '+stats(a)+'. Б — '+stats(b)+'. '+
+    (a===b?'Выбери другую запись для сравнения.':a.name!==b.name?'Проверь, что сопоставляешь одну и ту же фразу и партию.':'Послушай переходы между фразами в обоих вариантах.');
+}
+for(const suffix of ['a','b']) {
+  listen('take-'+suffix,()=>{stopExample();compareTakes();},'change');
+  listen('hear-'+suffix,b=>replay(b,selectedTake('take-'+suffix)));
+}
+function pinTake(t) {
+  const next=archive.includes(t)?archive.filter(item=>item!==t):[t,...archive];
+  try {localStorage.setItem(archiveKey,JSON.stringify(next));}
+  catch {byId('take-status').textContent='Не удалось изменить архив. Скачай MIDI.';return;}
+  archive=next;
+  displayTakes();
+}
 function displayTakes() {
   const list=byId('take-list');
   list.replaceChildren();
-  if (!takes.length) list.textContent='После попытки нажми «Сохранить исполнение».';
-  for(const t of takes) {
+  const pinned=new Set(archive.map(t=>JSON.stringify(t)));
+  versions=[...archive,...takes.filter(t=>!pinned.has(JSON.stringify(t)))];
+  byId('compare-takes').hidden=versions.length<2;
+  if(versions.length>1) {
+    for(const id of ['take-a','take-b']) options(id,versions.map(t=>t.date+' · '+t.name));
+    byId('take-b').selectedIndex=1;
+    compareTakes();
+  }
+  if (!versions.length) list.textContent='После попытки нажми «Сохранить исполнение».';
+  for(const t of versions) {
     const row=document.createElement('div');
     row.className='controls take-row';
     const title=document.createElement('span');
@@ -201,7 +239,11 @@ function displayTakes() {
     download.textContent='MIDI';
     play.onclick=()=>replay(play,t);
     download.onclick=()=>downloadTake(t);
-    row.append(title,play,download);
+    const pin=document.createElement('button');
+    pin.className='button';
+    pin.textContent=archive.includes(t)?'Открепить':'Закрепить';
+    pin.onclick=()=>pinTake(t);
+    row.append(title,play,download,pin);
     list.append(row);
   }
 }

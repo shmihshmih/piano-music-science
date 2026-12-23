@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школа подбора на слух · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="ear.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Школа">
+        <a href="path.html">180 занятий</a>
+        <a href="course.html">Программа</a>
+        <a href="theory.html">Теория</a>
+        <a href="hands.html">Аппликатура</a>
+        <a href="ear.html">Подбор</a>
+        <a href="writing.html">Композиция</a>
+        <a href="editor.html">Редактор</a>
+        <a href="training.html">Проверка</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Школа подбора на слух</h1>
+      <p>Сначала послушай фразу целиком, не глядя на клавиши. Пропой бас, найди устойчивый звук и только потом проверь себя на инструменте.</p>
+      <nav class="actions" aria-label="На странице">
+        <a href="#by-ear">От тоники до аранжировки</a>
+        <a href="#dictation-lab">Диктанты и слуховые задачи</a>
+      </nav>
+    </header>
+    <noscript>Для интерактивных занятий и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
+    <section class="tool" id="by-ear">
+      <h2>От тоники до аранжировки</h2>
+      <p>Пройди восемь шагов на трёх учебных мелодиях. В первой доступны подсказки, во второй остаются партии по отдельности. В третьей работай только с полной записью. После каждого шага открой ответ и проверь свою версию.</p>
+      <div class="controls">
+        <label>Мелодия<select id="tune"><option>1 · Утро</option><option>2 · Вечер</option><option>3 · В пути</option></select></label>
+        <label>Слушать<select id="layer"><option>Все голоса</option><option>Мелодию</option><option>Бас</option><option>Гармонию</option></select></label>
+        <button id="theme" class="button primary">Прослушать</button>
+      </div>
+      <div class="key-scroll"><div class="keys" id="find-keys"></div></div>
+      <output id="found">Найди первый звук.</output>
+      <div id="steps"></div>
+      <p><a href="arrange.html#arranger">Собрать свою версию в конструкторе</a> · <a href="editor.html">Записать обе партии</a></p>
+    </section>
+    <section class="tool" id="dictation-lab">
+      <h2>Диктанты и слуховые задачи</h2>
+      <div class="controls">
+        <label class="wide-field">Задача<select id="kind"></select></label>
+        <label>Уровень<select id="difficulty"><option>1 · Начало</option><option>2 · Уверенно</option><option>3 · Вызов</option></select></label>
+        <label>♩/мин<input id="tempo" type="number" min="40" max="120" value="72"></label>
+        <button id="generate" class="button">Новый пример</button>
+      </div>
+      <p class="exercise" id="instruction"></p>
+      <div class="controls">
+        <button class="button primary" id="play-task">Послушать</button>
+        <button class="button" id="reference">Опора · до первой</button>
+        <button class="button" id="up-only">Верхний голос</button>
+        <button class="button" id="low-only">Нижний голос</button>
+      </div>
+      <div class="controls" id="response"></div>
+      <div class="controls"><button id="verify" class="button primary">Проверить</button><button id="reveal" class="button">Показать решение</button></div>
+      <output class="feedback" role="status" id="result"></output>
+      <div id="solution" hidden></div>
+      <p class="caption">В мелодическом диктанте запиши высоты по порядку, без октав. Ритм и полные ноты можно записать на <a href="path.html#workbook">нотном листе</a>. Неверные поля отмечены знаком ×. Исправь их и проверь заново.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

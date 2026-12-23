@@ -121,6 +121,40 @@ function selectPart() {
   byId('transpose-test').checked=false;
 }
 const collections=new Map();
+function difficultyOf(lines,beats,bpm=60) {
+  const starts=[new Set(),new Set()];
+  let leaps=0,count=0,short=4,chords=0;
+  lines.forEach((line,i)=>{
+    let previous;
+    for (const note of line || []) {
+      if(!note.pitch) continue;
+      const midi=midiNumber(note);
+      if(previous!=null && Math.abs(midi-previous)>=10) leaps++;
+      previous=midi;
+      short=Math.min(short,duration[note.value]);
+      const size=noteHeads(note).length;
+      if(size>1) chords++;
+      count+=size;
+      starts[i%2].add(note.beat);
+    }
+  });
+  const dual=starts.every(s=>s.size);
+  const independent=dual && starts.some((s,i)=>[...s].some(at=>!starts[1-i].has(at)));
+  const density=count*bpm/(60*beats);
+  const points=Number(dual)+Number(independent)+Math.min(2,leaps)+Number(chords>0)+
+    Number(short<1)+Number(short<.5)+Number(density>=2)+Number(density>=4);
+  const grade=Math.min(5,1+Math.floor(points/2));
+  return {grade,text:'Сложность '+grade+'/5 · скачков '+leaps+' · '+(independent?'разный ритм рук':dual?'руки вместе':'одна партия')+
+    ' · созвучий '+chords+' · '+density.toFixed(1)+' звука/с при ♩ = '+bpm};
+}
+function showDifficulty() {
+  if(!studying()) return;
+  const hand=field('hands');
+  const lines=exercise.notes.filter((line,i)=>hand==='both'||(i%2?'left':'right')===hand);
+  byId('difficulty-report').textContent=rhythmOnly()?'В режиме хлопков оценивается только ритм.':
+    difficultyOf(lines,exercise.beats,numeric('tempo')).text;
+}
+listen('tempo',showDifficulty,'change');
 function selectShelf() {
   options('work-select',collections.get(field('shelf')).map(r=>[r.id,r.name]));
   selectWork();
@@ -133,6 +167,8 @@ function initStudy() {
     const notes=plans.flatMap(p=>p.lines.filter(Boolean).flat()).filter(n=>n.pitch);
     const smallest=Math.min(...notes.map(n=>duration[n.value]));
     const tags=[r.section,smallest>=1?'Ритм · от четвертей':smallest>=.5?'Ритм · до восьмых':'Ритм · мелкие длительности'];
+    const grade=Math.max(...plans.map(p=>difficultyOf(p.lines,p.lines[0].at(-1).beat).grade));
+    tags.push('Сложность '+grade+'/5');
     if(notes.some(n=>n.tie)) tags.push('Лиги');
     if(notes.some(n=>n.chord)) tags.push('Созвучия');
     if(notes.some(n=>n.value==='te')) tags.push('Триоли');
@@ -215,6 +251,7 @@ function transposeTest() {
   return studying() && +field('shift')!==0 && byId('transpose-test').checked && !rhythmOnly();
 }
 function drawStudy(container,reveal=false) {
+  showDifficulty();
   const {source,notes,measures,signs}=transposeTest() && !reveal ? studyTask(0) : exercise;
   const hand=field('hands');
   byId('transpose-test').parentElement.hidden=!+field('shift') || rhythmOnly();

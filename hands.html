@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аппликатура в движении · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="hands.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Школа">
+        <a href="path.html">180 занятий</a>
+        <a href="course.html">Программа</a>
+        <a href="theory.html">Теория</a>
+        <a href="hands.html">Аппликатура</a>
+        <a href="ear.html">Подбор</a>
+        <a href="writing.html">Композиция</a>
+        <a href="editor.html">Редактор</a>
+        <a href="training.html">Проверка</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Аппликатура в движении</h1>
+      <p>Смотри сверху, со стороны пианиста. Цифра 1 обозначает большой палец, 5 — мизинец. Остановись перед переносом и сначала представь следующую позицию.</p>
+      <nav class="actions" aria-label="На странице">
+        <a href="#fingers">Пальцы над клавиатурой</a>
+        <a href="#finger-compare">Как выбрать аппликатуру</a>
+      </nav>
+    </header>
+    <noscript>Для интерактивных занятий и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
+    <section class="tool" id="fingers">
+      <h2>Пальцы над клавиатурой</h2>
+      <div class="controls">
+        <label class="wide-field">Движение<select id="motion"></select></label>
+        <label>Темп, ♩/мин<input id="speed" type="number" min="30" max="120" value="60"></label>
+        <label class="check"><input type="checkbox" id="repeat">Четыре прохода</label>
+      </div>
+      <svg id="hand-stage" viewBox="0 0 840 348" role="img" aria-label="Положение рук и выделенные клавиши фортепиано"></svg>
+      <div class="controls">
+        <button class="button primary" id="run">Показать со звуком</button>
+        <button class="button" id="previous">← Назад</button>
+        <button class="button" id="forward">Вперёд →</button>
+        <button class="button" id="beginning">К началу</button>
+      </div>
+      <output id="current" class="feedback" aria-live="polite"></output>
+      <p class="exercise" id="advice"></p>
+      <div id="hand-score" class="score"></div>
+      <p class="caption">Это схема перемещения и порядка пальцев. Размер кисти и траектория условны. При игре оставь кисть подвижной и подбери комфортное расстояние до клавиш.</p>
+    </section>
+    <section class="tool" id="finger-compare">
+      <h2>Как выбрать аппликатуру</h2>
+      <p>В мелодии до–ре–ми–фа–соль–ля–соль–фа сначала попробуй перенос после ми, затем после ре. Спой верхнюю ноту и сыграй к ней без акцента на большом пальце. Запиши оба варианта в одинаковом темпе.</p>
+      <div class="controls"><button id="version-a" class="button">А · 1 2 3 1 2 3 2 1</button><button id="version-b" class="button">Б · 1 2 1 2 3 4 3 2</button></div>
+      <p>Выбери вариант, в котором легче связать звуки и сохранить направление фразы. Повтори его трижды, затем убери подсказку и перенеси мелодию на октаву.</p>
+      <a href="practice.html#scale-title">Применить в гаммах →</a>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

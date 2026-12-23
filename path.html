@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>180 занятий за фортепиано · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="path.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Школа">
+        <a href="path.html">180 занятий</a>
+        <a href="course.html">Программа</a>
+        <a href="theory.html">Теория</a>
+        <a href="hands.html">Аппликатура</a>
+        <a href="ear.html">Подбор</a>
+        <a href="writing.html">Композиция</a>
+        <a href="editor.html">Редактор</a>
+        <a href="training.html">Проверка</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>180 занятий за фортепиано</h1>
+      <p>Шесть месяцев по 30 занятий. Выбирай свой темп. Каждый цикл из шести дней начинается с новой задачи и заканчивается маленьким выступлением.</p>
+      <nav class="actions" aria-label="На странице">
+        <a href="#today">Сегодня за инструментом</a>
+        <a href="#roadmap">Карта обучения</a>
+        <a href="#exams">Восемь экзаменов</a>
+        <a href="#workbook">Рабочая тетрадь</a>
+      </nav>
+    </header>
+    <noscript>Для интерактивных занятий и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
+    <section class="tool" id="today">
+      <h2>Сегодня за инструментом</h2>
+      <div class="controls">
+        <label>Мой маршрут<select id="track"></select></label>
+        <label>Месяц<select id="month"></select></label>
+        <label>Занятие<select id="day"></select></label>
+      </div>
+      <div class="progress-track"><progress id="journey" max="180" value="0"></progress><output id="count"></output></div>
+      <h3 id="focus" aria-live="polite"></h3>
+      <p class="caption">Ориентир на сегодня — 30 минут. Ссылки открывают материал в новой вкладке. Можно разбить занятие на несколько подходов.</p>
+      <div id="agenda"></div>
+      <p class="exercise" id="goal"></p>
+      <div class="controls">
+        <button class="button" id="back">← Назад</button>
+        <button class="button primary" id="finish">Завершить занятие</button>
+        <button class="button" id="next">Вперёд →</button>
+        <a id="journal">В дневник</a>
+      </div>
+      <output id="path-status" role="status"></output>
+      <p class="caption">Дни и отметки общие для всех маршрутов и сохраняются в этом браузере. При смене маршрута меняются творческие задания. Отметки в основной программе независимы.</p>
+    </section>
+    <section class="tool" id="roadmap">
+      <h2>Карта обучения</h2>
+      <p>Выбери тему, чтобы открыть первое занятие цикла. Перед переходом проверь, какие навыки понадобятся. Можно вернуться к любому дню.</p>
+      <div id="cycles"></div>
+    </section>
+    <section class="tool" id="exams">
+      <h2>Восемь экзаменов</h2>
+      <p>Сначала ответь на два вопроса без подсказок. Затем сыграй задание и оцени себя по указанному критерию. Для зачёта нужны оба ответа и практический показ.</p>
+      <label class="choose">Ступень<select id="exam"></select></label>
+      <form id="exam-form">
+        <div id="questions"></div>
+        <label class="check"><input type="checkbox" id="performed"><span id="performance"></span></label>
+        <div class="controls"><button class="button primary">Проверить</button><a id="practical" target="_blank" rel="noopener">Открыть практику ↗</a><a id="revise">Повторить ступень</a></div>
+        <output class="feedback" id="verdict" role="status"></output>
+      </form>
+      <p id="passed"></p>
+    </section>
+    <section class="tool" id="workbook">
+      <h2>Рабочая тетрадь</h2>
+      <p>Восемь листов для занятий за инструментом. Напиши дату и темп, впиши ноты и отметь место, которое хочешь проверить завтра.</p>
+      <div class="controls">
+        <button class="button primary" id="worksheet">Лист выбранной ступени</button>
+        <button class="button" id="all-sheets">Печать всей тетради / PDF</button>
+        <a href="assets/klavir-workbook.pdf" download>Скачать тетрадь · PDF</a>
+      </div>
+      <div id="sheets"></div>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

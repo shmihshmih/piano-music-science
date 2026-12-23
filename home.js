@@ -5,6 +5,10 @@ function showProgress() {
   const stages = bookCatalog.filter(([url]) => url.startsWith('course.html#step-'));
   const count = stages.filter(([url]) => completed.includes(url.split('#')[1])).length;
   byId('progress').firstElementChild.textContent = count + ' из ' + stages.length;
+  try {
+    const plan = JSON.parse(localStorage.getItem('klavir-path-v1'));
+    if (plan?.day) byId('resume-path').textContent = 'Продолжить обучение · день ' + plan.day;
+  } catch {}
 }
 window.addEventListener('pageshow', showProgress);
 

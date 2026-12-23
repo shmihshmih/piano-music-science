@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Нотный редактор · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="midi-file.js"></script>
+  <script defer src="score-file.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Школа">
+        <a href="path.html">180 занятий</a>
+        <a href="course.html">Программа</a>
+        <a href="theory.html">Теория</a>
+        <a href="hands.html">Аппликатура</a>
+        <a href="ear.html">Подбор</a>
+        <a href="writing.html">Композиция</a>
+        <a href="editor.html">Редактор</a>
+        <a href="training.html">Проверка</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Нотный редактор</h1>
+      <p>Запиши небольшой фрагмент для двух рук. Сначала введи мелодию, затем выбери левую руку. Черновик останется в этом браузере.</p>
+      <nav class="actions" aria-label="На странице">
+        <a href="#notation-desk">Ввод нот</a>
+        <a href="#sheet">Партитура и разучивание</a>
+        <a href="#files">Сохранение и импорт</a>
+      </nav>
+    </header>
+    <noscript>Для интерактивных занятий и звука включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
+    <section class="tool" id="notation-desk">
+      <h2>Ввод нот</h2>
+      <div class="controls">
+        <label class="wide-field">Название<input id="title" type="text" maxlength="80"></label>
+        <label>Размер<select id="meter"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label>
+        <label>♩/мин<input id="bpm" type="number" min="35" max="200" value="80"></label>
+        <button id="sample" class="button">Пример</button>
+        <button id="blank" class="button">Новая пьеса</button>
+      </div>
+      <div class="controls">
+        <label>Партия<select id="side"><option value="0">Правая</option><option value="1">Левая</option></select></label>
+        <label>Такт<select id="bar"></select></label>
+        <label>Длительность<select id="length"></select></label>
+        <label>Чёрные клавиши<select id="alter"><option>Диезы ♯</option><option>Бемоли ♭</option></select></label>
+        <button id="rest" class="button">Пауза</button>
+        <label class="check"><input type="checkbox" id="stack">В аккорд</label>
+        <button id="tie" class="button">Лига</button>
+        <button id="undo" class="button">Отменить</button>
+      </div>
+      <div class="key-scroll"><div class="keys" id="editor-keys"></div></div>
+      <p class="caption">Нажми клавишу или подключи MIDI. Чтобы заменить или удалить знак, выбери его ниже. «В аккорд» добавляет звуки к выбранной или последней ноте той же длительности. Сними флажок для следующей ноты. «Лига» связывает два одинаковых соседних знака, начиная с выбранного. Свободное время такта заполняется паузами.</p>
+      <div class="chips" id="events"></div>
+      <div class="controls">
+        <button id="erase" class="button">Удалить знак</button>
+        <button id="add-bar" class="button">+ Такт</button>
+        <button id="drop-bar" class="button">Удалить такт</button>
+        <button id="midi-connect" class="button">Подключить MIDI</button>
+        <label class="check"><input type="checkbox" id="midi-sound" checked>Звук MIDI</label>
+      </div>
+      <p id="midi-status" role="status"></p>
+      <output class="feedback" id="edit-status" role="status"></output>
+    </section>
+    <section class="tool" id="sheet">
+      <h2>Партитура и разучивание</h2>
+      <div class="controls">
+        <label>Слушать и играть<select id="parts"><option value="both">Обе руки</option><option value="0">Правую</option><option value="1">Левую</option></select></label>
+        <label class="check"><input id="one" type="checkbox">Только выбранный такт</label>
+        <button id="hear" class="button primary">Слушать</button>
+        <button id="learn" class="button">Разучить на клавиатуре</button>
+      </div>
+      <p class="caption">В режиме разучивания играй нужные ноты по порядку в своём темпе. Одновременные звуки можно ввести по очереди. Нажатия не меняют партитуру.</p>
+      <div id="print-music" class="print-area">
+        <h3 id="score-title"></h3>
+        <div id="lines"></div>
+      </div>
+    </section>
+    <section class="tool" id="files">
+      <h2>Сохранение и импорт</h2>
+      <div class="controls">
+        <button class="button primary" id="print">Печать / PDF</button>
+        <button class="button" id="midi">Скачать MIDI</button>
+        <button class="button" id="xml">Скачать MusicXML</button>
+        <button class="button" id="json">Скачать черновик</button>
+        <label>Открыть файл<input type="file" id="import" accept=".musicxml,.xml,.json"></label>
+      </div>
+      <output id="file-status" role="status"></output>
+      <p>Открывай черновики Клавира и простые несжатые партитуры MusicXML (score-partwise). До 64 тактов, одна партия фортепиано, один голос на стан, постоянный размер и длительности от шестнадцатой. В аккорде до пяти звуков одной длительности. Лига продлевает созвучие целиком. Знаки показываются у нот. Динамика, повторы, текст и оформление оригинала не переносятся.</p>
+      <p class="caption">Импорт заменяет черновик. Вернуться можно через «Отменить». Сохрани файл перед переходом на другое устройство. <a href="https://www.w3.org/2021/06/musicxml40/tutorial/notation-basics/">Как устроена запись MusicXML · W3C</a></p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

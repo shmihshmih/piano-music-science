@@ -124,6 +124,7 @@
 .metric-row strong { display:block; font-size:1.55rem; font-variant-numeric:tabular-nums; }
 .take-row { border-top:1px solid var(--line); padding-top:.7rem; }
 .take-row span { flex:1 1 16rem; }
+#compare-takes label { min-width:0; max-width:100%; }
 #coach { margin-bottom:.8rem; }
 #trainer .key-scroll { overflow-x:auto; }
 .study-link { margin:0 0 .7rem; color:var(--green); }

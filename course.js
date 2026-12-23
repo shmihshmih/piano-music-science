@@ -1,5 +1,12 @@
 'use strict';
 
+document.querySelectorAll('.stage-foot').forEach((footer,i)=>{
+  const exam=document.createElement('a');
+  exam.href='path.html?exam='+(i+1)+'#exams';
+  exam.textContent='Экзамен '+(i+1);
+  footer.firstElementChild.after(exam);
+});
+
 function connectPitchComparison(section, low, high, firstNote) {
   const diagram = section.querySelector('.instrument-scroll');
   const table = diagram.querySelector('table');

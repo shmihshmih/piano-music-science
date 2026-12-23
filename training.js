@@ -133,7 +133,7 @@ function drawTask(reveal=false) {
   }));
 }
 function controlsRunning(running) {
-  for (const control of document.querySelectorAll('#study-panel :is(input,button,select), #take-list button,#take-actions button')) control.disabled=running;
+  for (const control of document.querySelectorAll('#study-panel :is(input,button,select), #take-list button,#take-actions button,#compare-takes :is(button,select)')) control.disabled=running;
   for (const id of ['mode','level','lines','pace','tempo','new','listen','start','answer','ratio','left','right','poly-tempo']) byId(id).disabled = running;
   byId('poly-play').disabled = running || (!byId('right').checked && !byId('left').checked);
   byId('finish').disabled = !running;
@@ -369,7 +369,7 @@ function finishAttempt(natural=false) {
   });
   if (a.isTimed) result.set('bpm',Math.round(60000/a.beatMs));
   coachAttempt(a,played,result);
-  completeTake(a,result.get('work'));
+  completeTake(a,result.get('work'),JSON.parse(result.get('skills')));
   byId('diary-link').href = 'session.html?'+result+'#diary';
   if (hiddenTask() || transposeTest()) drawTask(true);
   message(played.length===a.targets.length && !a.errors ? 'Все ноты найдены. Проверь результат ниже.' : 'Попытка завершена. Повтори или выбери новое задание.');
