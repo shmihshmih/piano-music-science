@@ -53,7 +53,7 @@ function setDrill() {
   showMusic(byId('drill-score'),upper,lower,'4/4',0,upper.split(' ').length > 10 ? 850 : 500);
   byId('drill-tip').textContent = tip;
   const poly = byId('skill').value === '9';
-  byId('drill-next').href = poly ? 'training.html#poly' : 'index.html#'+link;
+  byId('drill-next').href = poly ? 'training.html#poly' : chapterLink(link);
   byId('drill-next').textContent = poly ? 'Открыть сетку полиритмии' : 'Попробовать в другом примере';
 }
 ['skill','difficulty'].forEach(id => listen(id,setDrill,'change'));

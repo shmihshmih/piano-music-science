@@ -13,6 +13,7 @@ const spelled = (pitch) => pitch[0] + marks[pitch.slice(1)];
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
 const midiOf = (pitch, octave) => 12 * (octave + 1) + semitones[letters.indexOf(pitch[0])]
   + alteration[pitch.slice(1)];
+const noteMidi = (note) => note.midi ?? midiOf(note.pitch, note.octave);
 
 // A physical key and each exercise share the same tuning. Exercises use
 // a separate output so that a new example can stop the previous one.
@@ -122,18 +123,20 @@ function tone(midi, time, length, output, volume = .15, partials) {
 const click = (time, accent, output) => tone(accent ? 91 : 83, time, .055, output, accent ? .12 : .08, [1]);
 
 const keyboard = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const isBlack = (midi) => keyboard[midi % 12].endsWith('#');
 function midiLabel(midi) {
   const pitch = keyboard[midi % 12];
   return pitchName(pitch) + ' (' + spelled(pitch) + (Math.floor(midi / 12) - 1) + ')';
 }
 
-function makeKeyboard(container, low, high, whiteTotal, onPress) {
+function makeKeyboard(container, low, high, whiteTotal, onPress, { whiteOnly = false } = {}) {
   const keys = new Map();
   let whiteCount = 0;
   for (let midi = low; midi <= high; midi++) {
     const pitch = keyboard[midi % 12];
     const octave = Math.floor(midi / 12) - 1;
-    const black = pitch.endsWith('#');
+    const black = isBlack(midi);
+    if (whiteOnly && black) continue;
     const key = document.createElement('button');
     key.type = 'button';
     key.className = 'key ' + (black ? 'black-key' : 'white-key');

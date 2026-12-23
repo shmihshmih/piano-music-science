@@ -74,11 +74,16 @@ h1 { margin-block: .35rem .55rem; font-size: clamp(2.05rem, 5.4vw, 4.15rem); lin
 
 .sequencer { margin-top: 1.4rem; }
 .sequencer-heading h3, .preset-notes h3 { font-size: 1.04rem; }
-.bar-buttons { display: flex; gap: .35rem; }
-.bar-buttons button { min-height: 36px; font-size: .81rem; }
+.bar-buttons { display: flex; flex-wrap: wrap; gap: .35rem; }
+.bar-buttons button { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; font-size: .81rem; }
+.bar-buttons button:hover { border-color: #667653; }
 .bar-buttons button[aria-pressed="true"] { background: #2e3829; border-color: #667653; color: var(--accent); }
 .grid-scroll { overflow-x: auto; margin-block: .55rem .25rem; border-radius: 8px; }
 .grid { width: 100%; min-width: 670px; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.grid + .grid { margin-top: .75rem; }
+.grid caption { text-align: left; padding-block: .2rem .3rem; font-size: .84rem; font-weight: 650; }
+.grid caption span { position: sticky; left: .35rem; }
+.grid:has([data-current]) caption { color: var(--accent); }
 .grid th { font-weight: 650; }
 .grid .beats th { color: var(--muted); font: .73rem/1.5 ui-monospace, Consolas, monospace; padding-block: .1rem; }
 .grid .beats th:first-child { width: 97px; text-align: left; padding-left: .35rem; vertical-align: bottom; padding-bottom: .35rem; }
@@ -142,5 +147,7 @@ h1 { margin-block: .35rem .55rem; font-size: clamp(2.05rem, 5.4vw, 4.15rem); lin
   .transport { gap: .5rem; }
   .pattern-heading { gap: .2rem; }
   .playing-position { width: 100%; }
+  .bar-buttons { width: 100%; }
+  .bar-buttons button { flex: 1 0 auto; justify-content: center; padding-inline: .5rem; min-height: 42px; }
   .grid .lane, .grid .beats th:first-child { position: sticky; left: 0; z-index: 1; background: var(--field); }
 }

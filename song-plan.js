@@ -18,7 +18,7 @@ const songVoicings = {
   Bm: 'B2 B3 D4 F#4', Am6: 'A2 C4 E4 F#4',
   'A♭': 'Ab2 C4 Eb4 Ab4', 'D♭': 'Db3 Db4 F4 Ab4', 'B♭m/D♭': 'Db3 Db4 F4 Bb4',
   'E♭7': 'Eb3 Db4 G4 Bb4', 'A♭/E♭': 'Eb3 C4 Eb4 Ab4', 'E♭/G': 'G2 Bb3 Eb4 G4',
-  'A7/C♯': 'C#3 C#4 E4 G4'
+  'A7/C♯': 'C#3 C#4 E4 G4', 'F♯7': 'F#2 C#4 E4 A#4'
 };
 
 // Beats in the score are quarter notes. The pulse for 6/8 and 3/8 is a dotted quarter.

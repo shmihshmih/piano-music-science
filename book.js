@@ -1,10 +1,43 @@
 'use strict';
 
+function chapterLink(id) {
+  const topic = bookTopics.find(([, ,anchors]) => anchors.includes(id));
+  if (topic) return topic[0] === id+'.html' ? topic[0] : topic[0]+'#'+id;
+}
+
+const courseProgressKey = 'klavir-progress-v1';
+function getCourseProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(courseProgressKey));
+    if (Array.isArray(saved)) return saved;
+  } catch {
+    // A browser can restrict storage for a local file.
+  }
+  return [];
+}
+
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
+  if (page === 'index.html') {
+    function followBookmark() {
+      const id = location.hash.slice(1);
+      if (!id || document.getElementById(id)) return;
+      const target = chapterLink(id);
+      if (target) location.replace(target);
+    }
+    followBookmark();
+    window.addEventListener('hashchange', followBookmark);
+  }
   document.querySelectorAll('.top nav a').forEach(link => {
     if (link.getAttribute('href') === page) link.setAttribute('aria-current', 'page');
   });
+  for (const article of document.querySelectorAll('#repertoire article.tool[id], #arrangements article.tool[id], article[id^="song-"]')) {
+    const link = document.createElement('a');
+    link.className = 'button study-link';
+    link.href = 'training.html?study=' + encodeURIComponent(article.id) + '#trainer';
+    link.textContent = article.id.startsWith('song-') ? 'Разучить песню с проверкой' : 'Разучить фрагмент с проверкой';
+    article.querySelector('h2').after(link);
+  }
   const button = document.createElement('button');
   button.className = 'book-open';
   button.textContent = 'Оглавление и поиск';
@@ -23,12 +56,9 @@
   const contents = document.createElement('nav');
   contents.className = 'book-topics';
   contents.setAttribute('aria-label','Разделы основного курса');
-  const topics = {course:'Программа',piano:'Пианино',notation:'Словарь',practice:'Тренажёры',
-    'piano-exercises':'Практика игры',repertoire:'Классика',arrangements:'Переложения',
-    songs:'Песни', 'kids-songs':'Детские песни','new-year-songs':'Новогодние песни','music-workshop':'Мастерская',sources:'Источники'};
-  for (const [id,name] of Object.entries(topics)) {
+  for (const [url,name] of bookTopics) {
     const link = document.createElement('a');
-    link.href = 'index.html#'+id;
+    link.href = url;
     link.textContent = name;
     link.addEventListener('click',()=>dialog.close());
     contents.append(link);

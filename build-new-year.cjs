@@ -1,16 +1,17 @@
 'use strict';
 
-// Build the printable duet collection from the same melodies and basses as the page.
+// Run with --russian for the anthem and folk songs. Both books use the scores on the page.
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
 async function build() {
+  const collection = process.argv.includes('--russian') ? 'russian' : 'new-year';
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
     const page = await browser.newPage();
-    await page.goto(pathToFileURL(path.join(__dirname,'index.html')).href);
+    await page.goto(pathToFileURL(path.join(__dirname,collection+'-songs.html')).href);
     await page.emulateMedia({media:'print'});
     await page.addStyleTag({content:`
       @page { size:A4; margin:0; }
@@ -36,17 +37,22 @@ async function build() {
       .sheet .hint { background:#edf2eb; border-left:2pt solid #759480; padding:2mm 3mm; }
       .sheet canvas { width:100%; height:auto; }
     `});
-    await page.evaluate(() => {
-      const songs = [...document.querySelectorAll('#new-year-songs article')];
+    await page.evaluate(collection => {
+      const group = document.getElementById(collection+'-songs');
+      const book = 'Клавир · ' + group.querySelector('h1').textContent;
+      const songs = [...group.querySelectorAll('article')];
       const sheets = [];
       const editions = songs.map(article => ({article, piano:false}));
       for (const article of songs.filter(a => a.dataset.piano)) editions.push({article, piano:true});
       for (const {article,piano} of editions) {
         const {keySigns, refrain} = article.dataset;
         const plan = songPlan(article);
-        const title = article.querySelector('h3').textContent;
+        const title = article.querySelector('h2').textContent;
         const section = Number(refrain) - 1;
-        const rows = plan.ranges(4);
+        // Keep the anthem's final two bars together and the birch song's three-bar phrases intact.
+        const breaks = new Set(refrain ? [section] : []);
+        if (article.id==='song-anthem') breaks.add(plan.bars.length-2);
+        const rows = plan.ranges(article.id==='song-birch' ? 3 : 4, breaks);
         const pages = rows.length > 4 ? [
           [rows.filter(row => row.first < section), 'Куплет'],
           [rows.filter(row => row.first >= section), 'Припев']
@@ -54,9 +60,10 @@ async function build() {
         for (const [systems,part] of pages) {
           const sheet = document.createElement('section');
           sheet.className = 'sheet';
-          sheet.innerHTML = '<header><span>Клавир · Новогодние песни</span><span></span></header>' +
+          sheet.innerHTML = '<header><span></span><span></span></header>' +
             '<h1></h1><p class="credit"></p><div class="systems"></div><p class="hint"></p>' +
             '<div class="edition"></div><footer><span>Учебное переложение · аппликатура правой руки добавлена для занятий</span><span></span></footer>';
+          sheet.querySelector('header span').textContent = book;
           const unit = plan.bars[0].quarters === 1.5 ? 'Четверть с точкой' : 'Четверть';
           sheet.querySelector('header span:last-child').textContent =
             unit + ' = ' + [...new Set(plan.bars.map(b => b.bpm))].join(' → ');
@@ -65,11 +72,17 @@ async function build() {
           sheet.querySelector('.hint').textContent = article.querySelector('.song-hint').textContent;
           const source = article.querySelector('.song-source').cloneNode(true);
           sheet.querySelector('.edition').append(article.querySelector('.song-edition p').cloneNode(true), source);
+          for (const link of article.querySelectorAll('.song-melody, .song-lyrics')) {
+            sheet.querySelector('.edition').append(' · ', link.cloneNode(true));
+          }
           if (piano) {
             sheet.querySelector('header span').textContent = 'Клавир · Приложение · Фортепиано для двух рук';
             sheet.querySelector('.hint').textContent = article.dataset.pianoHint;
-            sheet.querySelector('.edition p').textContent = 'Фортепианная партия по нотам «Ёлочки». Вокальную партию можно спеть по верхней строке учебного переложения.';
-            sheet.querySelector('footer span').textContent = 'Сопровождение для певца · правая и левая руки';
+            sheet.querySelector('.edition p').textContent = collection==='russian'
+              ? 'Партии обеих рук из печатных нот. Сравни верхний голос с мелодией в основной части сборника.'
+              : 'Фортепианная партия по нотам «Ёлочки». Вокальную партию можно спеть по верхней строке учебного переложения.';
+            sheet.querySelector('footer span').textContent = collection==='russian'
+              ? 'Фортепиано · правая и левая руки' : 'Сопровождение для певца · правая и левая руки';
           } else if (plan.piano) {
             sheet.querySelector('.edition p').append(' Фортепианная партия для обеих рук приведена в приложении.');
           }
@@ -118,15 +131,15 @@ async function build() {
         }
       }
       sheets.forEach((s,i)=>s.querySelector('footer span:last-child').textContent=(i+1)+' / '+sheets.length);
-      document.title='Клавир · Новогодние песни для двух рук';
+      document.title=book+' для двух рук';
       document.body.replaceChildren(...sheets);
-    });
+    },collection);
     const pages = await page.locator('.sheet').evaluateAll(sheets => sheets.map(el=>el.scrollHeight-el.clientHeight));
-    assert.equal(pages.length,11);
+    assert.equal(pages.length,collection==='russian' ? 6 : 11);
     assert.ok(pages.every(px=>px<=1),'The score exceeds A4 height');
     const pdf = await page.pdf({preferCSSPageSize:true,printBackground:true});
     assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length,pages.length);
-    require('node:fs').writeFileSync(path.join(__dirname,'assets','new-year-piano.pdf'),pdf);
+    require('node:fs').writeFileSync(path.join(__dirname,'assets',collection+'-piano.pdf'),pdf);
   } finally {
     await browser.close();
   }

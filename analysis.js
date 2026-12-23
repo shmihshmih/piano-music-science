@@ -53,7 +53,7 @@ function paintStudy() {
   byId('listen-for').textContent=tip;
   byId('answer').textContent=answer;
   byId('open-study').href='training.html?study='+id+'#trainer';
-  byId('original').href='index.html#'+id;
+  byId('original').href=chapterLink(id);
 }
 byId('layers').addEventListener('change',paintStudy);
 listen('piece',()=>{byId('explain').open=false;},'change');

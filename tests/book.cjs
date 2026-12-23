@@ -22,9 +22,19 @@ test('Клавир · локальный учебник', async t => {
 
   await t.test('Оглавление, якоря, поиск и ширина страниц', async () => {
     await open('index.html');
+    const topics = await page.locator('.top nav a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    assert.equal(new Set(topics).size,14);
+    assert.ok(topics.every(file => /^[\w-]+\.html$/.test(file) && file!=='index.html'));
+    assert.deepEqual(await page.locator('.book-topics a').evaluateAll(links => links.map(a => a.getAttribute('href'))),topics);
+    assert.equal(await page.locator('article').count(),0);
     const urls = await page.evaluate(() => bookCatalog.map(([url]) => url));
-    for (const file of new Set([...urls.map(url => url.split('#')[0]),'scores.html'])) {
+    for (const file of new Set(['index.html',...topics,...urls.map(url => url.split('#')[0]),'scores.html'])) {
       await open(file);
+      if (topics.includes(file)) {
+        assert.equal(await page.locator('main h1').count(),1,file);
+        assert.equal(await page.locator('.masthead [aria-current="page"]').getAttribute('href'),file);
+        assert.ok(await page.locator('.masthead a[href="index.html"]').count(),file);
+      }
       const anchors = urls.filter(url => url.startsWith(file+'#')).map(url => url.split('#')[1]);
       const missing = await page.evaluate(ids => ids.filter(id =>
         !document.getElementById(id) && ![...document.querySelectorAll('#mode option')].some(o => o.value===id)
@@ -39,6 +49,86 @@ test('Клавир · локальный учебник', async t => {
     await page.fill('#book-query', 'первые шаги в джазе');
     await page.locator('.book-list a').first().click();
     await page.waitForSelector('#jazz:visible');
+    assert.equal(page.url(),new URL('course.html#jazz',root).href);
+  });
+
+  await t.test('Старые закладки, прогресс курса и переход к сыгранной ноте', async () => {
+    await open('index.html#lesson-14');
+    await page.waitForURL('**/course.html#lesson-14');
+    await page.waitForSelector('#lesson-14:visible');
+    await page.check('#step-5 .stage-check input');
+    await page.click('.brand');
+    assert.equal(await page.textContent('#progress strong'),'1 из 8');
+    await page.click('#keys [data-midi="65"]');
+    await page.click('#keys [data-midi="66"]');
+    await click('map-link');
+    assert.match(await page.textContent('#map-note'),/F4/);
+    await page.click('.top a[href="practice.html"]');
+    await click('start-practice');
+    await page.click('#full-keys [data-midi="60"]');
+    await page.click('#full-keys [data-midi="62"]');
+    assert.match(await page.textContent('#practice-progress'),/Ноты 2 из/);
+    await click('map-link');
+    assert.match(await page.textContent('#map-note'),/D4/);
+    await open('index.html#notation-sharp');
+    await page.waitForURL('**/notation.html#notation-sharp');
+    await page.waitForSelector('#notation-sharp:visible');
+  });
+
+  await t.test('Барабанные паттерны · оба такта, редактирование и воспроизведение', async () => {
+    await open('beats.html?lofi=82');
+    assert.equal(await page.inputValue('#tempo'),'82');
+    assert.equal(await page.locator('.genre-button').count(),31);
+    assert.equal(await page.locator('#genre-select option').count(),31);
+    const invalid = await page.evaluate(() => genres.filter(preset => preset.bars.length!==2 ||
+      preset.bars.some(bar => tracks.some(({key}) => {
+        const steps=bar[key].map(Math.abs);
+        return new Set(steps).size!==steps.length || steps.some(i=>!Number.isInteger(i) || i<1 || i>16);
+      }))).map(preset=>preset.name));
+    assert.deepEqual(invalid,[]);
+
+    const view = value => page.click(`.bar-buttons [data-bar="${value}"]`);
+    const tables = page.locator('table.grid');
+    assert.equal(await tables.count(),1);
+    assert.equal(await tables.getAttribute('aria-label'),'Такт 1');
+    await view('1');
+    assert.equal(await tables.getAttribute('aria-label'),'Такт 2');
+    await view('both');
+    await page.click('[data-genre="Funk"]');
+    assert.deepEqual(await tables.locator('caption').allTextContents(),['Такт 1','Такт 2']);
+    assert.equal(await tables.locator('.step').count(),160);
+    const original = await page.inputValue('#step-sheet');
+    const kick = bar => page.locator(`[data-measure="${bar}"] [data-step="1"] [data-lane="0"]`);
+    await kick(1).click();
+    assert.equal(await kick(0).getAttribute('data-hit'),'0');
+    assert.equal(await kick(1).getAttribute('data-hit'),'2');
+    await view('1');
+    await kick(1).click();
+    await view('both');
+    assert.equal(await kick(1).getAttribute('data-hit'),'1');
+    const sheet = await page.inputValue('#step-sheet');
+    assert.equal(sheet.split('Такт 2')[0], original.split('Такт 2')[0]);
+    assert.match(sheet.split('Такт 2')[1],/Kick .*тихо 2/);
+    await click('reset');
+    assert.equal(await page.inputValue('#step-sheet'),original);
+    await page.fill('#tempo','200');
+    await click('play');
+    for (const bar of [0,1]) {
+      await page.waitForSelector(`[data-measure="${bar}"] th[data-current]`);
+      assert.equal(await page.locator('.step[data-current]').count(),5);
+    }
+    await click('play');
+    assert.equal(await page.locator('[data-current]').count(),0);
+    await page.setViewportSize({width:375,height:800});
+    await select('genre-select','One Drop');
+    assert.ok(await page.evaluate(() => {
+      const scroller = document.querySelector('.grid-scroll');
+      scroller.scrollLeft = scroller.scrollWidth;
+      const [first,second] = [...scroller.querySelectorAll('.grid')].map(e=>e.getBoundingClientRect());
+      return first.bottom<=second.top && first.left===second.left && scroller.scrollLeft>0 &&
+        document.body.scrollWidth<=innerWidth;
+    }));
+    await page.setViewportSize({width:1280,height:800});
   });
 
   await t.test('Упражнения и стили имеют полные такты', async () => {
@@ -54,11 +144,8 @@ test('Клавир · локальный учебник', async t => {
     for (const hands of lengths) assert.deepEqual(hands, [[4,8],[4,8]]);
   });
 
-  await t.test('Новогодние песни · размер, аппликатура, партии и проигрывание', async () => {
-    await open('index.html#new-year-songs');
-    const songs = page.locator('#new-year-songs article');
-    assert.equal(await songs.count(),8);
-    const issues = await page.evaluate(() => {
+  await t.test('Новогодние песни, гимн и народные песни · размер, аппликатура, партии и проигрывание', async () => {
+    const checkSongs = () => page.evaluate(() => {
       const bad = [];
       // Expected lengths are in quarters, including each written pickup and partial bar.
       const fill = (n, v) => Array(n).fill(v);
@@ -70,11 +157,15 @@ test('Клавир · локальный учебник', async t => {
         jingle: [-4, 'Eb4', fill(32,2), ['2/4']],
         deck: [-1, 'C5', fill(16,4), ['4/4']],
         wish: [1, 'D4', [1,...fill(7,3),2,1,...fill(7,3),2], ['3/4']],
-        auld: [-1, 'C4', [.5,...fill(7,2),1.5,.5,...fill(8,2)], ['2/4']]
+        auld: [-1, 'C4', [.5,...fill(7,2),1.5,.5,...fill(8,2)], ['2/4']],
+        anthem: [0, 'G4', [.5,...fill(21,4)], ['4/4']],
+        birch: [1, 'B4', fill(12,2), ['2/4']],
+        garden: [1, 'G4', fill(8,2), ['2/4']],
+        seni: [0, 'G4', [1,...fill(7,2),1], ['2/4']]
       };
       const originalDraw = window.drawScore;
       try {
-        for (const article of document.querySelectorAll('#new-year-songs article')) {
+        for (const article of document.querySelectorAll('#new-year-songs article, #russian-songs article')) {
           const id = article.id.slice(5);
           const [key, start, lengths, meters] = expected[id];
           const plan = songPlan(article);
@@ -83,8 +174,16 @@ test('Клавир · локальный учебник', async t => {
           if (Number(article.dataset.keySigns)!==key || melody[0].pitch+melody[0].octave!==start ||
               melody.some(n => n.pitch && !(n.finger>=1 && n.finger<=5)) ||
               !source?.href.startsWith('https://') || plan.bars.length!==lengths.length) bad.push(id);
-          if (['little-tree','fir-tree'].includes(id) && (!plan.piano?.some(n=>n.chord) ||
+          if (article.closest('#russian-songs')) {
+            const lyrics = article.querySelector('.song-lyrics');
+            if (!lyrics?.href.startsWith('https://') || lyrics.href===source.href) bad.push(id+' lyrics');
+          }
+          if (['little-tree','fir-tree','garden'].includes(id) && (!plan.piano?.some(n=>n.chord) ||
               !article.querySelector('option[value="piano"]'))) bad.push(id+' piano');
+          if (id==='anthem' && (plan.bars[9].number!==9 || !melody.at(-4).tie ||
+              melody.at(-4).pitch!=='C' || melody.at(-4).octave!==5)) bad.push('anthem ending');
+          if (id==='garden' && plan.piano.some((n,i)=>n.pitch &&
+              noteMidi(noteHeads(n).at(-1))!==noteMidi(melody[i]))) bad.push('garden tune');
           if (id==='forest-scent' && Math.abs(plan.time-19)>1e-6) bad.push('6/8 pulse');
           if (id==='winter' && (Math.abs(plan.seconds(36)-36*60/76)>1e-6 ||
               Math.abs(plan.time-plan.seconds(36)-16*60/124)>1e-6 ||
@@ -115,7 +214,11 @@ test('Клавир · локальный учебник', async t => {
       } finally { window.drawScore=originalDraw; }
       return bad;
     });
-    assert.deepEqual(issues,[]);
+    for (const [collection,count] of [['russian-songs',4],['new-year-songs',8]]) {
+      await open(collection+'.html');
+      assert.equal(await page.locator('#'+collection+' article').count(),count);
+      assert.deepEqual(await checkSongs(),[]);
+    }
     const attacks = await page.evaluate(() => {
       const plan = songPlan(document.querySelector('#song-winter'));
       const originalTone = window.tone;
@@ -130,7 +233,7 @@ test('Клавир · локальный учебник', async t => {
     assert.equal(attacks.length,2);
     assert.ok(Math.abs(attacks[0].start - 35.5*60/76)<1e-6);
     assert.ok(Math.abs(attacks[0].length - (.5*60/76 + .43*60/124))<1e-6);
-    for (const [file,pages] of [['new-year-piano',11],['auld-lang-syne-1849',3],['pierpont-1857',4]]) {
+    for (const [file,pages] of [['new-year-piano',11],['auld-lang-syne-1849',3],['pierpont-1857',4],['russian-piano',6]]) {
       const pdf = await readFile(new URL('assets/'+file+'.pdf',root));
       assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length,pages);
     }
@@ -143,6 +246,27 @@ test('Клавир · локальный учебник', async t => {
     await page.setViewportSize({width:375,height:800});
     await page.waitForFunction(()=>document.querySelectorAll('#song-wish .song-line').length===16);
     await page.setViewportSize({width:1280,height:800});
+  });
+
+  await t.test('Гимн и народные песни · поиск, проигрывание и тренажёр', async () => {
+    await open('index.html');
+    await page.click('.masthead .book-open');
+    await page.fill('#book-query','гимн Александров');
+    await page.click('.book-list a[href="russian-songs.html#song-anthem"]');
+    await page.waitForURL('**/russian-songs.html#song-anthem');
+    assert.deepEqual(await page.locator('#song-anthem h3').allTextContents(),['Куплет','Припев']);
+    await page.selectOption('#song-garden select','piano');
+    const play = page.locator('#song-garden .controls button').first();
+    await play.click();
+    await page.waitForSelector('#song-garden .song-line.current');
+    await play.click();
+    await page.click('#song-birch .study-link');
+    await page.waitForSelector('#study-panel');
+    assert.equal(await page.inputValue('#work-select'),'song-birch');
+    assert.equal(await page.getAttribute('#lesson-back','href'),'russian-songs.html#song-birch');
+    await select('hands','left');
+    await select('to-bar',2);
+    assert.deepEqual(await page.evaluate(()=>exercise.events.map(n=>[n.midi,n.beats])),[[40,6],[47,6]]);
   });
 
   await t.test('Обращения сохраняют состав и выбранный бас', async () => {
@@ -186,7 +310,7 @@ test('Клавир · локальный учебник', async t => {
 
   await t.test('Перенос гаммы и пьесы сохраняет все ноты', async () => {
     for (const kind of ['scale','piece']) {
-      await open('index.html');
+      await open('practice.html');
       await select('practice-kind',kind);
       if (kind==='piece') await select('practice-piece','joy');
       else {
@@ -235,27 +359,33 @@ test('Клавир · локальный учебник', async t => {
     assert.match(await page.textContent('#collection'),/60 BPM/);
   });
 
-  await t.test('88 клавиш · одна вертикаль для двух станов и пианино', async () => {
-    await open('index.html#clef-map');
+  await t.test('Карта 52 белых клавиш · одна вертикаль для двух станов и пианино', async () => {
+    await open('piano.html#clef-map');
     await page.waitForSelector('#map-selection');
     assert.equal(await page.locator('#map-keys .white-key').count(),52);
-    assert.equal(await page.locator('#map-keys .black-key').count(),36);
+    assert.equal(await page.locator('#map-keys .black-key, #map-sign').count(),0);
+    assert.equal(await page.locator('#full-keys .black-key').count(),36);
+    assert.equal(await page.locator('#full-keys .key').count(),88);
     assert.match(await page.textContent('#map-treble'),/1-я добавочная снизу/);
     assert.match(await page.textContent('#map-bass'),/1-я добавочная сверху/);
     assert.ok(await page.evaluate(()=>byId('map-scroll').scrollWidth<=byId('map-scroll').clientWidth));
     await click('map-next');
-    assert.match(await page.textContent('#map-note'),/C♯4/);
-    await select('map-sign','flat');
-    assert.match(await page.textContent('#map-note'),/D♭4/);
-    assert.equal(await page.getAttribute('#map-keys [aria-pressed=true]','data-midi'),'61');
+    assert.match(await page.textContent('#map-note'),/D4/);
+    assert.equal(await page.getAttribute('#map-keys [aria-pressed=true]','data-midi'),'62');
     assert.match(await page.textContent('#map-treble'),/Под 1-й линией/);
-    await click('map-zoom');
+    await click('map-prev');
+    assert.match(await page.textContent('#map-note'),/C4/);
+    await page.click('#full-keys [data-midi="61"]');
+    assert.match(await page.textContent('#full-key-sound'),/C♯4/);
+    assert.match(await page.textContent('#map-note'),/C4/);
     await click('midi-connect');
     await page.evaluate(()=>playTestNote(53,76));
     assert.match(await page.textContent('#map-bass'),/4-я линия/);
-    await page.setViewportSize({width:375,height:800});
-    for (const sign of ['sharp','flat']) {
-      await select('map-sign',sign);
+    await page.evaluate(()=>playTestNote(54,76));
+    assert.match(await page.textContent('#map-note'),/F3/);
+    for (const width of [1280,375]) {
+      if (width===375) await click('map-zoom');
+      await page.setViewportSize({width,height:800});
       const bad=await page.evaluate(()=>{
         const issues=[];
         const notes=byId('map-staves');
@@ -263,8 +393,10 @@ test('Клавир · локальный учебник', async t => {
         const middle=rect=>rect.left+rect.width/2;
         const markers=[...document.querySelectorAll('.map-staff-area i')];
         for (let midi=21;midi<=108;midi++) {
+          if ([1,3,6,8,10].includes(midi%12)) continue;
           selectMapNote(midi);
           const pressed=byId('map-keys').querySelector('[aria-pressed=true]');
+          if (+pressed.dataset.midi!==midi) issues.push('Клавиша '+midi);
           const x=middle(pressed.getBoundingClientRect());
           const [top,bottom]=markers.map(el=>el.getBoundingClientRect());
           if (x<scroller.left || x>scroller.right || Math.abs(middle(top)-x)>1 ||
@@ -287,7 +419,7 @@ test('Клавир · локальный учебник', async t => {
     assert.ok(await page.isDisabled('#map-prev'));
     await click('map-c4');
     await page.locator('#map-keys [aria-pressed=true]').press('ArrowRight');
-    assert.match(await page.textContent('#map-note'),/D♭4/);
+    assert.match(await page.textContent('#map-note'),/D4/);
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     await page.setViewportSize({width:1280,height:800});
     const pdf=await readFile(new URL('assets/clef-map.pdf',root));
@@ -295,8 +427,12 @@ test('Клавир · локальный учебник', async t => {
   });
 
   await t.test('Из карточки к нотам · две руки, лиги, затакты, перенос и границы клавиатуры', async () => {
-    await open('index.html');
-    assert.equal(await page.locator('.study-link').count(),94);
+    let studyLinks=0;
+    for (const collection of ['repertoire','songs','kids-songs','new-year-songs','russian-songs','arrangements']) {
+      await open(collection+'.html');
+      studyLinks+=await page.locator('.study-link').count();
+    }
+    assert.equal(studyLinks,98);
     await page.click('#arr-joy .study-link');
     await page.waitForSelector('#study-panel');
     assert.equal(await page.evaluate(()=>exercise.events.length),19);
@@ -327,7 +463,7 @@ test('Клавир · локальный учебник', async t => {
       }
       return {checked,bad};
     });
-    assert.deepEqual(report,{checked:288,bad:[]});
+    assert.deepEqual(report,{checked:300,bad:[]});
     await open('training.html?study=song-winter&from=11&to=12&hands=right#trainer');
     assert.deepEqual(await page.evaluate(()=>exercise.measures.map(b=>b.meter)),['3/4','4/4']);
     assert.deepEqual(await page.evaluate(()=>exercise.events.filter(e=>e.midi===76).map(n=>n.beats)),[1]);

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёры · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="scales.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="piano.js"></script>
+  <script defer src="practice.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="course.html">Программа</a>
+        <a href="piano.html">Пианино</a>
+        <a href="notation.html">Словарь</a>
+        <a href="practice.html">Тренажёры</a>
+        <a href="piano-exercises.html">Практика игры</a>
+        <a href="music-workshop.html">Мастерская</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="tools" id="practice" aria-labelledby="practice-title">
+      <div class="shell">
+        <h1 class="section-title" id="practice-title">Тренажёры</h1>
+        <p class="section-intro">Читай, слушай и сразу проверяй себя.</p>
+        <p class="sound-error" id="sound-error" role="status" hidden>Звук не запустился. Проверь настройки звука в браузере и попробуй снова.</p>
+        <noscript><p>Включи JavaScript, чтобы открыть тренажёры со звуком и ответами.</p></noscript>
+        <section class="tool playground requires-js" id="playground" aria-labelledby="playground-title">
+          <h2 id="playground-title">Сыграй по нотам</h2>
+          <p><a href="training.html">Играть двумя руками и проверить ритм, длительности и динамику →</a></p>
+          <p>Выбери гамму или пьесу. Играй слева направо на MIDI-клавиатуре или на экране. Верная нота исчезает, при ошибке остаётся. Упражнение проверяет высоту и октаву, паузы пропускает.</p>
+          <div class="controls">
+            <label for="practice-kind">Материал <select id="practice-kind"><option value="scale">Гамма</option><option value="piece">Пьеса</option></select></label>
+            <div class="practice-options" id="practice-scale">
+              <label for="practice-mode">Вид <select id="practice-mode"></select></label>
+              <label for="practice-tonic">Тоника <select id="practice-tonic"></select></label>
+              <label for="practice-degree">Стартовая ступень <select id="practice-degree"></select></label>
+            </div>
+            <div class="practice-options" id="practice-repertoire" hidden>
+              <label for="practice-piece">Пьеса
+                <select id="practice-piece">
+                  <option value="answer">Вопрос и ответ</option>
+                  <option value="joy">Бетховен · К радости (тема)</option>
+                  <option value="blues">Блюзовый этюд</option>
+                </select>
+              </label>
+            </div>
+            <button type="button" class="button primary" id="start-practice">Начать</button>
+            <button type="button" class="button" id="listen-practice">Послушать пример</button>
+            <a class="button" id="timed-practice" href="training.html">Проверить в темпе →</a>
+          </div>
+          <div class="controls">
+            <label class="finger-option"><input id="show-fingers" type="checkbox" checked> Показывать аппликатуру</label>
+            <label for="practice-hand" id="practice-hand-control" hidden>Рука
+              <select id="practice-hand"><option value="right">Правая</option><option value="left">Левая</option></select>
+            </label>
+          </div>
+          <figure class="score practice-score">
+            <canvas id="practice-score" width="560" height="109" role="img" aria-label="Ноты упражнения"></canvas>
+          </figure>
+          <div id="practice-progress" class="practice-progress"></div>
+          <div id="finger-advice" class="finger-advice" aria-live="polite" hidden></div>
+          <output id="practice-feedback" class="feedback" aria-live="polite"></output>
+          <details class="full-piano" id="full-piano">
+            <summary>Полная клавиатура · 88 клавиш</summary>
+            <a id="map-link" href="piano.html#clef-map">Белые клавиши в двух ключах →</a>
+            <div class="key-scroll" id="key-scroll">
+              <div class="keys full-keys" id="full-keys" role="group" aria-label="Полная клавиатура от ля субконтроктавы до до пятой октавы"></div>
+            </div>
+            <div class="piano-hint">A0–C8 · Последняя нота <output id="full-key-sound">—</output></div>
+          </details>
+          <div class="controls midi-controls">
+            <button class="button" type="button" id="midi-connect">Подключить MIDI</button>
+            <label class="midi-audio"><input type="checkbox" id="midi-sound" checked> Звук MIDI на странице</label>
+            <output id="midi-status" role="status">Подключи клавиатуру по USB и разреши доступ в браузере.</output>
+          </div>
+        </section>
+        <div class="tool-grid requires-js">
+          <section class="tool" aria-labelledby="reading-title">
+            <h2 id="reading-title">Нота на стане</h2>
+            <p>Определи название ноты. Октава появится в ответе.</p>
+            <div class="controls">
+              <label for="clef">Ключ <select id="clef"><option value="treble">Скрипичный</option><option value="bass">Басовый</option></select></label>
+              <button class="button" type="button" id="new-note">Новая нота</button>
+            </div>
+            <canvas id="reading-score" width="320" height="94" role="img" aria-label="Нота для определения"></canvas>
+            <div class="choices" id="note-choices" role="group" aria-label="Варианты ответа"></div>
+            <output class="feedback" id="note-feedback" aria-live="polite"></output>
+          </section>
+
+          <section class="tool" aria-labelledby="scale-title">
+            <h2 id="scale-title">Конструктор гамм</h2>
+            <p>Выбери тонику, вид гаммы и руку. Сыграй по цифрам над нотами и сравни с образцом.</p>
+            <div class="controls">
+              <label for="tonic">Тоника <select id="tonic"></select></label>
+              <label for="mode">Вид <select id="mode"></select></label>
+              <label for="scale-degree">Стартовая ступень <select id="scale-degree"></select></label>
+              <label for="scale-hand">Пальцы <select id="scale-hand"><option value="right">Правая рука</option><option value="left">Левая рука</option></select></label>
+            </div>
+            <div class="score scale-score">
+              <div><span id="scale-up-label">Вверх</span><canvas id="scale-up" width="520" height="109" aria-hidden="true"></canvas></div>
+              <div><span id="scale-down-label">Вниз</span><canvas id="scale-down" width="520" height="109" aria-hidden="true"></canvas></div>
+            </div>
+            <output class="feedback" id="scale-result" aria-live="polite"></output>
+            <div class="controls">
+              <button class="button primary" type="button" id="play-scale">Сыграть гамму</button>
+              <button class="button" type="button" id="practice-this-scale">Тренировать гамму</button>
+            </div>
+          </section>
+
+          <section class="tool" aria-labelledby="ear-title">
+            <h2 id="ear-title">Интервалы на слух</h2>
+            <p>Выбери порядок звучания. Пропой оба звука и определи интервал.</p>
+            <div class="controls">
+              <label for="interval-set">Набор <select id="interval-set"><option value="basic">Терции, квинта, октава</option><option value="full">От секунды до октавы</option></select></label>
+              <label for="interval-order">Звуки <select id="interval-order"><option value="up">Снизу вверх</option><option value="down">Сверху вниз</option><option value="together">Одновременно</option></select></label>
+              <button class="button primary" type="button" id="new-interval">Новый интервал</button>
+              <button class="button" type="button" id="repeat-interval" disabled>Повторить</button>
+            </div>
+            <div class="choices" id="interval-choices" role="group" aria-label="Варианты ответа"></div>
+            <output class="feedback" id="interval-feedback" aria-live="polite"></output>
+          </section>
+
+          <section class="tool" aria-labelledby="harmony-ear-title">
+            <h2 id="harmony-ear-title">Аккорды и кадансы на слух</h2>
+            <p id="harmony-ear-guide">Определи вид трезвучия. Три звука прозвучат одновременно.</p>
+            <div class="controls">
+              <label for="harmony-ear-kind">Задание <select id="harmony-ear-kind"><option value="triad">Трезвучие</option><option value="cadence">Каданс</option></select></label>
+              <button class="button primary" type="button" id="new-harmony-ear">Новый пример</button>
+              <button class="button" type="button" id="repeat-harmony-ear" disabled>Повторить</button>
+            </div>
+            <div class="choices" id="harmony-ear-choices" role="group" aria-label="Варианты ответа"></div>
+            <output class="feedback" id="harmony-ear-feedback" aria-live="polite"></output>
+          </section>
+
+          <section class="tool" aria-labelledby="rhythm-title">
+            <h2 id="rhythm-title">Ритм и счёт</h2>
+            <p>Щелчки показывают доли, а ноты звучат поверх них. Сначала посчитай вслух, затем прохлопай рисунок.</p>
+            <div class="controls">
+              <label for="meter">Размер <select id="meter"><option>4/4</option><option>2/4</option><option>3/4</option><option>6/8</option></select></label>
+              <button class="button primary" type="button" id="play-rhythm">Послушать</button>
+            </div>
+            <canvas id="rhythm-score" width="480" height="94" aria-hidden="true"></canvas>
+            <p class="table-note" id="rhythm-text"></p>
+          </section>
+
+          <section class="tool" aria-labelledby="rhythm-dictation-title">
+            <h2 id="rhythm-dictation-title">Ритмический диктант</h2>
+            <p>Перед рисунком прозвучит один такт щелчков. Запиши два такта на одной высоте и сравни с ответом.</p>
+            <div class="controls">
+              <label for="rhythm-dictation">Размер <select id="rhythm-dictation"><option>2/4</option><option>3/4</option><option>6/8</option></select></label>
+              <button class="button primary" type="button" id="play-rhythm-dictation">Послушать</button>
+            </div>
+            <details id="rhythm-dictation-answer">
+              <summary>Ответ в нотах</summary>
+              <canvas id="rhythm-dictation-score" width="480" height="98" aria-hidden="true"></canvas>
+              <p id="rhythm-dictation-text"></p>
+            </details>
+          </section>
+
+          <section class="tool" aria-labelledby="dictation-title">
+            <h2 id="dictation-title">Мини-диктант</h2>
+            <p>Два такта в до мажоре, 4/4. Перед мелодией прозвучат до–ми–соль–до и четыре щелчка. Запиши ноты и ритм, затем сравни с ответом.</p>
+            <div class="controls">
+              <label for="dictation">Мелодия <select id="dictation"><option value="0">Первая</option><option value="1">Вторая</option><option value="2">Третья</option></select></label>
+              <button class="button primary" type="button" id="play-dictation">Послушать</button>
+            </div>
+            <details id="dictation-answer">
+              <summary>Ответ в нотах</summary>
+              <canvas id="dictation-score" width="480" height="94" aria-hidden="true"></canvas>
+              <p id="dictation-text"></p>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

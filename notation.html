@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Словарь нотных знаков · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="examples.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="course.html">Программа</a>
+        <a href="piano.html">Пианино</a>
+        <a href="notation.html">Словарь</a>
+        <a href="practice.html">Тренажёры</a>
+        <a href="piano-exercises.html">Практика игры</a>
+        <a href="music-workshop.html">Мастерская</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <p class="shell sound-error" id="sound-error" role="status" hidden>Звук не запустился. Проверь настройки звука в браузере и попробуй снова.</p>
+    <section class="shell notation" id="notation" aria-labelledby="notation-title">
+      <h1 class="section-title" id="notation-title">Словарь нотных знаков</h1>
+      <p class="section-intro">Найди незнакомый знак и проверь, как его читать, в <a href="#notation-example">разборе двух тактов</a>.</p>
+      <div class="notation-grid">
+        <section class="tool notation-group" aria-labelledby="notation-pitch-title">
+          <h2 id="notation-pitch-title">Ключи, высота и размер</h2>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Что означает</th></tr></thead>
+            <tbody>
+              <tr id="notation-treble"><th scope="row"><span class="notation-term"><canvas class="requires-js" width="48" height="47" data-notation-symbol="treble" aria-hidden="true"></canvas>Скрипичный ключ</span></th><td>Указывает соль первой октавы (G4) на второй линии снизу.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="48" height="47" data-notation-symbol="bass" aria-hidden="true"></canvas>Басовый ключ</span></th><td>Указывает фа малой октавы (F3) на четвёртой линии снизу, между двумя точками ключа.</td></tr>
+              <tr id="notation-meter"><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">4/4</span> Размер</span></th><td>Верхнее число задаёт количество длительностей в такте, нижнее — их вид. В 4/4 помещаются четыре четверти, в 6/8 — шесть восьмых.</td></tr>
+              <tr id="notation-sharp"><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">♯</span> Диез</span></th><td>Повышает ноту на полутон. Фа♯ — клавиша на полутон выше фа.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">♭</span> Бемоль</span></th><td>Понижает ноту на полутон. Си♭ — клавиша на полутон ниже си.</td></tr>
+              <tr id="notation-natural"><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">♮</span> Бекар</span></th><td>Отменяет повышение или понижение. Например, после фа♯ знак ♮ возвращает обычное фа.</td></tr>
+              <tr id="notation-accidentals"><th scope="row">Ключевые и случайные знаки</th><td>Знаки сразу после ключа действуют на ноты с этим названием во всех октавах. Случайный знак перед нотой действует в её октаве до тактовой черты или до следующего знака при этой же ноте.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="tool notation-group" aria-labelledby="notation-rhythm-title">
+          <h2 id="notation-rhythm-title">Длительности и паузы</h2>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Что означает</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="w" aria-hidden="true"></canvas>Целая</span></th><td>Четыре четверти. Пустая головка без штиля.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="h" aria-hidden="true"></canvas>Половинная</span></th><td>Две четверти. Пустая головка со штилем.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="q" aria-hidden="true"></canvas>Четверть</span></th><td>Одна четвертная доля. Закрашенная головка со штилем.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="e" aria-hidden="true"></canvas>Восьмая</span></th><td>Половина четверти. Один флажок или одно ребро в группе.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="s" aria-hidden="true"></canvas>Шестнадцатая</span></th><td>Четыре шестнадцатые составляют одну четверть. Два флажка или два ребра в группе.</td></tr>
+              <tr id="notation-dot"><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="dq" aria-hidden="true"></canvas>Точка справа</span></th><td>Прибавляет половину исходной длительности. Четверть с точкой равна трём восьмым.</td></tr>
+              <tr id="notation-rest"><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-q" aria-hidden="true"></canvas>Четвертная пауза</span></th><td>Одна четверть тишины. Продолжай считать пульс.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-e" aria-hidden="true"></canvas>Восьмая пауза</span></th><td>Половина четверти тишины.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-w" aria-hidden="true"></canvas>Целая пауза</span></th><td>Висит под линией. Длится четыре четверти, а сама в такте может обозначать целый такт тишины и в других размерах.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="rest-h" aria-hidden="true"></canvas>Половинная пауза</span></th><td>Лежит на линии. Длится две четверти.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">⌒</span> Связующая лига</span></th><td>Дуга между соседними нотами одной высоты. Нажми клавишу один раз и сложи длительности обеих нот.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="tool notation-group" aria-labelledby="notation-playing-title">
+          <h2 id="notation-playing-title">Темп, динамика и штрихи</h2>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Как сыграть</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">♩ = 72</th><td>Играй в темпе 72 четверти в минуту.</td></tr>
+              <tr><th scope="row"><i>rit.</i> / <i>a tempo</i></th><td>Постепенно замедлись / вернись к прежнему темпу.</td></tr>
+              <tr><th scope="row"><i>pp</i> · <i>p</i> · <i>mp</i> · <i>mf</i> · <i>f</i> · <i>ff</i></th><td>Очень тихо, тихо, умеренно тихо, умеренно громко, громко, очень громко.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">&lt;</span> Крещендо</span></th><td>Расходящиеся линии или <i>cresc.</i> — постепенно усиливай звук.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">&gt;</span> Диминуэндо</span></th><td>Сходящиеся линии или <i>dim.</i> — постепенно ослабляй звук.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">⌒</span> Лига фразы</span></th><td>Дуга над или под группой нот показывает, какие звуки объединить во фразу. Между нотами разной высоты она часто указывает играть связно.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">•</span> Стаккато</span></th><td>Точка над или под нотой — сыграй коротко и отделённо.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">—</span> Тенуто</span></th><td>Короткая черта над или под нотой — выдержи её полную длительность.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">&gt;</span> Акцент</span></th><td>Короткий знак у одной ноты — подчеркни её атаку.</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-fermata" aria-hidden="true"></span> Фермата</span></th><td>Дуга с точкой. Задержи ноту или паузу дольше записанной длительности.</td></tr>
+              <tr><th scope="row"><i>Ped.</i> / *</th><td>Нажми правую педаль у <i>Ped.</i> и отпусти её у звёздочки.</td></tr>
+              <tr><th scope="row">Цифры 1–5</th><td>Указывают пальцы рядом с нотами. 1 — большой, 2 — указательный, 3 — средний, 4 — безымянный, 5 — мизинец.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="tool notation-group" aria-labelledby="notation-order-title">
+          <h2 id="notation-order-title">Такты и повторы</h2>
+          <table>
+            <thead><tr><th scope="col">Знак</th><th scope="col">Куда идти дальше</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">|</span> Тактовая черта</span></th><td>Отделяет такты. Следующую долю считай как «раз».</td></tr>
+              <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">‖: &nbsp; :‖</span> Реприза</span></th><td>У черты с точками слева вернись к черте с точками справа. Если открывающей репризы нет, повтори от начала.</td></tr>
+              <tr><th scope="row">Вольты 1 и 2</th><td>Скобки над тактами показывают разные окончания. В первый раз сыграй первую вольту, после повтора перейди сразу ко второй.</td></tr>
+              <tr><th scope="row"><i>D.C.</i> / <i>D.S.</i></th><td>Вернись к началу (<i>Da capo</i>) или к знаку segno (<i>Dal segno</i>).</td></tr>
+              <tr><th scope="row"><i>Fine</i></th><td>Остановись здесь после возврата по указанию <i>D.C. al Fine</i> или <i>D.S. al Fine</i>.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="tool notation-group notation-example" id="ornaments" aria-labelledby="ornaments-title">
+        <h2 id="ornaments-title">Мелизмы и дополнительные знаки</h2>
+        <table>
+          <thead><tr><th scope="col">Знак</th><th scope="col">Как читать</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="notation-term"><i class="notation-glyph" aria-hidden="true">tr</i> Трель</span></th><td>Быстрое чередование основной ноты с верхней соседней. Начальная нота зависит от стиля. В аудиопримере трель на ми начинается с фа.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="mordent" aria-hidden="true"></canvas> Верхний мордент</span></th><td>Основная нота, верхняя соседняя и снова основная. В примере это ми–фа–ми.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="grace" aria-hidden="true"></canvas> Короткий форшлаг</span></th><td>Маленькая перечёркнутая нота перед основной. В этом варианте быстро сыграй ре, затем задержись на ми.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><canvas class="requires-js" width="28" height="36" data-notation-symbol="arpeggio" aria-hidden="true"></canvas> Арпеджиато</span></th><td>Волнистая линия слева от аккорда. Сыграй его звуки по очереди, обычно снизу вверх, и удержи аккорд.</td></tr>
+            <tr><th scope="row"><span class="notation-term"><span class="notation-glyph" aria-hidden="true">8va / 8vb</span> Октавный перенос</span></th><td>Под линией 8va над станом играй на октаву выше записи. Указание 8vb под станом означает на октаву ниже. Перенос действует до конца линии.</td></tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Прочитать и послушать мелизмы</summary>
+          <div class="ornament-examples">
+            <div>
+              <figure class="score" id="ornament-trill">
+                <canvas class="requires-js" width="365" height="94" data-score="F4/s/3 E4/s/2 F4/s/3 E4/s/2 F4/s/3 E4/s/2 F4/s/3 E4/s/2 |" data-meter="2/4" aria-hidden="true"></canvas>
+                <figcaption><strong>Трель.</strong> Четыре быстрых пары фа–ми.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="ornament-trill" data-beat-length=".48">Послушать трель</button>
+            </div>
+            <div>
+              <figure class="score" id="ornament-mordent">
+                <canvas class="requires-js" width="365" height="94" data-score="E4/s/2 F4/s/3 E4/dq/2 |" data-meter="2/4" aria-hidden="true"></canvas>
+                <figcaption><strong>Мордент.</strong> Короткие ми–фа, затем долгая нота ми.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="ornament-mordent" data-beat-length=".48">Послушать мордент</button>
+            </div>
+            <div>
+              <figure class="score" id="ornament-grace">
+                <canvas class="requires-js" width="365" height="94" data-score="D4/s/2 E4/s~/3 E4/dq |" data-meter="2/4" aria-hidden="true"></canvas>
+                <figcaption><strong>Форшлаг.</strong> Короткая ре перед ми, которую удерживает лига.</figcaption>
+              </figure>
+              <button class="button requires-js" type="button" data-score-example="ornament-grace" data-beat-length=".48">Послушать форшлаг</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="tool notation-example" id="notation-example" aria-labelledby="notation-example-title">
+        <h2 id="notation-example-title">Как пользоваться словарём</h2>
+        <p>Разбери два такта правой руки. Найди ключ и размер, отметь паузу и скажи, на каких долях нужно играть фа♯.</p>
+        <figure class="score" id="notation-score">
+          <canvas class="requires-js" width="480" height="92" data-score="E4/q/2 F#4/dq/3 G4/e/4 R/q | F4/q/2 F#4/q/3 Fn4/h/2 |" data-meter="4/4" role="img" aria-label="Скрипичный ключ, размер 4/4. Первый такт: четверть ми, четверть фа с диезом и точкой, восьмая соль, четвертная пауза. Второй такт: четверть фа без знака, четверть фа с диезом, половинная фа с бекаром. Все ноты первой октавы."></canvas>
+          <noscript><p>Скрипичный ключ, размер 4/4. Первый такт: четверть ми, фа♯ четверть с точкой, восьмая соль, четвертная пауза. Второй такт: четверть фа без знака, четверть фа♯, половинная фа♮. Все ноты первой октавы.</p></noscript>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="notation-score">Послушать два такта</button>
+        <details>
+          <summary>Проверить разбор</summary>
+          <ol>
+            <li><a href="#notation-treble">Скрипичный ключ</a> ставит соль первой октавы на вторую линию снизу. В размере <a href="#notation-meter">4/4</a> в каждом такте четыре четвертные доли.</li>
+            <li><strong>Первый такт.</strong> На «раз» сыграй ми, на «два» — фа с <a href="#notation-sharp">диезом</a>. Из-за <a href="#notation-dot">точки справа</a> держи фа♯ полторы доли, затем сыграй соль на «и» после «три». На «четыре» выдержи <a href="#notation-rest">четвертную паузу</a>.</li>
+            <li><strong>Второй такт.</strong> На «раз» сыграй обычное фа. <a href="#notation-accidentals">Действие диеза</a> из первого такта закончилось у черты. На «два» новый диез снова повышает фа. На «три» <a href="#notation-natural">бекар</a> отменяет диез, поэтому держи обычное фа до конца счёта «четыре».</li>
+          </ol>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

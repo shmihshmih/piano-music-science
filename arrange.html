@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Искусство аккомпанемента · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="arrange.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="harmony.js"></script>
+  <script defer src="study-scores.js"></script>
+  <script defer src="percussion.js"></script>
+  <script defer src="accompaniment.js"></script>
+  <script defer src="jazz-course.js"></script>
+  <script defer src="arrange-score.js"></script>
+  <script defer src="arrange-player.js"></script>
+  <script defer src="arrange.js"></script>
+</head>
+<body class="chapter" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="course.html">Курс</a><a href="songs.html">Песни</a>
+        <a href="arrange.html">Аккомпанемент</a><a href="ensemble.html">Ансамбль</a><a href="studio.html">Студия</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Искусство аккомпанемента</h1>
+      <p>Сыграй одну мелодию десятью способами. Начни с шагающего баса, перейди к страйду и послушай, как меняется ощущение пульса.</p>
+      <nav class="actions" aria-label="На странице">
+        <button class="button" id="listen-now">К нотам со звуком ↓</button>
+        <a href="#arranger">Конструктор</a><a href="#versions">Одна песня в 10 стилях</a>
+        <a href="#patterns">40 рисунков левой руки</a><a href="#jazz-course">30 занятий по джазу</a>
+      </nav>
+    </header>
+    <noscript>Для нот, воспроизведения и упражнений включи JavaScript.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="arranger">
+      <p class="kicker">01 · За фортепиано</p>
+      <h2>Конструктор аккомпанемента</h2>
+      <div id="lesson-guide" hidden>
+        <h3 id="lesson-heading"></h3>
+        <p id="lesson-explain"></p>
+        <p class="exercise" id="lesson-task"></p>
+        <div class="actions"><button class="button" id="previous">← Назад</button><button class="button" id="next">Дальше →</button><button class="button" id="return">Вернуться к мелодии</button></div>
+      </div>
+      <div id="editor">
+        <div class="controls">
+          <label class="wide-field">Мелодия<select id="source"></select></label>
+          <label>Гармония<select id="harmony"><option value="classic">Классическая</option><option value="pop">Поп</option><option value="jazz" selected>Джазовая</option><option value="blues">Блюзовая</option></select></label>
+          <label>Уровень<select id="level"><option>Начинающий</option><option selected>Средний</option><option>Продвинутый</option></select></label>
+        </div>
+        <div id="own-editor" hidden>
+          <p>Выбери аккорд и четыре четверти в каждом такте. Вводи в до мажоре. Тоника ниже переносит всю запись. Гармония меняет окраску выбранных аккордов.</p>
+          <div class="columns" id="own-bars"></div>
+        </div>
+        <div id="presets" role="group" aria-label="Готовые стили"></div>
+        <p id="style-note" class="caption"></p>
+        <div class="controls">
+          <label class="wide-field">Левая рука<select id="pattern"></select></label>
+          <label>Правая рука<select id="right"><option value="melody">Мелодия</option><option value="chords">Аккорды</option><option value="free">Моё соло</option></select></label>
+        </div>
+        <p class="exercise" id="tip"></p>
+      </div>
+      <div class="controls" id="sound-controls">
+        <label>Тоника<select id="key"></select></label>
+        <label>Ритм<select id="feel"><option value="straight">Ровный</option><option value="swing" selected>Свинг</option><option value="shuffle">Шаффл</option></select></label>
+        <label>Состав<select id="band"><option>Фортепиано</option><option>Дуэт · с ударными</option><option>Трио · с басом и ударными</option></select></label>
+        <label>Темп, BPM<input id="tempo" type="number" min="40" max="200" value="86"></label>
+        <label>Метроном<select id="click"><option value="off">Выкл.</option><option value="all">Все доли</option><option value="back">На 2 и 4</option></select></label>
+        <label class="check" id="delay-field" hidden><input type="checkbox" id="late">Правая чуть позже</label>
+      </div>
+      <div id="music-desk">
+        <div class="controls">
+          <button class="button primary" id="play">Послушать</button>
+          <label>Партии<select id="hands"><option value="both">Весь состав</option><option value="left">Только левая</option><option value="right">Только правая</option><option value="backing">Без правой</option></select></label>
+          <label>С такта<select id="from"></select></label><label>По такт<select id="to"></select></label>
+          <label>Проходы<select id="loops"><option>1</option><option>2</option><option>4</option><option value="loop">По кругу</option></select></label>
+          <button class="button" id="all-bars">Все такты</button>
+        </div>
+        <div class="desk-heading"><strong id="piece-name"></strong><span id="position"></span></div>
+        <div class="score practice-bars" id="sheet" aria-label="Ноты. Нажми на такт, чтобы выделить его"></div>
+        <p class="caption" id="score-help">Нажми на такт, чтобы разучить его отдельно. Цифры у нот подсказывают аппликатуру. Выбери удобные пальцы с учётом размера руки.</p>
+        <div class="strip">
+          <p id="key-label">Левая рука выделена золотым, правая зелёным.</p>
+          <div class="key-scroll"><div class="keys" id="arrange-keys" role="group" aria-label="Фортепиано"></div></div>
+        </div>
+      </div>
+      <div class="controls midi-controls">
+        <button class="button" id="midi-connect">Подключить MIDI</button>
+        <label class="check"><input type="checkbox" id="midi-sound" checked>Звук MIDI на странице</label>
+        <span class="caption" id="midi-status" role="status">Можно играть на экранных клавишах.</span>
+      </div>
+      <div class="controls">
+        <label>Проверять<select id="test-hand"><option value="left">Левую руку</option><option value="right">Правую руку</option><option value="both">Обе руки</option></select></label>
+        <button class="button primary" id="test-play">Сыграть с проверкой</button>
+        <button class="button" id="save-wav">Скачать WAV</button>
+        <a href="studio.html#sample">На SP-404MKII</a>
+      </div>
+      <output class="feedback" id="result" role="status"></output>
+      <output class="caption" id="saved" role="status"></output>
+      <details>
+        <summary>Как играть, тренироваться и сохранять</summary>
+        <p>Во время прослушивания меняй рисунок или готовый стиль. Новый вариант вступит со следующего такта. В вальсе последние две доли четырёхдольного такта сжимаются в одну. Метроном на слабых долях в 3/4 отмечает вторую.</p>
+        <p>На начальном уровне в левой остаются отдельные звуки и уменьшаются скачки, в правой аккорды сокращаются до двух нот. На продвинутом добавляются голоса в созвучиях и под мелодией. В режиме «Моё соло» верхний стан свободен для импровизации.</p>
+        <p>Символ над тактом показывает всю гармонию. Рисунок может брать только часть её звуков. Чтобы услышать терции, септимы и надстройки, выбери «Аккорды» для правой руки. Два символа в одном такте означают смену на третьей доле.</p>
+        <p>Проверка даёт такт отсчёта и играет остальные партии. Попади в высоту и момент нажатия каждой ноты, включая ноты аккордов. Длительности, пальцы и педаль не оцениваются. Для проверки берётся один проход. На экранной клавиатуре начни с одноголосной партии.</p>
+        <p>В WAV попадёт один проход выбранного фрагмента с отмеченными для прослушивания партиями, без метронома и отсчёта. Формат моно, 48 кГц, 16 бит. Сыгранные вживую ноты можно записать в <a href="ensemble.html#band">виртуальной группе</a>.</p>
+      </details>
+      <p id="source-note" class="caption"></p>
+    </section>
+    <section class="tool" id="versions">
+      <p class="kicker">02 · Сравнение на слух</p>
+      <h2>Одна песня в десяти стилях</h2>
+      <p>Возьми «В лесу родилась ёлочка». Найди в нотах затакт, спой первые четыре такта. Начни с сонатины и ноктюрна, затем сравни джаз, блюз и босанову. Кнопки ниже открывают эту песню в конструкторе.</p>
+      <div class="columns" id="versions-list"></div>
+      <p class="caption">В учебных переложениях размер 2/4 укрупнён до 4/4. Восьмые стали четвертями. Бас составлен заново по основным тонам аккордов. <a href="new-year-songs.html#song-fir-tree">Посмотреть издание в песеннике</a></p>
+    </section>
+    <section class="tool" id="patterns">
+      <p class="kicker">03 · Справочник</p>
+      <h2>40 рисунков левой руки</h2>
+      <p>Фактура показывает, как распределены мелодия, бас и средние голоса. Здесь рядом стоят способы разложить аккорд, ритмы и учебные примеры стилей. Попробуй каждый на своей мелодии.</p>
+      <div id="pattern-list"></div>
+    </section>
+    <section class="tool" id="jazz-course">
+      <p class="kicker">04 · Практика</p>
+      <h2>Школа джазового фортепиано</h2>
+      <p>Выбери занятие и открой его ноты. Объяснения даны для исходной тональности от до. В конструкторе можно перенести пример, разделить руки и повторить любую фразу.</p>
+      <div class="actions" id="lesson-nav"></div>
+      <div id="course-list"></div>
+    </section>
+    <section class="tool" id="arrange-reading">
+      <h2>Что почитать и послушать</h2>
+      <p>Для самостоятельной работы с басом подойдут <a href="https://jazzday.com/media/Linear-Bass-Line-Construction-Part-1-JB-Dyas-PhD-Revised-2020.pdf">упражнения Джей Би Дайаса</a> и <a href="https://www.music.ox.ac.uk/sites/g/files/vzsiac2616/files/music/documents/media/jazz_for_applicants.pdf">разбор двухдольного движения в Оксфорде</a>.</p>
+      <p>Сравни <a href="https://online.berklee.edu/takenote/basic-piano-voicing-techniques/">расположения голосов в Berklee</a>, <a href="https://www.learnjazzstandards.com/blog/drop-2-voicings/">примеры Drop 2</a> и <a href="https://pianowithjonny.com/piano-lessons/jazz-piano-comping-guide-beginner-to-pro/">ритмы компинга</a>. Для монтуно послушай <a href="https://online.berklee.edu/takenote/cuban-music-fusion-pianists-to-put-in-heavy-rotation/">подборку кубинских пианистов</a>.</p>
+      <p>Разбери другие варианты <a href="https://www.learnjazzstandards.com/blog/learning-jazz/jazz-theory/blues-chord-progressions/">блюзовой формы</a> и <a href="https://www.learnjazzstandards.com/blog/learning-jazz/jazz-advice/improvise-rhythm-changes-like-pro/">Rhythm Changes</a>. Затем запиши своё соло в <a href="ensemble.html#band">ансамбле</a>.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

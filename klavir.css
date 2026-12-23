@@ -36,7 +36,7 @@ h1 { margin-bottom:1.1rem; font-size:clamp(2.55rem,5.15vw,4.55rem); }
 .hero .button.primary { color:var(--deep); background:var(--lime); }
 .hero .button.primary:hover { background:#edfad0; }
 .hero .secondary-link { color:#f3faef; text-decoration:underline; font-size:.93rem; }
-.piano { scroll-margin-top:1rem; }
+#piano { margin-block:2.6rem; }
 .piano-frame { border:1px solid #759480; border-radius:13px; background:#152923; padding:.85rem .85rem .7rem; box-shadow:0 18px 35px #07161066; }
 .piano-top { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.15rem 1rem; margin-bottom:.6rem; }
 .piano-top h2 { margin:0; font-size:.94rem; font-weight:650; }
@@ -68,6 +68,7 @@ h1 { margin-bottom:1.1rem; font-size:clamp(2.55rem,5.15vw,4.55rem); }
 #midi-status { color:var(--muted); font-size:.9rem; overflow-wrap:anywhere; }
 .full-piano { margin:.75rem 0 0; border-radius:9px; background:var(--deep); color:var(--white); padding:.75rem .9rem; }
 .full-piano summary { color:var(--white); }
+.full-piano a { color:var(--lime); }
 .key-scroll { margin-top:.65rem; overflow-x:auto; padding-bottom:.3rem; scrollbar-color:#8daa9a var(--deep); }
 .full-keys { --white-keys:52; min-width:1040px; height:clamp(108px,12vw,150px); }
 .guitar-diagram { margin-top:1rem; }
@@ -121,7 +122,8 @@ h1 { margin-bottom:1.1rem; font-size:clamp(2.55rem,5.15vw,4.55rem); }
 .stage h2 { font-size:clamp(1.9rem,3.25vw,2.75rem); margin-bottom:.65rem; }
 .stage header > p:last-child { color:var(--muted); }
 .lesson { padding-top:1.35rem; margin-top:1.3rem; border-top:1px solid var(--line); }
-.lesson h3, .tool h3 { font-size:1.18rem; line-height:1.3; margin-bottom:.6rem; }
+.lesson h3, .tool h2, .chapter .tool h3 { font-size:1.18rem; line-height:1.3; margin-bottom:.6rem; }
+.repertoire article h3 { margin:1rem 0 .4rem; font-size:1rem; }
 .lesson p { margin-bottom:.78rem; }
 .lesson ul, .lesson ol { padding-left:1.45rem; margin-block:.4rem .8rem; }
 .lesson li + li { margin-top:.24rem; }
@@ -163,8 +165,6 @@ figure { margin:.95rem 0; }
 #map-keys { --white-keys:52; background:var(--deep); height:127px; gap:0; border-top:4px solid var(--deep); }
 #map-keys .key { touch-action:pan-x pan-y; font-size:.86rem; flex-direction:column; justify-content:flex-end; align-items:center; box-shadow:inset 0 0 0 .6px #152923; line-height:1.35; }
 #map-keys .key span { font-size:.8rem; font-weight:500; }
-#map-keys .black-key { font-size:.74rem; background:linear-gradient(90deg,#141d19,#25322e 70%,#111d18); color:#ffe4bf; }
-#map-keys .black-key span { display:none; }
 #map-keys .map-c { background:#e2edde; }
 #map-keys .key:hover { background:#f7d8a9; color:#17251f; }
 #map-keys .key[aria-pressed=true] { background:var(--lime); color:#122e27; box-shadow:inset 0 0 0 2px var(--green); }
@@ -174,7 +174,6 @@ figure { margin:.95rem 0; }
 .map-overview #map-keys { height:92px; }
 .map-overview #map-keys .key { font-size:.62rem; }
 .map-overview #map-keys .key span { font-size:0; }
-.map-overview #map-keys .black-key { font-size:9px; writing-mode:vertical-rl; padding:0 0 .35rem; }
 @media screen and (min-width:681px) and (max-height:820px) {
   #clef-map { --map-height:350px; --map-margin:51px; }
   #map-keys { height:110px; }
@@ -215,8 +214,8 @@ figure { margin:.95rem 0; }
 .song-line strong { color:var(--green); font-size:.88rem; }
 .song-line canvas { display:block; height:auto; }
 .song-line.current { background:#e2efd2; outline:2px solid var(--green); }
-.song-sheet h4 { margin:1rem 0 .4rem; break-after:avoid; }
-.song-sheet h4:first-child { margin-top:0; }
+.song-sheet h3 { break-after:avoid; }
+.song-sheet h3:first-child { margin-top:0; }
 .song-lesson { margin-top:1rem; }
 .song-lesson summary { padding-block:.65rem; }
 .song-sheet .song-line canvas { max-width:100%; }
@@ -225,7 +224,7 @@ figure { margin:.95rem 0; }
 .repertoire li + li { margin-top:.35rem; }
 .exercise-route { margin-bottom:1rem; }
 .exercise-route-levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem 1.5rem; }
-.exercise-route-levels h4 { margin:0; color:var(--green); }
+.exercise-route-levels h3 { margin:0; color:var(--green); }
 .exercise-route-levels ol { margin-block:.4rem 0; }
 canvas { display:block; max-width:100%; height:auto; }
 figcaption, .table-note { font-size:.9rem; color:var(--muted); }
@@ -332,14 +331,14 @@ footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap
   @page piano-chart { size:A3 landscape; margin:12mm; }
   body.print-map { page:piano-chart; }
   body.print-map > :not(main),body.print-map main > :not(#clef-map),
-  #clef-map :is(.map-tools,.map-links,.section-intro,.table-note span) { display:none !important; }
+  #clef-map :is(.map-tools,.map-links,.section-intro) { display:none !important; }
   #clef-map,#clef-map.map-overview { --map-margin:40px; --map-height:265px; --map-band:0; break-inside:avoid; print-color-adjust:exact; }
   #map-scroll { overflow:visible; }
   #clef-map .map-sheet { width:100%; min-width:0; }
   #clef-map .map-staff-area i { width:11px; height:13px; border-width:1px; }
   #clef-map #map-keys { height:70px; }
   #clef-map #map-keys .key { font-size:8px; }
-  #clef-map #map-keys .key span,#clef-map #map-keys .black-key { font-size:0; }
+  #clef-map #map-keys .key span { font-size:0; }
   body.print-map #clef-map { --map-margin:60px; --map-height:420px; }
   body.print-map #map-selection { font-size:1.1rem; }
   body.print-map #map-selection b { font-size:1.3rem; }
@@ -348,16 +347,15 @@ footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap
   body.print-map #clef-map #map-keys { height:130px; }
   body.print-map #clef-map #map-keys .white-key { font-size:12px; }
   body.print-map #clef-map #map-keys .white-key span { font-size:10px; }
-  body.print-map #clef-map #map-keys .black-key { font-size:10px; writing-mode:vertical-rl; padding:0 0 .45rem; }
   body { background:white; color:black; font-size:10.5pt; }
-  .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .repertoire button, .repertoire-links, .practice-tempo, .tools, footer { display:none !important; }
+  .masthead, .hero, .trail, .course-head button, .lesson button, .stage-foot, .notation button, .repertoire button, .repertoire-links, .practice-tempo, .tools button, .tools .full-piano, .midi-controls, footer { display:none !important; }
   .shell { width:100%; }
   .course { margin:0; }
   .course-grid { display:block; }
   article.stage[hidden] { display:block !important; }
   .stage { border:0; padding:0; background:white; break-before:page; }
   .stage:first-child { break-before:auto; }
-  .notation, .repertoire { break-before:page; }
+  .notation, .repertoire { margin:0; }
   .repertoire .tool { border:0; padding:0; }
   .notation-grid { display:block; }
   .notation .tool { border:0; padding:0; margin:1rem 0; }
@@ -370,7 +368,7 @@ footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap
   .song-line { overflow:visible; break-inside:avoid; }
   body.print-song > :not(main), body.print-song main > :not(.print-section),
   body.print-song .print-section > :not(.print-target),
-  body.print-song .print-target > :not(h3):not(div):not(.song-form):not(.song-credit),
+  body.print-song .print-target > :not(h2):not(div):not(.song-form):not(.song-credit),
   body.print-song .print-target .controls, body.print-song .song-default,
   body.print-song .song-keys { display:none !important; }
   body.print-song .print-section { break-before:auto; margin:0; }

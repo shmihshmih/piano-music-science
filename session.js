@@ -3,24 +3,24 @@
 const plans = [
   [
     ['Разминка','school.html#touch','Три атаки на до. Проверь посадку.'],
-    ['Пять клавиш','index.html#fingering','До–ре–ми–фа–соль отдельно каждой рукой.'],
+    ['Пять клавиш','course.html#fingering','До–ре–ми–фа–соль отдельно каждой рукой.'],
     ['Техника','school.html#technique','Удерживай до и меняй верхние звуки.'],
     ['Чтение с листа','training.html#reading','Сыграй незнакомую строку в своём темпе.'],
-    ['Ода к радости','index.html#arr-joy','Сыграй первые два такта, затем добавь бас.'],
+    ['Ода к радости','arrangements.html#arr-joy','Сыграй первые два такта, затем добавь бас.'],
     ['Слух','training.html#memory','Подбери по памяти четыре ноты.']
   ],[
     ['Разминка','school.html#touch','Найди опорные клавиши на ощупь.'],
-    ['Гамма','index.html#scale-title','Соль мажор вверх и вниз, отдельно каждой рукой.'],
+    ['Гамма','practice.html#scale-title','Соль мажор вверх и вниз, отдельно каждой рукой.'],
     ['Техника','school.html?skill=1#technique','Легато в правой и стаккато в левой.'],
     ['Чтение с листа','training.html#both','Две руки с длинными нотами в басу.'],
     ['Менуэт Петцольда','school.html#piece','Соедини такты 2 и 3. Закрепи первую фразу.'],
-    ['Импровизация','index.html#workshop-improv','Сыграй мотив и придумай ответ.']
+    ['Импровизация','music-workshop.html#workshop-improv','Сыграй мотив и придумай ответ.']
   ],[
     ['Разминка','school.html?skill=5#technique','Одновременная атака и выделение верхнего звука.'],
     ['Арпеджио','school.html?skill=6#technique','Сыграй длинное арпеджио и перенеси в соль мажор.'],
     ['Техника','training.html#poly','Три против двух. Сохрани пульс после отключения одного голоса.'],
     ['Чтение с листа','training.html#reading','На третьем уровне пройди два такта с метрономом.'],
-    ['Арабеска Дебюсси','index.html#debussy-arabesque','Соедини руки на одной доле, добавь соседние.'],
+    ['Арабеска Дебюсси','repertoire.html#debussy-arabesque','Соедини руки на одной доле, добавь соседние.'],
     ['Сочинение','studio.html#compose','Придумай вариацию из четырёх тактов.']
   ]
 ];
@@ -156,8 +156,7 @@ function displayRecords() {
     const previous = unique.get(id);
     unique.set(id,{...r,tempo:r.tempo || previous?.tempo});
   }
-  const names = bookCatalog.filter(([url, ,section])=>['Классика','Песни','Детские песни','Новогодние песни','Переложения'].includes(section)
-    && !['repertoire','arrangements','songs','kids-songs','new-year-songs'].includes(url.split('#')[1])).map(([,name])=>name);
+  const names = bookCatalog.filter(([url])=>/^(repertoire|arrangements)\.html#|#song-/.test(url)).map(([,name])=>name);
   byId('works').replaceChildren(...[...new Set([...unique.values()].map(r=>r.work).concat(names))].map(name=>new Option(name,name)));
   for(const r of unique.values()) {
     const item=document.createElement('div');

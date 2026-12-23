@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Музыкальная мастерская · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="examples.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="course.html">Программа</a>
+        <a href="piano.html">Пианино</a>
+        <a href="notation.html">Словарь</a>
+        <a href="practice.html">Тренажёры</a>
+        <a href="piano-exercises.html">Практика игры</a>
+        <a href="music-workshop.html">Мастерская</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <p class="shell sound-error" id="sound-error" role="status" hidden>Звук не запустился. Проверь настройки звука в браузере и попробуй снова.</p>
+    <section class="shell repertoire" id="music-workshop" aria-labelledby="music-workshop-title">
+      <h1 class="section-title" id="music-workshop-title">Музыкальная мастерская</h1>
+        <p><a href="studio.html#compose">Сочинить и записать миниатюру →</a></p>
+      <p class="section-intro">Сними мелодию с записи, подыграй песне, придумай ответ или сыграй партию в дуэте.</p>
+      <nav class="repertoire-links" aria-label="Разделы мастерской">
+        <a href="#workshop-ear">От записи к клавишам</a>
+        <a href="#workshop-accompaniment">Аккомпанемент к песне</a>
+        <a href="#workshop-improv">Импровизация</a>
+        <a href="#workshop-duet">Ансамбль</a>
+        <a href="#workshop-film">Музыка кино</a>
+      </nav>
+
+      <article class="tool" id="workshop-ear" aria-labelledby="workshop-ear-title">
+        <h2 id="workshop-ear-title">От записи к клавишам</h2>
+        <p>Послушай фразу целиком, затем подбирай её по одному такту. Открой ответ после своей попытки и сыграй по нотам вместе с записью.</p>
+        <section>
+          <h3>1. Сними мелодию и ритм</h3>
+          <p>Послушай четыре такта. Сначала простучи ритм, затем подбери мелодию правой рукой. Первая нота — до второй октавы (C5).</p>
+          <div class="controls">
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-melody" data-beat-length=".62">Послушать</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-melody" data-beat-length=".99">Медленно</button>
+          </div>
+          <details>
+            <summary>Открыть ноты и проверить себя</summary>
+            <figure class="score score-wide" id="workshop-ear-melody" tabindex="0">
+              <canvas class="requires-js" width="665" height="131" aria-hidden="true" data-meter="2/4" data-key-signs="0" data-continues
+                data-score="C5/q/1 D5/e/2 E5/e/3 | G5/q/5 E5/q/3 | D5/e/2 E5/e/3 D5/q/2 | C5/h/1 |"></canvas>
+              <figcaption>Во втором такте соль звучит на «раз», ми — на «два». Сравни этот ритм с двумя восьмыми в третьем такте.</figcaption>
+            </figure>
+          </details>
+        </section>
+        <section>
+          <h3>2. Найди мелодию и бас</h3>
+          <p>Сними мелодию, затем послушай только бас. В каждом такте он начинается на «раз» и держится все три доли. Первая нота мелодии — соль первой октавы (G4).</p>
+          <div class="controls">
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-bass" data-voice="both" data-beat-length=".62" data-bass-volume=".135">Послушать</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-bass" data-voice="both" data-beat-length=".99" data-bass-volume=".135">Медленно</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-bass" data-voice="lower" data-beat-length=".99" data-bass-volume=".135">Только бас</button>
+          </div>
+          <details>
+            <summary>Открыть ноты и проверить себя</summary>
+            <figure class="score score-wide" id="workshop-ear-bass" tabindex="0">
+              <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="3/4" data-key-signs="1"
+                data-score="G4/q/1 B4/q/3 D5/q/5 | A4/q/2 B4/e/3 C5/e/4 D5/q/5 | E5/q/5 C5/q/3 A4/q/1 | G4/dh/1 |"
+                data-bass="G3/dh/1 | B2/dh/5 | C3/dh/4 | G3/dh/1 |"></canvas>
+              <figcaption>Бас по тактам — соль, си, до, соль. Переиграй мелодию правой вместе с найденным басом.</figcaption>
+            </figure>
+          </details>
+        </section>
+        <section>
+          <h3>3. Восстанови фразу с аккордами</h3>
+          <p>Найди верхнюю мелодию и самую низкую ноту на каждом «раз». Затем определи, какая терция звучит над каждым басом, и назови четыре аккорда.</p>
+          <div class="controls">
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-chords" data-voice="both" data-beat-length=".62" data-bass-volume=".14">Послушать</button>
+            <button type="button" class="button requires-js" data-score-example="workshop-ear-chords" data-voice="both" data-beat-length=".99" data-bass-volume=".14">Медленно</button>
+          </div>
+          <details>
+            <summary>Открыть ноты и проверить себя</summary>
+            <figure class="score score-wide" id="workshop-ear-chords" tabindex="0">
+              <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+                data-score="C5/q/2 E5/q/4 E5/h/4 | C5/q/2 A4/q/1 C5/h/2 | G5/q/5 E5/q/3 D5/q/2 C5/q/1 | B4/q/1 D5/q/3 G5/h/5 |"
+                data-bass="A2+C3+E3/w/531 | F2+A2+C3/w/531 | C3+E3+G3/w/531 | G2+B2+D3/w/531 |"></canvas>
+              <figcaption>Ля минор, фа мажор, до мажор, соль мажор. В первом такте терция от ля до до малая, в остальных трёх трезвучиях нижняя терция большая.</figcaption>
+            </figure>
+          </details>
+        </section>
+      </article>
+
+      <article class="tool" id="workshop-accompaniment" aria-labelledby="workshop-accompaniment-title">
+        <h2 id="workshop-accompaniment-title">Аккомпанемент к песне</h2>
+        <p>Открой <a href="arrange.html">конструктор аккомпанемента</a>, чтобы примерить к песне 40 рисунков левой руки или ввести собственную мелодию.</p>
+        <p>Потренируйся на знакомой музыке в разделе <a href="songs.html">«Песни на аккордах»</a>.</p>
+        <p>Сыграй одну учебную фразу с тремя видами сопровождения. Сначала пройди правую руку отдельно. Затем выбери рисунок левой и сохрани тот же темп мелодии.</p>
+        <h3>Аккорд на первую долю</h3>
+        <figure class="score score-wide" id="workshop-song-block" tabindex="0">
+          <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/q/3 G5/q/5 E5/q/3 D5/q/2 | C5/h/1 F5/q/4 E5/q/3 | D5/q/2 B4/q/1 D5/q/2 G5/q/5 | E5/q/3 D5/q/2 C5/h/1 |"
+            data-bass="C3+E3+G3/w/531 | F2+A2+C3/w/531 | G2+B2+D3/w/531 | C3+E3+G3/w/531 |"></canvas>
+          <figcaption>C · F · G · C. Сыграй новый аккорд на «раз» и держи его весь такт.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-song-block" data-voice="both" data-beat-length=".78">Послушать с мелодией</button>
+        <h3>Бас и аккорды</h3>
+        <figure class="score score-wide" id="workshop-song-pulse" tabindex="0">
+          <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/q/3 G5/q/5 E5/q/3 D5/q/2 | C5/h/1 F5/q/4 E5/q/3 | D5/q/2 B4/q/1 D5/q/2 G5/q/5 | E5/q/3 D5/q/2 C5/h/1 |"
+            data-bass="C3/q/5 E3+G3+C4/q/421 R/q E3+G3+C4/q/421 | F2/q/5 F3+A3+C4/q/531 R/q F3+A3+C4/q/531 | G2/q/5 G3+B3+D4/q/531 R/q G3+B3+D4/q/531 | C3/q/5 E3+G3+C4/q/421 R/q E3+G3+C4/q/421 |"></canvas>
+          <figcaption>Бас на «раз», два коротких аккорда на «два» и «четыре». На «три» левая отдыхает.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-song-pulse" data-voice="both" data-beat-length=".78">Послушать с мелодией</button>
+        <h3>Арпеджио</h3>
+        <figure class="score score-wide" id="workshop-song-arpeggio" tabindex="0">
+          <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="0"
+            data-score="E5/q/3 G5/q/5 E5/q/3 D5/q/2 | C5/h/1 F5/q/4 E5/q/3 | D5/q/2 B4/q/1 D5/q/2 G5/q/5 | E5/q/3 D5/q/2 C5/h/1 |"
+            data-bass="C3/q/5 E3/q/3 G3/q/1 E3/q/3 | F2/q/5 A2/q/3 C3/q/1 A2/q/3 | G2/q/5 B2/q/3 D3/q/1 B2/q/3 | C3/q/5 E3/q/3 G3/q/1 E3/q/3 |"></canvas>
+          <figcaption>На четырёх долях сыграй основной звук аккорда, терцию, квинту и снова терцию.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-song-arpeggio" data-voice="both" data-beat-length=".78">Послушать с мелодией</button>
+        <h3>Перенеси фразу в соль мажор</h3>
+        <p>В до мажоре первый звук — ми, третья ступень. Найди третью ступень соль мажора и начни с неё. Аккорды I, IV и V в новой тональности — G, C и D. Перенеси вместе с мелодией один из трёх рисунков левой руки.</p>
+        <details>
+          <summary>Сверить ноты в соль мажоре</summary>
+          <figure class="score score-wide" id="workshop-song-g-major" tabindex="0">
+            <canvas class="requires-js" width="790" height="206" aria-hidden="true" data-meter="4/4" data-key-signs="1"
+              data-score="B4/q/3 D5/q/5 B4/q/3 A4/q/2 | G4/h/1 C5/q/4 B4/q/3 | A4/q/2 F#4/q/1 A4/q/2 D5/q/5 | B4/q/3 A4/q/2 G4/h/1 |"
+              data-bass="G2+B2+D3/w/531 | C3+E3+G3/w/531 | D3+F#3+A3/w/531 | G2+B2+D3/w/531 |"></canvas>
+            <figcaption>G · C · D · G. В третьем такте сдвинь большой палец правой с соль на фа♯. В конце верни его на соль.</figcaption>
+          </figure>
+          <button type="button" class="button requires-js" data-score-example="workshop-song-g-major" data-voice="both" data-beat-length=".78">Послушать в соль мажоре</button>
+        </details>
+      </article>
+
+      <article class="tool" id="workshop-improv" aria-labelledby="workshop-improv-title">
+        <h2 id="workshop-improv-title">Импровизация под повторяющийся бас</h2>
+        <p>Играй правой по звукам ля, до, ре, ми и соль. Начни с короткого мотива ля–до–ре на первый такт и ответь ему во втором. После фразы оставь паузу.</p>
+        <figure class="score score-wide" id="workshop-improv-bass" tabindex="0">
+          <canvas class="requires-js" width="590" height="138" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-clef="bass" data-continues
+            data-score="A2/q/5 E3/q/1 A2/q/5 E3/q/1 | E2/q/5 B2/q/1 E2/q/5 B2/q/1 |"></canvas>
+          <figcaption>Два такта баса под ля минор и ми минор. В записи они повторяются четыре раза.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-improv-bass" data-beat-length=".8" data-score-count-in data-score-repeats="4">Включить бас на 4 повтора</button>
+        <h3>Мотив и ответ</h3>
+        <figure class="score score-wide" id="workshop-improv-motif" tabindex="0">
+          <canvas class="requires-js" width="600" height="130" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-continues
+            data-score="A4/e/1 C5/e/2 D5/q/3 R/h | E5/q/4 G5/e/5 E5/e/4 R/h |"></canvas>
+          <figcaption>Ля–до–ре, затем ми–соль–ми. Каждый рисунок занимает первые две доли своего такта.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-improv-motif" data-beat-length=".8">Послушать мотив</button>
+        <h3>Вариант с другим ритмом</h3>
+        <figure class="score score-wide" id="workshop-improv-variant" tabindex="0">
+          <canvas class="requires-js" width="600" height="130" aria-hidden="true" data-meter="4/4" data-key-signs="0" data-continues
+            data-score="A4/q/1 C5/e/2 D5/e/3 R/h | E5/e/4 G5/e/5 E5/q/4 R/h |"></canvas>
+          <figcaption>Те же ноты с другим ритмом. Сохрани паузу в конце каждого такта, прежде чем подхватить следующий.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-improv-variant" data-beat-length=".8">Послушать вариант</button>
+        <p>На следующем круге возьми те же ноты и придумай свой ритм. На первую долю второго такта попробуй поставить ми или соль из аккорда ми минор.</p>
+      </article>
+
+      <article class="tool" id="workshop-duet" aria-labelledby="workshop-duet-title">
+        <h2 id="workshop-duet-title">Ансамбль под вторую партию</h2>
+        <p>Сыграй одну из двух партий «Итальянской польки» Рахманинова. Здесь четыре первых полных такта после затакта. Два щелчка перед началом показывают темп. С первым звуком записи начни свой такт.</p>
+        <div class="controls">
+          <button type="button" class="button requires-js" data-score-example="workshop-polka-primo" data-voice="both" data-beat-length=".92" data-score-count-in>Слушать Primo · играть Secondo</button>
+          <button type="button" class="button requires-js" data-score-example="workshop-polka-secondo" data-voice="both" data-beat-length=".92" data-score-count-in>Слушать Secondo · играть Primo</button>
+          <button type="button" class="button requires-js" data-score-example="workshop-polka-parts" data-voice="both" data-beat-length=".92" data-score-count-in data-score-parallel>Послушать обе партии</button>
+        </div>
+        <div id="workshop-polka-parts">
+          <figure class="score score-wide" id="workshop-polka-primo" tabindex="0">
+            <canvas class="requires-js" width="920" height="222" aria-hidden="true" data-meter="2/4" data-key-signs="-6" data-bass-clef="treble" data-continues
+              data-score="Eb5+Gb5+Bb5/e/135 Eb5+Gb5+Bb5/s Cb6/s/5 Bb5/e!/4 Eb5+Gb5/e!/12 | Ab5/e!/3 F5+Ab5+Bb5/e!/135 F5+Ab5+Bb5/q | Bb5/e/5 F5+Ab5+Bb5/s/135 Cb6/s Bb5/e!/4 F5/e!/1 | Gb5/e!/2 Eb5+Gb5+Bb5/e!/135 Eb5+Gb5+Bb5/q |"
+              data-bass="Bb4/e/3 Bb4/s/3 Cb5/s/2 Bb4/e!/3 Gb4/e!/5 | Ab4/e!/4 Bb4/e!/3 Bb4/q/3 | Bb4/e/3 Bb4/s/3 Cb5/s/2 Bb4/e!/3 F4+Bb4/e!/51 | Gb4+Bb4/e!/53 Bb4/e!/3 Bb4/q/3 |"></canvas>
+            <figcaption>Primo, верхняя партия. Оба стана в скрипичном ключе.</figcaption>
+          </figure>
+          <figure class="score score-wide" id="workshop-polka-secondo" tabindex="0">
+            <canvas class="requires-js" width="920" height="238" aria-hidden="true" data-meter="2/4" data-key-signs="-6" data-clef="bass" data-continues
+              data-score="R/e Gb3+Bb3+Eb4+Gb4/e/1235 R/e Gb3+Bb3+Eb4/e/123 | R/e Ab3+Bb3+F4/e!/125 Ab3+Bb3+F4/q | R/e Ab3+Bb3+F4/e!/125 R/e Ab3+Bb3+D4/e/124 | R/e Gb3+Bb3+Eb4+Gb4/e!/1235 Gb3+Bb3+Eb4+Gb4/q |"
+              data-bass="Eb2+Eb3/e/51 R/e Bb1+Bb2/e/51 R/e | D2+D3/e/51 R/e R/q | D2+D3/e/51 R/e Bb1+Bb2/e/51 R/e | Eb2+Eb3/e/51 R/e R/q |"></canvas>
+            <figcaption>Secondo, нижняя партия. Оба стана в басовом ключе. Во втором и третьем тактах бас начинается с ре-бекара.</figcaption>
+          </figure>
+        </div>
+        <p>Если играешь Secondo, держи пульс по басу. Если играешь Primo, сначала простучи шестнадцатые, затем добавь их поверх сопровождения.</p>
+        <div class="controls">
+          <a class="button primary" href="scores.html?piece=rachmaninoff-italian-polka">Открыть полные ноты дуэта</a>
+        </div>
+      </article>
+
+      <article class="tool" id="workshop-film" aria-labelledby="workshop-film-title">
+        <h2 id="workshop-film-title">Как устроена музыка кино</h2>
+        <p>Сравни три звучания одной учебной темы. Сначала послушай их подряд. Затем сыграй один вариант и поменяй только один элемент — бас, регистр или темп. Послушай, как это меняет ощущение от фразы.</p>
+        <h3>Светлая гармония</h3>
+        <figure class="score score-wide" id="workshop-film-bright" tabindex="0">
+          <canvas class="requires-js" width="605" height="206" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="E5/e/2 G5/e/4 A5/q/5 | G5/q/4 E5/q/2 |"
+            data-bass="C3+G3/q/51 E3+G3/q/31 | C3+G3/h/51 |"></canvas>
+          <figcaption>Мотив звучит над до мажором. Прислушайся к спокойному возвращению на до в басу.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-film-bright" data-voice="both" data-beat-length=".8">Послушать</button>
+        <h3>Тревожное повторение</h3>
+        <figure class="score score-wide" id="workshop-film-dark" tabindex="0">
+          <canvas class="requires-js" width="605" height="206" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="E5/e/2 G5/e/4 A5/q/5 | G5/q/4 E5/q/2 |"
+            data-bass="A2/e/5 E3/e/1 A2/e/5 E3/e/1 | F2/e/5 C3/e/1 F2/e/5 C3/e/1 |"></canvas>
+          <figcaption>Звуки мотива и темп те же. Сравни повторяющийся бас и последнее ми над фа.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-film-dark" data-voice="both" data-beat-length=".8">Послушать</button>
+        <h3>Высокий регистр и больше пространства</h3>
+        <figure class="score score-wide" id="workshop-film-space" tabindex="0">
+          <canvas class="requires-js" width="650" height="226" aria-hidden="true" data-meter="2/4" data-key-signs="0"
+            data-score="E6/e/2 G6/e/4 A6/q/5 | G6/q/4 E6/q/2 |"
+            data-bass="A2/e/5 E3/e/3 A3/e/2 C4/e/1 | C3/e/5 G3/e/3 C4/e/2 E4/e/1 |"></canvas>
+          <figcaption>Правая играет тот же мотив на октаву выше. Слева звучат арпеджио, темп медленнее.</figcaption>
+        </figure>
+        <button type="button" class="button requires-js" data-score-example="workshop-film-space" data-voice="both" data-beat-length="1.2">Послушать</button>
+        <p>Подбери вариант для трёх воображаемых кадров — спокойного разговора, ожидания за дверью и дальнего пейзажа. Проверь свой выбор за пианино.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

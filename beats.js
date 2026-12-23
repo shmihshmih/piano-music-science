@@ -64,6 +64,26 @@ const genres = [
     ]
   },
   {
+    name: 'G-funk', group: 'Хип-хоп', bpm: 96, range: [88, 104], swing: 55, shuffle: 10, backbeat: 'clap',
+    description: 'Клэп держит вторую и четвёртую доли. Бочка то совпадает с закрытым хэтом, то опережает его на один шаг.',
+    kit: 'Попробуй низкую бочку, хлопок с коротким эхом и негромкий металлический хэт.',
+    tip: 'Сравни бочку на шагах 11 и 12 в соседних тактах. Сыграй бас вместе с ней, а последнюю ноту второго такта протяни до начала цикла.',
+    bars: [
+      { kick: [1, 4, 9, 11], backbeat: [5, 13], hat: [1, 3, 5, -6, 9, 11, 13, 15], open: [7], perc: [-8, 14] },
+      { kick: [1, 7, 9, 12, 15], backbeat: [5, 13], hat: [1, 3, 5, -6, 7, 9, 11, 13, -16], open: [15], perc: [-4, 14] }
+    ]
+  },
+  {
+    name: 'Trip-hop', group: 'Хип-хоп', bpm: 78, range: [68, 90], swing: 54, shuffle: 8, backbeat: 'snare',
+    description: 'Два близких удара бочки открывают цикл. Во втором такте бочка пропускает первую долю, и на ней остаётся один хэт.',
+    kit: 'Возьми глухую бочку, шершавый снейр и приглушённый звук перкуссии.',
+    tip: 'Сначала набери снейр на 5 и 13. Добавь тихий удар на 12 второго такта и послушай, как он подводит к основному.',
+    bars: [
+      { kick: [1, 3, 10], backbeat: [5, -8, 13], hat: [1, -3, 7, -9, 11, -15], open: [], perc: [-6, 16] },
+      { kick: [4, 7, 11], backbeat: [5, -12, 13], hat: [1, -3, 7, -9, 11], open: [-15], perc: [2, -10] }
+    ]
+  },
+  {
     name: 'Drum & Bass', group: 'Бас и брейки', bpm: 174, range: [160, 180], swing: 50, shuffle: 0, backbeat: 'snare',
     description: 'Бочка на первой доле и на «и» третьей, снейр на второй и четвёртой. Во втором такте есть дополнительная бочка.',
     kit: 'Выбери короткую бочку и пробивной снейр. Закрытый хэт должен читаться в быстром темпе, оставляя место снейру.',
@@ -104,6 +124,26 @@ const genres = [
     bars: [
       { kick: [1, 11], backbeat: [9], hat: [3, -6, 11, -15], open: [7], perc: [-14] },
       { kick: [1, 7, 14], backbeat: [9, -16], hat: [3, -6, 11, -15], open: [13], perc: [-4] }
+    ]
+  },
+  {
+    name: 'Breakbeat', group: 'Бас и брейки', bpm: 128, range: [115, 135], swing: 52, shuffle: 4, backbeat: 'snare',
+    description: 'Снейр делит такт пополам, а бочка после второй доли сдвигается на одну шестнадцатую между повторами.',
+    kit: 'Нарежь бочку, снейр и хэты из одного барабанного проигрыша. На пэд 5 положи короткий том.',
+    tip: 'Сыграй первый такт дважды. Во втором проходе переставь бочку с 7 на 8 и добавь два удара тома в конце.',
+    bars: [
+      { kick: [1, 7, 10, 12], backbeat: [5, -9, 13], hat: [1, -2, 3, 5, 7, -8, 9, 13, 15], open: [11], perc: [-16] },
+      { kick: [1, 8, 10, 15], backbeat: [5, -7, 13], hat: [1, 3, 5, -6, 9, -10, 11, 13], open: [7], perc: [14, 16] }
+    ]
+  },
+  {
+    name: 'Liquid DnB', group: 'Бас и брейки', bpm: 170, range: [165, 176], swing: 50, shuffle: 0, backbeat: 'snare',
+    description: 'Быстрые восьмые хэта звучат поверх редких ударов бочки. Тихие снейры заполняют паузы между основными ударами.',
+    kit: 'Подойдут короткая мягкая бочка, звонкий снейр и лёгкий шейкер на пэде 5.',
+    tip: 'Считай по два шага на каждый удар хэта. Во втором такте замени последний закрытый хэт открытым и оставь шестнадцатый шаг для тихого снейра.',
+    bars: [
+      { kick: [1, 11], backbeat: [5, -8, 13], hat: [1, -3, 5, -7, 9, -11, 13, -15], open: [], perc: [-4, -10, -14] },
+      { kick: [1, 10], backbeat: [5, -7, 13, -16], hat: [1, -3, 5, -7, 9, -11, 13], open: [15], perc: [-4, -12] }
     ]
   },
   {
@@ -162,6 +202,27 @@ const genres = [
     ]
   },
   {
+    name: 'Deep House', group: 'Танцевальные', bpm: 120, range: [115, 125], swing: 56, shuffle: 12, backbeat: 'clap',
+    description: 'Ровные четверти бочки и открытый хэт между долями. Свинг особенно заметен по тихим закрытым хэтам.',
+    kit: 'Возьми округлую бочку, мягкий клэп и короткую конгу на пятом пэде.',
+    tip: 'Поставь свинг на 50%, затем верни 56%. Послушай, как меняется расстояние между открытым хэтом на 7 и закрытым на 8.',
+    bars: [
+      { kick: [1, 5, 9, 13], backbeat: [5, 13], hat: [-2, 5, -8, -10, 13, -16], open: [3, 7, 11, 15], perc: [4, -6, 12] },
+      { kick: [1, 5, 9, 13], backbeat: [5, 13], hat: [-2, 5, -8, 9, -12, 13, -14], open: [3, 7, 11, 15], perc: [4, 10, -16] }
+    ]
+  },
+  {
+    name: 'Electro', group: 'Танцевальные', bpm: 130, range: [120, 138], swing: 50, shuffle: 0,
+    backbeat: 'clap', percussion: 'cowbell',
+    description: 'Ломаный рисунок бочки и короткие ответы ковбелла. В конце второго такта хэт замолкает на целую долю.',
+    kit: 'Выбери электронную бочку с заметной атакой, сухой клэп и высокий ковбелл.',
+    tip: 'Набери ковбелл на 3, 6 и 12. Во втором такте сдвинь последний удар на 14 и добавь ответ на 16.',
+    bars: [
+      { kick: [1, 4, 7, 11], backbeat: [5, 13], hat: [1, -2, 5, 7, -8, 9, -10, 13, 15, -16], open: [11], perc: [3, 6, 12] },
+      { kick: [1, 4, 9, 12, 15], backbeat: [5, 13], hat: [1, -2, 5, -6, 9, -10, 11], open: [7], perc: [3, 6, 14, 16] }
+    ]
+  },
+  {
     name: 'Techno', group: 'Танцевальные', bpm: 132, range: [120, 140], swing: 50, shuffle: 0, backbeat: 'clap',
     description: 'Ровная бочка держит все четыре доли. Движение дают шестнадцатые хэта и смещённые акценты перкуссии.',
     kit: 'Начни с глубокой бочки, металлических хэтов и короткого удара перкуссии. Открытый хэт добавь реже закрытого.',
@@ -212,6 +273,68 @@ const genres = [
       { kick: [1, 5, 9, 13], backbeat: [5, -8, 13], hat: [1, -2, 3, -4, -5, -6, 7, -8, 9, -10, 11, -12, -13, -14, 15, -16], open: [-3, -11], perc: [4, 7, 11, -12, 16] },
       { kick: [1, 5, 10, 13], backbeat: [5, -8, 13], hat: [1, -2, 3, -4, -5, -6, 7, -8, 9, -10, 11, -12, -13, -14, 15, -16], open: [-7, -15], perc: [3, 6, -8, 12, 15] }
     ]
+  },
+  {
+    name: 'Disco', group: 'Фанк и диско', bpm: 118, range: [108, 126], swing: 50, shuffle: 0, backbeat: 'snare',
+    description: 'Бочка играет четверти, хэт открывается между ними и закрывается на следующей доле. В конце цикла звучит короткая дробь.',
+    kit: 'Возьми акустическую бочку, яркий снейр, пару хэтов и бубен на пэде 5.',
+    tip: 'Чередуй пэды 3 и 4 восьмыми. Во втором такте оставь последние три шага для снейра и вернись к закрытому хэту на «раз».',
+    bars: [
+      { kick: [1, 5, 9, 13], backbeat: [5, 13], hat: [1, 5, 9, 13], open: [3, 7, 11, 15], perc: [5, -8, 13, -16] },
+      { kick: [1, 5, 9, 13], backbeat: [5, 13, -14, 15, 16], hat: [1, 5, 9, 13], open: [3, 7, 11], perc: [5, -8, 13] }
+    ]
+  },
+  {
+    name: 'Funk', group: 'Фанк и диско', bpm: 104, range: [90, 115], swing: 53, shuffle: 6, backbeat: 'snare',
+    description: 'Тихие удары снейра чередуются с бочкой. Хэт подчёркивает начало каждой доли и открывается в разных местах двух тактов.',
+    kit: 'Возьми короткую бочку, упругий снейр и пару хэтов с одинаковым тембром.',
+    tip: 'Сначала оставь только громкие снейры на 5 и 13. Верни тихие на 4, 8 и 11 первого такта и сравни, как они звучат рядом с бочкой.',
+    bars: [
+      { kick: [1, 7, 10, 12], backbeat: [-4, 5, -8, -11, 13], hat: [1, -2, 3, 5, -6, 7, 9, -10, 11, 13, -14, -16], open: [15], perc: [] },
+      { kick: [1, 3, 8, 11, 16], backbeat: [5, -6, -10, 13, -15], hat: [1, -2, 3, 5, -6, -8, 9, 11, -12, 13, 15], open: [7], perc: [] }
+    ]
+  },
+  {
+    name: 'Pop Rock', group: 'Рок', bpm: 112, range: [95, 125], swing: 50, shuffle: 0,
+    backbeat: 'snare', percussion: 'crash',
+    description: 'Восьмые хэта и снейр на «два» и «четыре». Крэш отмечает начало двухтактовой фразы.',
+    kit: 'Подойдут живая бочка, снейр с коротким комнатным хвостом и крэш на пэде 5.',
+    tip: 'Отбей правой рукой все нечётные шаги. На первом шаге замени хэт крэшем, а на 15 второго такта открой хэт.',
+    bars: [
+      { kick: [1, 9, 11], backbeat: [5, 13], hat: [3, 5, 7, 9, 11, 13, 15], open: [], perc: [1] },
+      { kick: [1, 7, 9, 11], backbeat: [5, 13], hat: [1, 3, 5, 7, 9, 11, 13], open: [15], perc: [] }
+    ]
+  },
+  {
+    name: 'Punk Rock', group: 'Рок', bpm: 180, range: [160, 195], swing: 50, shuffle: 0,
+    backbeat: 'snare', percussion: 'crash',
+    description: 'Бочка и снейр сменяют друг друга каждые две шестнадцатые. Перед возвратом к началу снейр ускоряется вдвое.',
+    kit: 'Подбери короткую бочку и резкий снейр. На пэде 5 оставь крэш с длинным затуханием.',
+    tip: 'Разучи чередование на 90 BPM. Удвой темп до 180 и добавь последние три удара снейра на 14, 15 и 16.',
+    bars: [
+      { kick: [1, 5, 9, 13], backbeat: [3, 7, 11, 15], hat: [5, 9, 13], open: [], perc: [1] },
+      { kick: [1, 5, 9, 13], backbeat: [3, 7, 11, 14, 15, 16], hat: [1, 5, 9], open: [13], perc: [] }
+    ]
+  },
+  {
+    name: 'One Drop', group: 'Регги и даб', bpm: 76, range: [65, 85], swing: 55, shuffle: 10, backbeat: 'rim',
+    description: 'Бочка и римшот вместе на третьей доле. На первой доле каждого такта слышен только тихий хэт.',
+    kit: 'Возьми глубокую бочку, деревянный римшот и шейкер с коротким шорохом.',
+    tip: 'Сначала поставь бочку и римшот на 9. Вслух считай все четыре доли и сыграй короткие аккорды между ними на шагах 3, 7, 11 и 15.',
+    bars: [
+      { kick: [9], backbeat: [9], hat: [-1, 3, -5, 7, -9, 11, -13, 15], open: [], perc: [-4, -12] },
+      { kick: [9], backbeat: [9, -16], hat: [-1, 3, -5, 7, -9, 11, -13], open: [15], perc: [-4, -8, -12] }
+    ]
+  },
+  {
+    name: 'Steppers', group: 'Регги и даб', bpm: 84, range: [75, 95], swing: 52, shuffle: 4, backbeat: 'rim',
+    description: 'Бочка звучит на каждой доле, римшот выделяет третью. Во втором такте перкуссия отвечает на римшот.',
+    kit: 'Подойдут тяжёлая бочка, короткий римшот и низкий том на пятом пэде.',
+    tip: 'Сравни с One Drop при одинаковом темпе. Убери бочку на 1, 5 и 13, затем верни по одному удару и послушай, как меняется пульс.',
+    bars: [
+      { kick: [1, 5, 9, 13], backbeat: [9], hat: [3, -4, 7, 11, -12, 15], open: [], perc: [-6] },
+      { kick: [1, 5, 9, 13], backbeat: [9], hat: [3, -4, 7, -8, 11], open: [15], perc: [12, -14, 16] }
+    ]
   }
 ];
 
@@ -229,8 +352,8 @@ const byId = id => document.getElementById(id);
 const workspace = byId('patterns');
 const genreList = byId('genre-list');
 const genreSelect = byId('genre-select');
-const grid = byId('drum-grid');
-const steps = byId('steps');
+const gridScroll = workspace.querySelector('.grid-scroll');
+const barTemplate = byId('bar-template').content.querySelector('table');
 const tempo = byId('tempo');
 const swing = byId('swing');
 const play = byId('play');
@@ -241,7 +364,7 @@ const barButtons = [...workspace.querySelectorAll('[data-bar]')];
 const drafts = new Map();
 let genre = genres[0];
 let draft;
-let displayBar = 0;
+let displayBar = '0';
 
 function originalBars(preset) {
   return preset.bars.map(bar => tracks.map(({ key }) => {
@@ -263,15 +386,25 @@ function trackName(lane) {
   return soundNames[trackSound(lane)] ?? [name, description];
 }
 
-function markStep(button, lane, index, hit) {
+function markStep(button, bar, lane, index, hit) {
   button.dataset.hit = hit;
   button.textContent = hitMarks[hit];
   button.setAttribute('aria-pressed', String(hit !== 0));
-  button.setAttribute('aria-label', `${trackName(lane)[1]}, шаг ${index + 1}, ${hitNames[hit]}`);
+  button.setAttribute('aria-label', `Такт ${bar + 1}, ${trackName(lane)[1]}, шаг ${index + 1}, ${hitNames[hit]}`);
 }
 
-function renderGrid() {
-  grid.replaceChildren();
+function renderBar(bar) {
+  const table = barTemplate.cloneNode(true);
+  table.dataset.measure = bar;
+  const label = `Такт ${bar + 1}`;
+  if (displayBar === 'both') {
+    const title = document.createElement('span');
+    title.textContent = label;
+    table.createCaption().append(title);
+  } else {
+    table.setAttribute('aria-label', label);
+  }
+  const grid = table.tBodies[0];
   for (const [lane, track] of tracks.entries()) {
     const row = grid.insertRow();
     row.style.setProperty('--lane-color', track.color);
@@ -283,7 +416,7 @@ function renderGrid() {
     pad.textContent = `Пэд ${lane + 1}`;
     header.append(pad);
     row.append(header);
-    for (const [index, hit] of draft.bars[displayBar][lane].entries()) {
+    for (const [index, hit] of draft.bars[bar][lane].entries()) {
       const cell = row.insertCell();
       cell.dataset.step = index;
       if (index % 4 === 0) cell.className = 'beat-first';
@@ -291,10 +424,16 @@ function renderGrid() {
       button.type = 'button';
       button.className = 'step';
       button.dataset.lane = lane;
-      markStep(button, lane, index, hit);
+      markStep(button, bar, lane, index, hit);
       cell.append(button);
     }
   }
+  return table;
+}
+
+function renderGrid() {
+  const bars = displayBar === 'both' ? [0, 1] : [Number(displayBar)];
+  gridScroll.replaceChildren(...bars.map(renderBar));
   paintPosition();
 }
 
@@ -325,9 +464,9 @@ function renderSheet() {
   copyResult.textContent = '';
 }
 
-function selectBar(index) {
-  displayBar = index;
-  barButtons.forEach((button, bar) => button.setAttribute('aria-pressed', String(bar === index)));
+function selectBar(view) {
+  displayBar = view;
+  barButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.bar === view)));
   renderGrid();
 }
 
@@ -359,7 +498,7 @@ function selectGenre(preset) {
   genreList.querySelectorAll('button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.genre === genre.name));
   });
-  selectBar(0);
+  selectBar(displayBar === 'both' ? 'both' : '0');
   renderSheet();
 }
 
@@ -408,6 +547,7 @@ function bindSetting(input, key) {
   });
 }
 
+const steps = barTemplate.querySelector('.steps');
 for (let index = 0; index < stepsPerBar; index++) {
   const header = document.createElement('th');
   header.scope = 'col';
@@ -418,18 +558,19 @@ for (let index = 0; index < stepsPerBar; index++) {
 
 for (const label of new Set(genres.map(preset => preset.group))) addGenreGroup(label);
 genreSelect.addEventListener('change', () => selectGenre(genres.find(preset => preset.name === genreSelect.value)));
-barButtons.forEach((button, index) => button.addEventListener('click', () => selectBar(index)));
+barButtons.forEach(button => button.addEventListener('click', () => selectBar(button.dataset.bar)));
 bindSetting(tempo, 'bpm');
 bindSetting(swing, 'swing');
 
-grid.addEventListener('click', event => {
+gridScroll.addEventListener('click', event => {
   const button = event.target.closest('button[data-lane]');
   if (!button) return;
+  const bar = Number(button.closest('table').dataset.measure);
   const lane = Number(button.dataset.lane);
   const index = Number(button.parentElement.dataset.step);
-  const hits = draft.bars[displayBar][lane];
+  const hits = draft.bars[bar][lane];
   hits[index] = (hits[index] + 2) % 3;
-  markStep(button, lane, index, hits[index]);
+  markStep(button, bar, lane, index, hits[index]);
   renderSheet();
 });
 
@@ -508,17 +649,17 @@ function setTransport(running) {
 }
 
 function paintPosition() {
-  workspace.querySelectorAll('[data-current]').forEach(node => node.removeAttribute('data-current'));
+  gridScroll.querySelectorAll('[data-current]').forEach(node => node.removeAttribute('data-current'));
   const current = playback?.current;
   if (!current) {
     position.textContent = 'Цикл из двух тактов';
     return;
   }
   position.textContent = `Играет такт ${current.bar + 1} из 2`;
-  if (current.bar !== displayBar) return;
+  const table = gridScroll.querySelector(`[data-measure="${current.bar}"]`);
+  if (!table) return;
   const selector = `[data-step="${current.step}"]`;
-  steps.querySelector(selector)?.setAttribute('data-current', '');
-  grid.querySelectorAll(`${selector} .step`).forEach(node => node.setAttribute('data-current', ''));
+  table.querySelectorAll(`th${selector}, ${selector} .step`).forEach(node => node.setAttribute('data-current', ''));
 }
 
 function playHit(voice, hit, time, output) {

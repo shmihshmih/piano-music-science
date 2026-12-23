@@ -68,9 +68,16 @@
             <div class="bar-buttons" role="group" aria-label="Такт на экране">
               <button type="button" data-bar="0" aria-pressed="true">Такт 1</button>
               <button type="button" data-bar="1" aria-pressed="false">Такт 2</button>
+              <button type="button" data-bar="both" aria-pressed="false" title="Показать такты друг под другом">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+                  <rect x="1" y="2" width="14" height="4.5" rx="1"/><rect x="1" y="9.5" width="14" height="4.5" rx="1"/>
+                </svg>
+                Оба такта
+              </button>
             </div>
           </div>
-          <div class="grid-scroll" tabindex="0" aria-label="Пошаговая сетка, можно прокрутить вправо">
+          <div class="grid-scroll" tabindex="0" role="region" aria-label="Пошаговая сетка, можно прокрутить вправо"></div>
+          <template id="bar-template">
             <table class="grid" aria-describedby="grid-help">
               <thead>
                 <tr class="beats">
@@ -80,11 +87,11 @@
                   <th colspan="4" scope="colgroup">Доля 3</th>
                   <th colspan="4" scope="colgroup">Доля 4</th>
                 </tr>
-                <tr id="steps"></tr>
+                <tr class="steps"></tr>
               </thead>
-              <tbody id="drum-grid"></tbody>
+              <tbody></tbody>
             </table>
-          </div>
+          </template>
           <div class="grid-footer">
             <p id="grid-help"><span class="hit-key" aria-hidden="true">●</span> Удар <span class="ghost-key" aria-hidden="true">◌</span> Тихий удар <span class="rest-key" aria-hidden="true">·</span> Пауза. Нажми на шаг, чтобы его изменить.</p>
             <button type="button" class="text-button" id="reset">Сбросить рисунок</button>

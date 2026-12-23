@@ -106,7 +106,7 @@ function selectWork() {
   const parts = studyScores[field('work-select')];
   options('player',parts.length>1 ? ['Primo','Secondo'] : ['Основная']);
   byId('player').parentElement.hidden = parts.length===1;
-  byId('lesson-back').href = 'index.html#'+field('work-select');
+  byId('lesson-back').href = repertoire.find(item=>item.id===field('work-select')).url;
   selectPart();
 }
 function selectPart() {

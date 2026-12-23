@@ -226,7 +226,7 @@ if (!Object.hasOwn(works, slug)) {
     credit: `Нотный набор ${work.editor}.`
   };
   document.title = `${work.title} · Клавир`;
-  byId('back').href = `index.html#${slug}`;
+  byId('back').href = chapterLink(slug);
   byId('title').textContent = work.title;
   byId('composer').textContent = work.composer;
   byId('subtitle').textContent = work.subtitle;

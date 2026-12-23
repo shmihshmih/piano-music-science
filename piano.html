@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пианино · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="piano.js"></script>
+  <script defer src="clef-map.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Учебник">
+        <a href="course.html">Программа</a>
+        <a href="piano.html">Пианино</a>
+        <a href="notation.html">Словарь</a>
+        <a href="practice.html">Тренажёры</a>
+        <a href="piano-exercises.html">Практика игры</a>
+        <a href="music-workshop.html">Мастерская</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <p class="shell sound-error" id="sound-error" role="status" hidden>Звук не запустился. Проверь настройки звука в браузере и попробуй снова.</p>
+    <section class="shell" id="piano" aria-labelledby="piano-title">
+      <h1 class="section-title" id="piano-title">Пианино</h1>
+      <p class="section-intro">Играй на экране или подключи MIDI-клавиатуру. Нажми белую клавишу, чтобы увидеть ноту в двух ключах на карте ниже.</p>
+      <noscript><p>Для звука и подсветки клавиш включи JavaScript. Можно <a href="assets/clef-map.pdf">открыть карту нот в PDF</a>.</p></noscript>
+      <details open class="full-piano requires-js" id="full-piano">
+        <summary>Полная клавиатура · 88 клавиш</summary>
+        <a href="#clef-map">Белые клавиши в двух ключах →</a>
+        <div class="key-scroll" id="key-scroll">
+          <div class="keys full-keys" id="full-keys" role="group" aria-label="Полная клавиатура от ля субконтроктавы до до пятой октавы"></div>
+        </div>
+        <div class="piano-hint">A0–C8 · Последняя нота <output id="full-key-sound">—</output></div>
+      </details>
+      <div class="controls midi-controls requires-js">
+        <button class="button" type="button" id="midi-connect">Подключить MIDI</button>
+        <label class="midi-audio"><input type="checkbox" id="midi-sound" checked> Звук MIDI на странице</label>
+        <output id="midi-status" role="status">Подключи клавиатуру по USB и разреши доступ в браузере.</output>
+      </div>
+      <a href="practice.html#playground">Сыграть гамму или пьесу по нотам →</a>
+    </section>
+
+    <section class="shell requires-js" id="clef-map" aria-labelledby="clef-map-title" tabindex="-1">
+      <h2 class="section-title" id="clef-map-title">52 белые клавиши в скрипичном и басовом ключах</h2>
+      <p class="section-intro">Читай сверху вниз. Нажми ноту или клавишу, чтобы услышать её и увидеть ту же высоту на обоих станах.</p>
+      <div class="controls map-tools">
+        <button type="button" class="button" id="map-prev" aria-label="Предыдущая белая клавиша">←</button>
+        <button type="button" class="button" id="map-next" aria-label="Следующая белая клавиша">→</button>
+        <button type="button" class="button" id="map-c4">До · C4</button>
+        <select id="map-octave" aria-label="Перейти к октаве"></select>
+        <button type="button" class="button" id="map-zoom">Обзор</button>
+      </div>
+      <figure class="pitch-map">
+        <figcaption id="map-selection" aria-live="polite" aria-atomic="true">
+          <span><b id="map-note"></b><span id="map-name"></span></span>
+          <span><b>Скрипичный ключ</b><span id="map-treble"></span></span>
+          <span><b>Басовый ключ</b><span id="map-bass"></span></span>
+        </figcaption>
+        <div class="map-frame">
+          <div class="map-clefs"><canvas id="map-clefs" width="128" height="880" aria-hidden="true"></canvas></div>
+          <div id="map-scroll" tabindex="0" aria-label="Ноты и клавиатура от A0 до C8. Прокручивай по горизонтали или используй стрелки.">
+            <div class="map-sheet">
+              <div class="map-staff-area">
+                <canvas id="map-staves" width="6656" height="880" role="img" aria-label="Два стана над клавиатурой. Каждая пара нот расположена над центром своей клавиши."></canvas>
+                <i aria-hidden="true"></i><i aria-hidden="true"></i>
+              </div>
+              <div id="map-keys" class="keys" role="group" aria-label="52 белые клавиши фортепиано от A0 до C8"></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <p class="table-note">Каждый столбец читается отдельно. Зелёные полосы отмечают все до. Линии стана считаются снизу вверх.</p>
+      <div class="actions map-links">
+        <a href="course.html#lesson-2">Как читать ключи</a>
+        <a href="#midi-connect">Подключить MIDI</a>
+        <a href="assets/clef-map.pdf" download>Скачать карту белых клавиш · PDF</a>
+        <button type="button" id="map-print" class="button">Печать карты / PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.intro { padding-block:clamp(1.3rem,3vw,2.1rem); }
+.intro h1 { font-size:clamp(2rem,4.6vw,3.55rem); overflow-wrap:anywhere; }
+#presets { display:flex; flex-wrap:wrap; gap:.3rem; padding:.45rem 0; }
+#presets button { font-size:.86rem; padding:.38rem .67rem; min-height:36px; border-radius:2rem; }
+#editor #style-note,.chapter #tip { max-width:none; }
+#arranger #tip { margin:.75rem 0 !important; }
+#sound-controls { gap:.7rem; }
+#music-desk { margin-top:1rem; border-top:1px solid var(--line); padding-top:.35rem; }
+.desk-heading { display:flex; justify-content:space-between; gap:.4rem 1rem; flex-wrap:wrap; margin-block:.85rem .5rem; color:var(--green); }
+#position { font-variant-numeric:tabular-nums; }
+#sheet { grid-template-columns:repeat(2,minmax(0,1fr)); max-height:clamp(310px,46vh,570px); padding:.55rem; scrollbar-color:#92ac95 var(--soft); }
+#sheet > div { cursor:pointer; padding:.3rem; }
+#sheet button { border:0; color:var(--green); text-align:left; background:none; padding:.25rem .4rem; font:650 .96rem/1.5 system-ui; width:100%; white-space:pre-wrap; }
+#sheet button:focus-visible { outline-offset:-2px; }
+#sheet canvas { display:block; width:100%; min-width:295px; }
+#sheet .outside { background:var(--soft); opacity:.58; }
+#sheet .now button { color:var(--ink); }
+#score-help { margin:.4rem 0 .7rem; }
+#arrange-keys { min-width:calc(var(--white-keys) * 16px); height:114px; }
+#arrange-keys .pressed { background:#a1dbdf; color:var(--ink); }
+#key-label { white-space:pre-wrap; font-variant-numeric:tabular-nums; }
+#own-editor { border:1px solid var(--line); border-radius:10px; padding:1rem; }
+#own-bars { gap:.3rem 1rem; }
+#pattern-list h3,#course-list h3 { margin-top:1.75rem; color:var(--green); font-family:var(--serif); font-size:1.6rem; }
+#pattern-list .columns,#versions-list { gap:.75rem 1.6rem; }
+#versions-list article,#pattern-list article,#course-list details { padding:.85rem 0; border-top:1px solid var(--line); }
+#versions-list article { display:flex; flex-direction:column; height:100%; align-items:start; }
+#versions-list article h3 { margin-top:0; }
+#versions-list .button { margin-top:auto; }
+#pattern-list article p { margin-top:.4rem; font-size:.95rem; }
+#course-list details { margin:0; }
+#course-list summary { padding:.25rem; }
+#course-list details:target,#pattern-list article:target,#versions-list article:target { box-shadow:0 0 0 4px #86aa55; border-radius:8px; padding:.85rem; }
+@media(max-width:800px) {
+  #sheet { grid-template-columns:minmax(0,1fr); max-height:clamp(272px,42vh,405px); }
+  #arranger { padding-inline:.8rem; }
+  #arrange-keys { height:104px; }
+  #arrange-keys .key { font-size:.58rem; }
+  .chapter #music-desk .controls { gap:.42rem; }
+  .desk-heading { font-size:.92rem; }
+  #sheet { padding:.35rem; }
+  #sheet > div { padding:.15rem; }
+  #sheet canvas { min-width:260px; }
+  #presets button { min-height:41px; }
+}
+@media print {
+  #sheet { max-height:none; overflow:visible; }
+  #sheet > div { break-inside:avoid; }
+  #sheet .outside { display:none; }
+  #sheet button,#pattern-list button { display:block !important; }
+  #arranger .controls,#arranger .strip,#arranger #presets,#score-help,#arranger details { display:none; }
+}
