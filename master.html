@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мастерство пианиста · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="drills.js"></script>
+  <script defer src="study-scores.js"></script>
+  <script defer src="classes.js"></script>
+  <script defer src="master.js"></script>
+  <script defer src="etudes.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="shell top">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+      <nav aria-label="Школа">
+        <a href="school.html">Первые шаги</a>
+        <a href="hands.html#drills">Техника</a>
+        <a href="master.html">Мастерство</a>
+        <a href="training.html">Проверка</a>
+        <a href="repertoire.html">Классика</a>
+        <a href="sound.html#instrument">Инструмент</a>
+        <a href="session.html">Дневник</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Мастерство пианиста</h1>
+      <p>Выбери класс, возьми один приём и найди его в пьесе. В конце занятия сделай запись и проверь, слышно ли то, что ты хотел сыграть.</p>
+      <nav class="actions" aria-label="На странице">
+        <a href="#grades">Семь классов</a><a href="#etudes">Этюды</a>
+        <a href="#phrasing">Выразительность</a><a href="#piano-styles">12 стилей</a>
+        <a href="#stage">Память и сцена</a>
+      </nav>
+    </header>
+    <noscript>Для выбора занятий и проверки включи JavaScript. Можно начать со <a href="school.html">школы игры</a>.</noscript>
+    <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера.</p>
+    <p id="master-storage" role="status" hidden>Хранилище недоступно. Отметки останутся до закрытия страницы.</p>
+    <section class="tool" id="grades">
+      <p class="kicker">01 · Музыкальная школа</p>
+      <h2>Семь классов за инструментом</h2>
+      <p>Свободная программа по мотивам занятий в ДМШ. Выбирай класс по задачам. Зачёт складывается из трёх практических заданий и экзамена. Отметки и выбор пьес сохраняются в этом браузере.</p>
+      <div id="grade-buttons" class="controls" role="group" aria-label="Выбрать класс"></div>
+      <div class="progress-track"><progress id="class-progress" max="28" value="0" aria-label="Программа семи классов"></progress><output id="class-count"></output></div>
+      <h3 id="grade-title"></h3>
+      <div id="grade-tasks"></div>
+      <h3>Технический зачёт</h3>
+      <p id="tech-description"></p>
+      <div class="controls">
+        <a class="button" id="tech-test">Сыграть под метроном</a>
+        <output id="tech-result" role="status"></output>
+      </div>
+      <p class="caption">Этот зачёт по желанию. Результат — самый низкий процент из доступных оценок за ноты, ритм, длительности и синхронность. Тренажёр предложит перенести его сюда. Экзамен по пьесам можно сдать и на акустическом инструменте.</p>
+      <div class="columns">
+        <div>
+          <h3>Моя программа</h3>
+          <p>Выбери две разные пьесы. В тренажёре доступны учебные фрагменты. Полные ноты ищи в разборах.</p>
+          <div id="my-pieces"></div>
+          <a id="lesson-diary">Записать занятие в дневник →</a>
+        </div>
+        <form id="grade-exam" class="panel">
+          <h3>Экзамен</h3>
+          <p class="caption">Вопрос проверяется автоматически. Исполнение оцени сам по условию ниже.</p>
+          <label class="choose"><span id="question"></span><select id="response" required></select></label>
+          <p id="performance-goal"></p>
+          <label class="check"><input type="checkbox" id="performed">Сыграл обе пьесы и выполнил условие</label>
+          <div class="controls"><button class="button primary">Проверить</button><button type="button" class="button" id="next-grade">Следующий класс →</button></div>
+          <output id="exam-result" role="status"></output>
+        </form>
+      </div>
+    </section>
+    <section class="tool" id="etudes">
+      <p class="kicker">02 · Нотная полка</p>
+      <h2>Библиотека этюдов</h2>
+      <p>Выбери сборник и номер. Уровень и навык — ориентиры для работы со сборником. Отдельные пьесы могут отличаться по сложности. Пометки для каждого номера сохраняются отдельно.</p>
+      <div class="controls">
+        <label>Уровень<select id="etude-level"></select></label>
+        <label>Навык<select id="etude-skill"></select></label>
+        <label>Сначала<select id="etude-sort"><option>По сложности</option><option>По автору</option><option>По навыку</option></select></label>
+        <button id="all-etudes" class="button">Сбросить фильтры</button>
+      </div>
+      <div id="library-count" role="status"></div>
+      <div id="library-layout">
+        <div id="shelves" role="group" aria-label="Сборники"></div>
+        <div class="panel" id="edition">
+          <h3 id="collection-title"></h3>
+          <div class="controls"><label class="wide-field">Номер<select id="etude-number"></select></label>
+            <label>Моя отметка<select id="etude-status"><option>В планах</option><option>Разбираю</option><option>Выучено</option></select></label>
+          </div>
+          <p id="study-tip"></p>
+          <div id="local-score" class="actions"></div>
+          <div class="actions"><a id="etude-drill">Подготовительное упражнение</a><a id="etude-log">В дневник</a></div>
+          <p class="caption">Внешние издания открываются через интернет. На странице сборника выбери Scores и найди свой номер в оглавлении.</p>
+          <a id="edition-link" target="_blank" rel="noopener">Издания и ноты на IMSLP ↗</a>
+        </div>
+      </div>
+      <p class="caption">Другие этюды с нотами в пособии · <a href="repertoire.html#czerny-etude-35">Черни, Op. 818 № 35</a> · <a href="repertoire.html#heller-fluttering-leaves">Геллер</a> · <a href="repertoire.html#mayer-etude-15">Майер</a></p>
+    </section>
+    <section class="tool" id="phrasing">
+      <p class="kicker">03 · Работа со звуком</p>
+      <h2>Выразительная игра</h2>
+      <p>Сравни две трактовки одного фрагмента из «Классики». В первой все голоса звучат с одинаковой атакой. Во второй меняются акценты, длина звука или время вступления. Это один из возможных вариантов для занятий.</p>
+      <div class="controls">
+        <label class="wide-field">Приём и пьеса<select id="interpretation"></select></label>
+        <label>Темп, ♩/мин<input id="phrase-bpm" type="number" min="40" max="120" value="60"></label>
+      </div>
+      <div class="score" tabindex="0"><canvas id="interpret-score" role="img"></canvas></div>
+      <div class="controls">
+        <button class="button" id="plain">А · Ровно</button>
+        <button class="button primary" id="expressive">Б · С выражением</button>
+        <a id="phrase-study">Сыграть с проверкой →</a>
+      </div>
+      <p id="phrase-task" class="exercise"></p>
+      <details id="phrase-details"><summary>Что изменилось и как это повторить</summary><p id="phrase-answer"></p><a id="phrase-source">Разбор и полные ноты</a></details>
+    </section>
+    <section class="tool" id="piano-styles">
+      <p class="kicker">04 · Фактура и гармония</p>
+      <h2>Двенадцать фортепианных стилей</h2>
+      <p>Сравни роли рук. Сначала выучи партию левой по ссылке на рисунок, затем добавь правую. Запиши два варианта и опиши разницу в дневнике.</p>
+      <label class="choose">Стиль<select id="style-choice"></select></label>
+      <div id="style-lesson"></div>
+      <div class="controls"><a class="button primary" id="style-demo">Открыть рисунок с нотами</a><a id="style-next"></a></div>
+      <label class="check"><input type="checkbox" id="style-done">Сыграл и сравнил оба варианта</label>
+      <p id="style-count" role="status"></p>
+    </section>
+    <section class="tool" id="stage">
+      <p class="kicker">05 · От первой репетиции до концерта</p>
+      <h2>Музыкальная память и сцена</h2>
+      <div class="controls">
+        <label class="wide-field">Фрагмент<select id="memory-piece"></select></label>
+        <label class="wide-field">Задача<select id="memory-mode"></select></label>
+      </div>
+      <p id="memory-tip" class="exercise"></p>
+      <div class="controls">
+        <label>Начни с такта<select id="memory-bar"></select></label>
+        <button class="button" id="lot">Случайный такт</button>
+        <button class="button" id="cover">Скрыть ноты</button>
+        <button class="button" id="recall">Послушать такт</button>
+      </div>
+      <div class="score" id="cue-card"></div>
+      <div class="controls">
+        <label>Первый звук правой<select id="first-pitch"></select></label>
+        <button class="button" id="recall-test">Проверить по памяти</button>
+        <a id="stage-practice" class="button primary">Репетировать в тренажёре →</a>
+      </div>
+      <output id="recall-result" class="feedback" aria-live="polite"></output>
+      <h3>Домашний концерт</h3>
+      <p>Открой две пьесы из <a href="#grades">своей программы</a>. Перед каждой услышь первый такт про себя. Доиграй до конца, сохрани запись, затем начни следующую пьесу. После выступления <a href="training.html#takes">сравни записи</a>. Назови самое уверенное место и выбери один переход для следующей репетиции.</p>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Наверх ↑</a></div></footer>
+</body>
+</html>

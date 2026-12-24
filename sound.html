@@ -31,7 +31,7 @@
     <header class="intro">
       <h1>Физика звука</h1>
       <p>Загляни под крышку рояля, собери тембр из синусоид, сравни два способа настройки и поэкспериментируй со сведением.</p>
-      <nav class="actions" aria-label="На странице"><a href="#action">Механика</a> <a href="#wave">Тембр</a> <a href="#beats">Биения</a> <a href="#tuning">Строй</a> <a href="#effects">Сведение</a></nav>
+      <nav class="actions" aria-label="На странице"><a href="#action">Механика</a> <a href="#instrument">Инструменты и уход</a> <a href="#wave">Тембр</a> <a href="#beats">Биения</a> <a href="#tuning">Строй</a> <a href="#effects">Сведение</a></nav>
     </header>
     <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
     <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
@@ -54,8 +54,54 @@
         <path id="damper" d="M488 61H540L533 43H495Z" fill="#24342e"/>
       </svg>
       <div class="controls"><button class="button primary" id="action-play">Показать по шагам</button><output id="phase" role="status">Клавиша свободна. Демпфер касается струны.</output></div>
+      <div class="controls" id="motion-steps" role="group" aria-label="Остановить механику на выбранной фазе">
+        <button class="button" aria-pressed="true">1 · Покой</button>
+        <button class="button" aria-pressed="false">2 · Нажатие</button>
+        <button class="button" aria-pressed="false">3 · Удар</button>
+        <button class="button" aria-pressed="false">4 · Отскок</button>
+      </div>
       <p>На схеме движения замедлены. Механика освобождает молоточек перед ударом. После отскока струна продолжает колебаться, передавая энергию через подставку деке. Дека колеблет воздух, и мы слышим звук. У самых высоких струн демпферов обычно нет.</p>
       <p class="exercise"><b>Найди резонанс.</b> На акустическом инструменте очень медленно и беззвучно опусти до первой октавы и держи. Другой рукой коротко и отчётливо сыграй до на октаву ниже. Услышь отклик верхней струны и отпусти её. Для сравнения повтори с зажатым до-диезом. Резонанс возникает, когда возбуждение попадает вблизи собственной частоты колебаний.</p>
+    </section>
+    <section class="tool" id="instrument">
+      <p class="kicker">Мастерская · сравнение инструментов</p>
+      <h2>Как устроено фортепиано</h2>
+      <p>Останови <a href="#action">механику на фазе отскока</a>. Палец ещё на клавише, а молоточек уже отошёл от струны. Что позволяет повторить звук?</p>
+      <div class="controls"><label>Инструмент<select id="piano-type"><option>Рояль</option><option>Пианино</option><option>Цифровое фортепиано</option></select></label></div>
+      <div class="columns">
+        <div><h3 id="type-title"></h3><p id="type-detail"></p></div>
+        <div><h3>Проверь за клавиатурой</h3><p class="exercise" id="type-test"></p></div>
+      </div>
+      <details>
+        <summary>Как сравнить цифровые клавиатуры</summary>
+        <p>У пружинной клавиши основное сопротивление создаёт пружина. У молоточковой механики движется груз, имитирующий инерцию молоточка. Градуированная механика обычно даёт более тяжёлый ход в басу и более лёгкий наверху.</p>
+        <p>Датчики отслеживают движение клавиши. В некоторых моделях дополнительный датчик позволяет повторить ноту до полного возврата клавиши. Попробуй тихие повторы, короткие аккорды и перенос большого пальца. При сравнении выставь похожую громкость и одинаковую чувствительность к атаке.</p>
+        <a href="https://hub.yamaha.com/pianos/p-digital/a-quick-guide-to-weighted-keys/">Yamaha · типы клавиатур</a>
+      </details>
+      <h3>Резонанс струн</h3>
+      <p>Нижняя струна настроена на ля малой октавы, 220 Гц. Выбери вторую струну и найди ближайшую гармонику нижней. Для опыта считаем обертоны целыми кратными основной частоты.</p>
+      <div class="controls"><label>Вторая струна<select id="resonator"><option value="440">Ля · A4</option><option value="466.164">Ля-диез · A♯4</option><option value="659.255">Ми · E5</option><option value="880">Ля · A5</option></select></label></div>
+      <svg viewBox="0 0 640 116" role="img" aria-label="Сравнение частоты обертона и второй струны в диапазоне от 0 до 900 Гц">
+        <rect width="640" height="116" rx="10" fill="#e7eee3"/>
+        <g fill="#285b47" font-size="17"><text x="14" y="35">Обертон</text><text x="14" y="79">Струна</text><text x="115" y="107">0</text><text x="556" y="107">900 Гц</text></g>
+        <path d="M120 29H600M120 73H600" stroke="#adbfaf" stroke-width="2"/>
+        <path id="partial-line" stroke="#285b47" stroke-width="9"/>
+        <path id="string-line" stroke="#a95b23" stroke-width="9"/>
+      </svg>
+      <output id="resonance-readout" class="feedback" aria-live="polite"></output>
+      <p class="caption">Близкие частоты помогают услышать отклик свободной струны. График сравнивает частоты. Сила отклика зависит также от затухания, связи струн через деку и других свойств инструмента.</p>
+      <div class="columns">
+        <div>
+          <h3>Что делает настройщик</h3>
+          <p>Мастер выбирает опорную высоту, меняет натяжение струн поворотом колков и проверяет интервалы по всему диапазону. На одной клавише несколько струн могут звучать в унисон. Если их частоты немного разошлись, слышны пульсации.</p>
+          <a href="#beats">Сравни две частоты по биениям →</a>
+        </div>
+        <div>
+          <h3>Уход за инструментом</h3>
+          <p>Выбери место вдали от батареи и прямого солнца. Избегай резких перепадов влажности. Убирай пыль мягкой сухой тканью, не ставь напитки на крышку. Для чистки конкретной отделки сверься с инструкцией. Настройку и регулировку механики доверь мастеру.</p>
+        </div>
+      </div>
+      <p class="caption">Материалы Yamaha · <a href="https://www.yamaha.com/en/musical_instrument_guide/piano/mechanism/mechanism003.html">Механика</a> · <a href="https://www.yamaha.com/en/musical_instrument_guide/piano/maintenance/maintenance002.html">Настройка</a> · <a href="https://ca.yamaha.com/en/support/caring-for-your-piano/">Уход за фортепиано</a></p>
     </section>
     <section class="tool" id="wave">
       <p class="kicker">Опыт 2 · Конструктор тембра</p>

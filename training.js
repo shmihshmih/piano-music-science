@@ -4,7 +4,8 @@ const mode = () => byId('mode').value;
 const level = () => byId('level').selectedIndex;
 const taps = () => ['pulse','rhythm','echo'].includes(mode()) || rhythmOnly();
 const hiddenTask = () => ['memory','ear','speed','echo'].includes(mode());
-const timed = () => taps() || mode()==='pedal' || (['study','course','reading','both','ear'].includes(mode()) && byId('pace').selectedIndex===1);
+const pacedModes=['study','course','reading','both','ear','drill'];
+const timed = () => taps() || mode()==='pedal' || (pacedModes.includes(mode()) && byId('pace').selectedIndex===1);
 const pitchSet = [60,62,64,65,67,69,71,72];
 const dynamics = ['p','mf','f'];
 const guides = {
@@ -49,6 +50,15 @@ function selectedMaterial() {
   return {name:spelled(root)+' · '+scales[scale].name+' · '+romanDegrees[degree],rows,signs:keySigns};
 }
 const material = selectedMaterial();
+const drillMaterial=studyQuery.has('drill')?readDrill(studyQuery):null;
+if(drillMaterial) {
+  const {id}=drillMaterial;
+  guides.drill=pianoDrills[id][1]+' Одна четверть на шаг. Номера пальцев служат подсказкой.';
+  byId('mode').add(new Option(techniqueTask(drillMaterial).work,'drill'));
+  byId('mode').value='drill';
+  if(+studyQuery.get('tempo')>=40 && +studyQuery.get('tempo')<=140) byId('tempo').value=+studyQuery.get('tempo');
+  byId('pace').value=studyQuery.get('pace')==='timed'?'timed':'free';
+}
 if (material) {
   byId('mode').add(new Option(material.name,'course'));
   byId('mode').value = 'course';
@@ -59,6 +69,7 @@ if (material) {
 function generateExercise() {
   const skill = mode();
   if (studying()) return studyTask();
+  if (skill==='drill') return techniqueTask(drillMaterial);
   const difficulty = level();
   const randomNote = () => writtenNote(pick(pitchSet.slice(0,5+difficulty*1.5)));
   const rhythm = () => pick([['q q q q','h q q'],['q e e h','e e q q q'],['dq e q e e','e e q e e e e']][difficulty]);
@@ -118,12 +129,13 @@ function drawTask(reveal=false) {
   score.hidden = (hiddenTask() && !reveal) || mode()==='pulse';
   byId('answer').hidden = !hiddenTask() || reveal;
   if (!score.hidden) {
-    score.classList.toggle('practice-bars',studying());
+    score.classList.toggle('practice-bars',studying() || mode()==='drill');
     if (studying()) drawStudy(score,reveal);
+    else if(mode()==='drill') drawDrillScore(score,exercise.frames);
     else if (mode()==='course' && !byId('lines').selectedIndex) {
-      for (const row of material.rows) showMusic(score,row,null,'4/4',material.signs,670);
+      material.rows.forEach((row,i)=>showMusic(score,row,null,'4/4',material.signs,670,false,i*8));
     } else {
-      showMusic(score,up,low,'4/4',mode()==='course' ? material.signs : 0,mode()==='speed' ? 350 : 670);
+      showMusic(score,up,low,'4/4',mode()==='course' ? material.signs : 0,mode()==='speed' ? 350 : 670,false,0);
     }
   }
   byId('targets').replaceChildren(...(title ? [title] : labels).map(label=>{
@@ -145,10 +157,11 @@ function newTask() {
   byId('start').disabled=false;
   exercise = generateExercise();
   byId('guide').textContent = guides[mode()];
-  byId('pace-label').hidden = !['study','course','reading','both','ear'].includes(mode()) || rhythmOnly();
-  byId('level').parentElement.hidden = ['pulse','course','study','pedal'].includes(mode());
+  byId('pace-label').hidden = !pacedModes.includes(mode()) || rhythmOnly();
+  byId('level').parentElement.hidden = ['pulse','course','study','pedal','drill'].includes(mode());
+  byId('drill-back').href=mode()==='drill'?'hands.html?'+drillQuery(drillMaterial,numeric('tempo'))+'#drills':'hands.html#drills';
   byId('bars-label').hidden = mode()!=='course';
-  byId('new').hidden = ['course','pulse','study','pedal','balance'].includes(mode());
+  byId('new').hidden = ['course','pulse','study','pedal','balance','drill'].includes(mode());
   byId('force-label').hidden = !['velocity','balance'].includes(mode());
   byId('pedal-key').hidden=mode()!=='pedal';
   byId('tap').hidden = !taps();
@@ -169,11 +182,12 @@ function newTask() {
   message(timed() ? 'После старта прозвучат четыре щелчка.' : 'Для проверки нажми «Начать».');
 }
 for (const id of ['mode','level','lines']) listen(id,newTask,'change');
-listen('pace',()=>studying() ? newTask() : message(timed() ? 'После старта прозвучат четыре щелчка.' : 'Для проверки нажми «Начать».'),'change');
+listen('pace',()=>studying() || mode()==='drill' ? newTask() : message(timed() ? 'После старта прозвучат четыре щелчка.' : 'Для проверки нажми «Начать».'),'change');
 listen('new',newTask);
 listen('answer',()=>drawTask(true));
 listen('listen',button=>{
   if (studying()) return playStudy(button,false);
+  if (mode()==='drill') return playStudy(button,true);
   const beat = 60/numeric('tempo');
   togglePreview(button,beat*exercise.beats,(time,out)=>{
     if (mode()==='pulse') {
@@ -209,7 +223,7 @@ async function startAttempt(repeat=false) {
   byId('summary').textContent = 'Попытка идёт.';
   drawTask();
   controlsRunning(true);
-  if(studying()) byId('example').scrollIntoView({block:'start'});
+  if(studying() || mode()==='drill') byId('example').scrollIntoView({block:'start'});
   if (!timed()) {
     attempt = makeAttempt(step*1000,performance.now());
     markBar(exercise.events[0].beat);
@@ -238,8 +252,11 @@ async function startAttempt(repeat=false) {
         for(let i=0;i<bar.length;i+=unit) click(start+(bar.beat+i)*step,i===0 && !bar.pickup,out);
       }
       followSound(start,step*exercise.beats,s=>markBar(s/step),()=>markBar(-1));
-    } else for(let i=0;i<exercise.beats;i++) {
-      if (mode()!=='pulse' || i<4 || i>=12) click(start+i*step,i%4===0,out);
+    } else {
+      if(mode()==='drill') followSound(start,step*exercise.beats,s=>markBar(s/step),()=>markBar(-1));
+      for(let i=0;i<exercise.beats;i++) {
+        if (mode()!=='pulse' || i<4 || i>=12) click(start+i*step,i%4===0,out);
+      }
     }
     const prefix=studying() && byId('loop').checked ? 'Проход '+(rounds.length+1)+' из 3. ' : '';
     message(prefix+(echo?'Слушай ритм…':'Слушай отсчёт…'));
@@ -267,7 +284,7 @@ function down(midi,velocity,source) {
   } else {
     candidates = candidates.filter(n=>n.beat===remaining[0].beat);
   }
-  const played={midi,velocity,at:now-a.origin};
+  const played={midi,velocity,at:now-a.origin,fromMidi:source?.note===midi};
   a.record.push(played);
   a.held.set(source,played);
   const n = candidates[0];
@@ -287,7 +304,7 @@ function down(midi,velocity,source) {
   if (remaining.length===1) {finishAttempt(); return;}
   const next=remaining.find(t=>t!==n);
   markBar(next.beat);
-  if(studying() && field('view')==='score') {
+  if((studying() && field('view')==='score') || mode()==='drill') {
     const key=keyMap.get(next.midi);
     const scroll=byId('trainer-keys').parentElement;
     if(key && (key.offsetLeft<scroll.scrollLeft || key.offsetLeft+key.offsetWidth>scroll.scrollLeft+scroll.clientWidth))
@@ -369,9 +386,12 @@ function finishAttempt(natural=false) {
   });
   if (a.isTimed) result.set('bpm',Math.round(60000/a.beatMs));
   coachAttempt(a,played,result);
-  completeTake(a,result.get('work'),JSON.parse(result.get('skills')));
+  if(mode()==='drill') result.set('resume','training.html?'+drillQuery(drillMaterial,numeric('tempo'))+'&pace='+field('pace')+'#trainer');
+  const metrics=JSON.parse(result.get('skills'));
+  completeTake(a,result.get('work'),metrics);
   byId('diary-link').href = 'session.html?'+result+'#diary';
   if (hiddenTask() || transposeTest()) drawTask(true);
+  if(mode()!=='pedal') showPerformance(a,metrics);
   message(played.length===a.targets.length && !a.errors ? 'Все ноты найдены. Проверь результат ниже.' : 'Попытка завершена. Повтори или выбери новое задание.');
 }
 

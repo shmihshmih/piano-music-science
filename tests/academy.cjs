@@ -197,7 +197,7 @@ test('Клавир · школа на 180 дней',async t=>{
   await t.test('Оценка сложности и сравнение закреплённых записей',async()=>{
     await open('training.html?study=arr-joy&hands=right#trainer');
     assert.match(await page.textContent('#difficulty-report'),/Сложность [1-5]\/5/);
-    assert.equal(await page.evaluate(()=>[...collections].filter(([key])=>key.startsWith('Сложность')).flatMap(([,items])=>items).length),98);
+    assert.equal(await page.evaluate(()=>[...collections].filter(([key])=>key.startsWith('Сложность')).flatMap(([,items])=>items).length),105);
     await click('midi-connect');
     for(let i=0;i<2;i++) {
       await click('start');

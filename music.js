@@ -407,7 +407,7 @@ function drawNote(ctx, note, x, top, clef, beam, { fingerY, stemUp, restOffset =
   });
   const accidentalX = x + Math.min(0,...heads.map(h=>h.shift || 0)) - 15;
   const columns = [];
-  heads.forEach(({ pitch, sign = pitch.slice(1), y, step, shift = 0 }) => {
+  heads.forEach(({ pitch, octave, sign = pitch.slice(1), y, step, shift = 0 }) => {
     if (sign) {
       const free = columns.findIndex(lastY => lastY-y >= 22);
       const col = free < 0 ? columns.length : free;
@@ -415,6 +415,7 @@ function drawNote(ctx, note, x, top, clef, beam, { fingerY, stemUp, restOffset =
       columns[col] = y;
     }
     drawHead(ctx, x+shift, y, ['h', 'dh', 'w'].includes(note.value));
+    ctx.canvas.notePositions?.push({x:x+shift,y,midi:midiOf(pitch,octave),beat:note.beat});
     if (note.value.startsWith('d')) dot(ctx, x + shift + 12, y - (step % 2 === 0 ? 5 : 0), 1.65);
   });
   if (note.staccato) {
@@ -555,6 +556,7 @@ function drawVoice(ctx, notes, top, clef, meter, atX, { barBottom, continues, ..
 }
 
 function drawScore(canvas, upper, meter, lower, clef = 'treble') {
+  if(canvas.hasAttribute('data-beat-offset')) canvas.notePositions=[];
   const ctx = canvas.getContext('2d');
   const { width, height } = canvas;
   ctx.clearRect(0, 0, width, height);
@@ -658,7 +660,7 @@ function playVoice(notes, time, beatLength, out, volume = .15) {
         length += duration[events[ending].value];
         ending++;
       }
-      const release = events[ending].staccato ? .43 : .86;
+      const release = events[ending].gate ?? (events[ending].staccato ? .43 : .86);
       length = seconds(note.beat + length + duration[events[ending].value] * release) - seconds(note.beat);
       let start = attack;
       const { ornament } = note;
@@ -673,7 +675,7 @@ function playVoice(notes, time, beatLength, out, volume = .15) {
           start += quick * 2;
         }
       }
-      tone(midiOf(head.pitch, head.octave), start, length - (start - attack), out, volume / Math.sqrt(heads.length));
+      tone(midiOf(head.pitch, head.octave), start, length - (start - attack), out, volume * (head.emphasis ?? 1) / Math.sqrt(heads.length));
     });
   }
 }

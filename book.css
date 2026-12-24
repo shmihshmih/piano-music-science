@@ -124,6 +124,22 @@
 .metric-row strong { display:block; font-size:1.55rem; font-variant-numeric:tabular-nums; }
 .take-row { border-top:1px solid var(--line); padding-top:.7rem; }
 .take-row span { flex:1 1 16rem; }
+.velocity-chart { overflow-x:auto; background:var(--soft); border-radius:9px; margin:.4rem 0 1rem; }
+.velocity-chart svg { width:100%; min-width:var(--plot-width); }
+.velocity-chart rect:hover { fill:#bc5127; }
+#performance { margin-bottom:1.2rem; }
+#performance .timeline { max-height:16rem; overflow:auto; }
+#performance .timeline li { font-variant-numeric:tabular-nums; }
+.drill-stage { background:var(--deep); border-radius:10px; }
+.drill-stage svg { width:100%; }
+#drill-position { width:100%; min-height:2rem; }
+#check-drill:not([href]) { opacity:.5; }
+#drill-score { text-align:center; }
+@media(max-width:580px) {
+  .drill-stage { margin-inline:-.75rem; }
+  #drill-score { padding:0; }
+  #trainer .controls > *,#trainer select { max-width:100%; min-width:0; }
+}
 #compare-takes label { min-width:0; max-width:100%; }
 #coach { margin-bottom:.8rem; }
 #trainer .key-scroll { overflow-x:auto; }

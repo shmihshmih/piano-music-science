@@ -38,6 +38,13 @@ function getCourseProgress() {
     link.textContent = article.id.startsWith('song-') ? 'Разучить песню с проверкой' : 'Разучить фрагмент с проверкой';
     article.querySelector('h2').after(link);
   }
+  for (const figure of document.querySelectorAll('figure[data-study-title]')) {
+    const link=document.createElement('a');
+    link.className='button study-link';
+    link.href='training.html?study='+encodeURIComponent(figure.id)+'#trainer';
+    link.textContent='Разучить с проверкой';
+    figure.after(link);
+  }
   const button = document.createElement('button');
   button.className = 'book-open';
   button.textContent = 'Оглавление и поиск';

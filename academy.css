@@ -19,6 +19,27 @@
 .sheet p { color:inherit; }
 .academy .strip strong { color:var(--lime); }
 .academy .key-scroll { overflow:auto; }
+#grades .plan-row { grid-template-columns:1.5rem minmax(7rem,25%) 1fr; }
+#grades .plan-row input { margin:0; }
+#grades .columns { margin-top:1.25rem; }
+#grades .panel, #edition { padding:1.25rem; background:var(--soft); border-radius:12px; }
+#my-pieces { margin-bottom:1.2rem; }
+#library-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:1.25rem; margin-block:1rem; align-items:start; }
+#shelves { display:grid; gap:.3rem; max-height:27rem; overflow-y:auto; }
+#shelves .button { display:block; text-align:left; width:100%; }
+#shelves small { display:block; font-size:.82rem; font-weight:400; margin-top:.3rem; }
+#style-lesson { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
+#style-lesson div { padding:1rem; background:var(--soft); border-radius:9px; }
+#style-lesson b { color:var(--green); display:block; margin-bottom:.45rem; }
+#interpret-score { min-width:540px; }
+#cue-card.covered canvas { visibility:hidden; }
+#cue-card.covered { background:repeating-linear-gradient(135deg,#edf3e6 0 8px,#e6eedf 8px 10px); }
+@media(max-width:720px) {
+  #library-layout { grid-template-columns:minmax(0,1fr); }
+  #shelves { max-height:12rem; }
+  #grades .plan-row { grid-template-columns:1.5rem 1fr; }
+  #grades .plan-row span { grid-column:2; }
+}
 #lines { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:.65rem; }
 #lines figure { margin:0; cursor:pointer; }
 #lines .chosen { border-color:var(--green); }

@@ -91,7 +91,7 @@ try {
   if(result.get('work') && validSkills(skills)) {
     measured={skills,task:result.get('task')};
     const url=result.get('resume');
-    if(/^training\.html\?study=[\w-]+(?:&\w+=[\w-]+)*#trainer$/.test(url)) measured.resume=url;
+    if(/^training\.html\?(?:study|drill)=[\w-]+(?:&\w+=[\w-]+)*#trainer$/.test(url)) measured.resume=url;
     byId('measurement').hidden=false;
     byId('measurement').textContent='На карту навыков · '+Object.entries(skills).map(([k,v])=>skillNames[k][0]+' '+v+'%').join(' · ');
   }
@@ -266,7 +266,7 @@ function progressMap() {
   }
   const queue=new Map();
   for (const r of measured) {
-    if(!/^training\.html\?study=[\w-]+(?:&\w+=[\w-]+)*#trainer$/.test(r.resume)) continue;
+    if(!/^training\.html\?(?:study|drill)=[\w-]+(?:&\w+=[\w-]+)*#trainer$/.test(r.resume)) continue;
     const id=workId(r.work);
     const prev=queue.get(id);
     const [day,mo,year]=r.date.split('.').map(Number);

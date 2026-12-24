@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const read = name=>fs.readFileSync(name,'utf8');
 const entries = [];
 const home = [
+  ['master','Мастерство пианиста','семь классов ДМШ музыкальная школа зачёт выступление'],
   ['path','180 занятий за фортепиано','план полгода 6 месяцев маршрут контроль рабочая тетрадь'],
   ['hands','Аппликатура в движении','пальцы анимация подкладывание перенос позиции'],
   ['ear','Школа подбора на слух','сольфеджио двухголосные диктанты бас обращения'],
@@ -28,6 +29,13 @@ for (const [page,title,tags] of home) add(page+'.html',title,'Клавир',tags
 add('beats.html','Биты и барабанные паттерны','SP-404MKII','Lo-fi hip-hop');
 add('sp404.html','Эффекты и шорткаты','SP-404MKII');
 const keywords = {
+  grades:'ДМШ семь классов экзамен зачёт программа репертуар',
+  drills:'техника гаммы 2 4 октавы терции сексты арпеджио трель репетиции тремоло глиссандо скачки подмена пальцев маленькая рука своя аппликатура',
+  etudes:'этюды Ганон Черни Бургмюллер Крамер Шитте Шопен Бах инвенции синфонии',
+  phrasing:'кантилена фразировка рубато агогика голоса кульминация Моцарт Бах Дебюсси Шопен',
+  'piano-styles':'классицизм романтизм импрессионизм блюз буги-вуги регтайм госпел барное пианино неоклассика кино минимализм эстрада',
+  stage:'музыкальная память концерт наизусть репетиция выступление восстановление',
+  instrument:'цифровое акустическое рояль пианино молоточковая механика строй настройка уход',
   'dictation-lab':'сольфеджио двухголосный диктант тональность пропущенная нота обращение размер',
   'notation-desk':'MIDI ввод нот аккорд лига пауза ноты',
   'files':'MusicXML PDF JSON экспорт',
@@ -61,6 +69,7 @@ for(const [page,title] of home) {
   const html = read(page+'.html');
   for(const [,id,h] of html.matchAll(/<section class="tool" id="([^"]+)">\s*(?:<p class="kicker">.*?<\/p>\s*)?<h2>(.*?)<\/h2>/g))
     add(page+'.html#'+id,h,title,keywords[id]);
+  if (page==='training') add('training.html#report','Разбор исполнения',title,'MIDI карта ошибок график атак ровность ускорение темп динамика баланс');
   if (page==='training') for(const [,id,name] of html.split('id="mode">')[1].split('</select>')[0].matchAll(/<option value="(\w+)">(.*?)<\/option>/g))
     add(page+'.html#'+id,name,title,'MIDI');
 }
@@ -102,6 +111,12 @@ for (const [,page,label] of nav.matchAll(/<a href="([\w-]+)\.html">([^<]+)<\/a>/
       if (target) add(target===page ? file : file+'#'+target,text.replace(/<[^>]*>/g,'').replaceAll('&amp;','&'),group,
         page==='new-year-songs' ? 'Новый год Рождество зимние' : keywords[target] || '');
     } else stack.pop();
+  }
+  if(page==='piano-exercises') {
+    for(const [,id,name,canvas] of html.matchAll(/<figure\b[^>]*id="([^"]+)"[^>]*data-study-title="([^"]+)"[^>]*>\s*(<canvas\b[^>]+>)/g)) {
+      scores[id]=[attributes(canvas)];
+      add(file+'#'+id,name,'Этюды','фортепиано MIDI техника');
+    }
   }
   if (!['repertoire','arrangements'].includes(page) && !page.endsWith('songs')) continue;
   for (const [,tag,body] of html.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)) {

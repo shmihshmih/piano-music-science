@@ -1,18 +1,23 @@
 'use strict';
 
 // The same score data drives the staves, playback and practice targets.
-function showMusic(container, upper, lower, meter = '4/4', signs = 0, width = 660, continues = false) {
+function showMusic(container, upper, lower, meter = '4/4', signs = 0, width = 660, continues = false, beatOffset) {
   const measures = upper.split('|').filter(bar=>bar.trim());
   const compact = width>520 && measures.length>1;
   if (compact) {
     const bass = lower?.split('|');
     const narrow = document.createElement('div');
     narrow.className = 'short-lines';
-    measures.forEach((bar,i) => showMusic(narrow,bar+' |',bass && bass[i]+' |',meter,signs,
-      Math.min(510,Math.max(330,120+(width-120)/measures.length)),i<measures.length-1));
+    let start=beatOffset;
+    measures.forEach((bar,i) => {
+      showMusic(narrow,bar+' |',bass && bass[i]+' |',meter,signs,
+        Math.min(510,Math.max(330,120+(width-120)/measures.length)),i<measures.length-1,start);
+      if(start!=null) start+=parseVoice(bar+' |').at(-1).beat;
+    });
     container.append(narrow);
   }
   const canvas = document.createElement('canvas');
+  if(beatOffset!=null) canvas.dataset.beatOffset=beatOffset;
   if (continues) canvas.dataset.continues = '';
   canvas.width = width;
   canvas.height = lower ? 202 : 108;

@@ -17,6 +17,8 @@
   <script defer src="song-plan.js"></script>
   <script defer src="study-scores.js"></script>
   <script defer src="study.js"></script>
+  <script defer src="drills.js"></script>
+  <script defer src="performance.js"></script>
   <script defer src="midi-file.js"></script>
   <script defer src="takes.js"></script>
   <script defer src="training.js"></script>
@@ -95,6 +97,7 @@
         <p id="difficulty-report" class="exercise"></p>
       </details>
       <p id="guide" class="exercise"></p>
+      <a href="hands.html#drills" id="drill-back">Большая школа техники и аппликатура →</a>
       <div class="score" id="example" tabindex="0"></div>
       <div class="chips" id="targets"></div>
       <div class="controls">
@@ -129,9 +132,11 @@
       </details>
       <div id="report">
         <h3>Результат попытки</h3>
+        <p class="caption">После игры цветные отметки появятся прямо на нотах. Для оценки ровности и ускорений выбери режим «Под метроном». Попробуй <a href="hands.html#drills">гамму двумя руками</a>.</p>
         <p id="summary" role="status">Здесь появятся твои результаты.</p>
         <div id="review"></div>
         <div id="coach"></div>
+        <div id="performance"></div>
         <div class="controls" id="take-actions" hidden>
           <button class="button" id="replay">Моя игра</button>
           <button class="button" id="save-take">Сохранить исполнение</button>
@@ -156,6 +161,7 @@
           <button class="button" id="hear-b">Слушать Б</button>
         </div>
         <p id="difference" class="exercise"></p>
+        <div id="take-graphs"></div>
       </div>
       <div id="take-list"></div>
     </section>

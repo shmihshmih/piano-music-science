@@ -115,6 +115,7 @@ const phases = [
   [-4,2,9,'Молоточек отскочил. Струна звучит.']
 ];
 function phase(index) {
+  byId('motion-steps').querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   const [key,angle,lift,text] = phases[index];
   byId('lever').setAttribute('transform','rotate('+key+' 199 172)');
   byId('hammer').setAttribute('transform','rotate('+angle+' 488 118)');
@@ -122,6 +123,27 @@ function phase(index) {
   byId('damper').setAttribute('transform','translate(0 '+(-lift)+')');
   byId('phase').textContent = text;
 }
+byId('motion-steps').querySelectorAll('button').forEach((button,index)=>{
+  button.onclick=()=>{stopExample();phase(index);};
+});
+function instrumentType() {
+  const [title,detail,task]=[
+    ['Горизонтальные струны','Молоточек ударяет снизу и возвращается под действием тяжести. Репетиционный рычаг помогает подготовить повторный удар ещё до полного возврата клавиши.','Медленно повтори одну ноту. Сравни полный возврат клавиши и частичный. Где повтор ещё получается тихим?'],
+    ['Вертикальные струны','Молоточек движется к струне почти горизонтально. Возврату помогает пружина. Для нового удара клавиша обычно должна подняться выше, чем на рояле.','Найди точку, где механизм снова готов к удару. Сравни повтор одним пальцем и смену пальцев.'],
+    ['Молоточки и датчики','У цифрового фортепиано с молоточковой клавиатурой груз создаёт сопротивление при движении. Электроника по сигналам датчиков определяет атаку и управляет воспроизведением записанного или моделируемого звука.','Открой проверку динамики. При одной громкости динамиков сравни три скорости нажатия. Затем измени чувствительность инструмента и повтори.']
+  ][byId('piano-type').selectedIndex];
+  byId('type-title').textContent=title;
+  byId('type-detail').textContent=detail;
+  byId('type-test').textContent=task;
+  if(byId('piano-type').selectedIndex===2) {
+    const link=document.createElement('a');
+    link.href='training.html#velocity';
+    link.textContent='Проверить динамику →';
+    byId('type-test').append(' ',link);
+  }
+}
+listen('piano-type',instrumentType,'change');
+instrumentType();
 listen('action-play',button => togglePreview(button,5,(t,out) => {
   tone(60,t+2,2.9,out);
   let current = -1;
@@ -132,6 +154,15 @@ listen('action-play',button => togglePreview(button,5,(t,out) => {
 }));
 
 const format = f => f.toLocaleString('ru',{maximumFractionDigits:2});
+function compareStrings() {
+  const hz=+byId('resonator').value;
+  const harmonic=Math.round(hz/220), partial=220*harmonic;
+  byId('partial-line').setAttribute('d','M120 29h'+(480*partial/900));
+  byId('string-line').setAttribute('d','M120 73h'+(480*hz/900));
+  byId('resonance-readout').textContent=harmonic+'-я гармоника · '+partial+' Гц. Вторая струна · '+format(hz)+' Гц. Разница · '+format(Math.abs(partial-hz))+' Гц.';
+}
+listen('resonator',compareStrings,'change');
+compareStrings();
 const frequency = () => +byId('freq').value;
 options('freq', [45,57,60,69,72,81].map(midi => {
   const f = 440*2**((midi-69)/12);

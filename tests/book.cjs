@@ -428,11 +428,11 @@ test('Клавир · локальный учебник', async t => {
 
   await t.test('Из карточки к нотам · две руки, лиги, затакты, перенос и границы клавиатуры', async () => {
     let studyLinks=0;
-    for (const collection of ['repertoire','songs','kids-songs','new-year-songs','russian-songs','arrangements']) {
+    for (const collection of ['piano-exercises','repertoire','songs','kids-songs','new-year-songs','russian-songs','arrangements']) {
       await open(collection+'.html');
       studyLinks+=await page.locator('.study-link').count();
     }
-    assert.equal(studyLinks,98);
+    assert.equal(studyLinks,105);
     await page.click('#arr-joy .study-link');
     await page.waitForSelector('#study-panel');
     assert.equal(await page.evaluate(()=>exercise.events.length),19);
@@ -463,7 +463,7 @@ test('Клавир · локальный учебник', async t => {
       }
       return {checked,bad};
     });
-    assert.deepEqual(report,{checked:300,bad:[]});
+    assert.deepEqual(report,{checked:321,bad:[]});
     await open('training.html?study=song-winter&from=11&to=12&hands=right#trainer');
     assert.deepEqual(await page.evaluate(()=>exercise.measures.map(b=>b.meter)),['3/4','4/4']);
     assert.deepEqual(await page.evaluate(()=>exercise.events.filter(e=>e.midi===76).map(n=>n.beats)),[1]);

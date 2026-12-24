@@ -233,13 +233,13 @@ function playStudy(button,solo) {
 }
 
 function markBar(beat) {
-  if (!studying()) return;
+  if (!studying() && mode()!=='drill') return;
   const current=exercise.measures.findLastIndex(b=>b.beat<=beat);
   const children=byId('example').children;
   for (let i=0;i<children.length;i++) {
     const bar=children[i];
     bar.classList.toggle('now',current===i);
-    bar.classList.toggle('covered',!!attempt && (field('view')==='blind' || (field('view')==='fade' && i<=current)));
+    bar.classList.toggle('covered',studying() && !!attempt && (field('view')==='blind' || (field('view')==='fade' && i<=current)));
   }
   if (current>=0 && children[current]) {
     const box=byId('example'), bar=children[current];
@@ -289,6 +289,7 @@ function drawStudy(container,reveal=false) {
     if(bar!==measures.at(-1)) canvas.dataset.continues='';
     canvas.dataset.keySigns=signs;
     canvas.dataset.song='1';
+    canvas.dataset.beatOffset=bar.beat;
     if (source.bassClef) canvas.dataset.bassClef=source.bassClef;
     if (lines[2]) canvas.dataset.scoreInner=write(lines[2]);
     if (lines[3]) canvas.dataset.bassInner=write(lines[3]);

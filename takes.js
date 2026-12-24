@@ -154,6 +154,7 @@ try {
 } catch {}
 function resetTake() {
   latest=null;
+  byId('performance').replaceChildren();
   ringing.clear();
   byId('take-actions').hidden=true;
   byId('take-status').textContent='';
@@ -204,6 +205,7 @@ function compareTakes() {
   };
   byId('difference').textContent='A — '+stats(a)+'. Б — '+stats(b)+'. '+
     (a===b?'Выбери другую запись для сравнения.':a.name!==b.name?'Проверь, что сопоставляешь одну и ту же фразу и партию.':'Послушай переходы между фразами в обоих вариантах.');
+  compareDynamics(a,b);
 }
 for(const suffix of ['a','b']) {
   listen('take-'+suffix,()=>{stopExample();compareTakes();},'change');
