@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>180 занятий за фортепиано · Клавир</title>
+  <title>Экзамены и рабочая тетрадь · Клавир</title>
   <link rel="stylesheet" href="klavir.css">
   <link rel="stylesheet" href="book.css">
   <link rel="stylesheet" href="academy.css">
@@ -19,8 +19,7 @@
     <div class="shell top">
       <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
       <nav aria-label="Школа">
-        <a href="path.html">180 занятий</a>
-        <a href="course.html">Программа</a>
+        <a href="course.html">Уроки</a>
         <a href="theory.html">Теория</a>
         <a href="hands.html">Аппликатура</a>
         <a href="ear.html">Подбор</a>
@@ -32,43 +31,16 @@
   </header>
   <main class="shell" id="content">
     <header class="intro">
-      <h1>180 занятий за фортепиано</h1>
-      <p>Шесть месяцев по 30 занятий. Выбирай свой темп. Каждый цикл из шести дней начинается с новой задачи и заканчивается маленьким выступлением.</p>
+      <h1>Экзамены и рабочая тетрадь</h1>
+      <p>Выбери ступень, чтобы проверить себя и распечатать лист с заданиями.</p>
       <nav class="actions" aria-label="На странице">
-        <a href="#today">Сегодня за инструментом</a>
-        <a href="#roadmap">Карта обучения</a>
         <a href="#exams">Восемь экзаменов</a>
         <a href="#workbook">Рабочая тетрадь</a>
+        <a href="session.html#lessons">Занятия по темам</a>
       </nav>
     </header>
     <noscript>Для интерактивных занятий и звука включи JavaScript.</noscript>
     <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
-    <section class="tool" id="today">
-      <h2>Сегодня за инструментом</h2>
-      <div class="controls">
-        <label>Мой маршрут<select id="track"></select></label>
-        <label>Месяц<select id="month"></select></label>
-        <label>Занятие<select id="day"></select></label>
-      </div>
-      <div class="progress-track"><progress id="journey" max="180" value="0"></progress><output id="count"></output></div>
-      <h3 id="focus" aria-live="polite"></h3>
-      <p class="caption">Ориентир на сегодня — 30 минут. Ссылки открывают материал в новой вкладке. Можно разбить занятие на несколько подходов.</p>
-      <div id="agenda"></div>
-      <p class="exercise" id="goal"></p>
-      <div class="controls">
-        <button class="button" id="back">← Назад</button>
-        <button class="button primary" id="finish">Завершить занятие</button>
-        <button class="button" id="next">Вперёд →</button>
-        <a id="journal">В дневник</a>
-      </div>
-      <output id="path-status" role="status"></output>
-      <p class="caption">Дни и отметки общие для всех маршрутов и сохраняются в этом браузере. При смене маршрута меняются творческие задания. Отметки в основной программе независимы.</p>
-    </section>
-    <section class="tool" id="roadmap">
-      <h2>Карта обучения</h2>
-      <p>Выбери тему, чтобы открыть первое занятие цикла. Перед переходом проверь, какие навыки понадобятся. Можно вернуться к любому дню.</p>
-      <div id="cycles"></div>
-    </section>
     <section class="tool" id="exams">
       <h2>Восемь экзаменов</h2>
       <p>Сначала ответь на два вопроса без подсказок. Затем сыграй задание и оцени себя по указанному критерию. Для зачёта нужны оба ответа и практический показ.</p>
@@ -80,6 +52,7 @@
         <output class="feedback" id="verdict" role="status"></output>
       </form>
       <p id="passed"></p>
+      <output id="exam-status" role="status"></output>
     </section>
     <section class="tool" id="workbook">
       <h2>Рабочая тетрадь</h2>

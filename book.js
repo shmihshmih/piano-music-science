@@ -16,6 +16,21 @@ function getCourseProgress() {
   return [];
 }
 
+// Lessons and exams used to share one page. Keep existing marks when either page saves.
+const lessonProgressKey = 'klavir-path-v1';
+function getLessonProgress() {
+  try { return JSON.parse(localStorage.getItem(lessonProgressKey)) || {}; }
+  catch { return {}; }
+}
+function saveLessonProgress(changes, status) {
+  try {
+    localStorage.setItem(lessonProgressKey, JSON.stringify({...getLessonProgress(), ...changes}));
+    status.textContent = '';
+  } catch {
+    status.textContent = 'Не удалось сохранить результат в этом браузере.';
+  }
+}
+
 (() => {
   const page = location.pathname.split('/').pop() || 'index.html';
   if (page === 'index.html') {

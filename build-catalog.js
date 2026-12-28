@@ -4,8 +4,9 @@ const fs = require('node:fs');
 const read = name=>fs.readFileSync(name,'utf8');
 const entries = [];
 const home = [
+  ['pianist','Практикум пианиста','гаммы техника MIDI независимость рук импровизация чтение с листа'],
   ['master','Мастерство пианиста','семь классов ДМШ музыкальная школа зачёт выступление'],
-  ['path','180 занятий за фортепиано','план полгода 6 месяцев маршрут контроль рабочая тетрадь'],
+  ['path','Экзамены и рабочая тетрадь','контроль зачёт печать PDF'],
   ['hands','Аппликатура в движении','пальцы анимация подкладывание перенос позиции'],
   ['ear','Школа подбора на слух','сольфеджио двухголосные диктанты бас обращения'],
   ['theory','Углублённая теория','полифония контрапункт история оркестр'],
@@ -24,8 +25,13 @@ const home = [
 function add(url,name,section,extra='') {
   if (!entries.some(r=>r[0]===url)) entries.push([url,name,section,extra]);
 }
-add('course.html','Программа курса','Клавир');
+add('course.html','Уроки теории музыки','Клавир');
 for (const [page,title,tags] of home) add(page+'.html',title,'Клавир',tags);
+add('beats.html#beat-course','Школа битмейкинга','Пианино и биты','808 WAV свинг MIDI аккорды');
+add('beats.html#keys-beat','Студия пианино и битов','Пианино и биты','808 WAV свинг MIDI аккорды');
+add('beats.html#harmony-lab','Современная гармония','Пианино и биты','808 WAV свинг MIDI аккорды');
+add('beats.html#styles','Жанровые мастер-классы','Пианино и биты','808 WAV свинг MIDI аккорды');
+add('beats.html#production','Секвенсор и микшер','Пианино и биты','808 WAV свинг MIDI аккорды');
 add('beats.html','Биты и барабанные паттерны','SP-404MKII','Lo-fi hip-hop');
 add('sp404.html','Эффекты и шорткаты','SP-404MKII');
 const keywords = {
@@ -44,7 +50,7 @@ const keywords = {
   'thinking':'сочини второй голос ошибка гармонии закончи фразу',
   'composition':'вступление куплет припев бридж эмбиент Lo-fi неоклассика кино игра трек',
   'emotion':'темп регистр динамика фактура характер тревога радость грусть WAV',
-  'roadmap':'пианист аккомпаниатор композитор битмейкер',
+  'lessons':'практика пианист аккомпаниатор композитор битмейкер',
   'song-anthem':'государственный гимн Российской Федерации РФ Александров Михалков оригинальные ноты слова',
   'song-birch':'русская народная песня народные Римский-Корсаков оригинальные ноты слова',
   'song-garden':'русская народная песня народные оригинальные ноты слова',
@@ -69,6 +75,8 @@ for(const [page,title] of home) {
   const html = read(page+'.html');
   for(const [,id,h] of html.matchAll(/<section class="tool" id="([^"]+)">\s*(?:<p class="kicker">.*?<\/p>\s*)?<h2>(.*?)<\/h2>/g))
     add(page+'.html#'+id,h,title,keywords[id]);
+  if (page==='pianist') for(const [,id,name] of html.matchAll(/<a id="([\w-]+)" href="#[^"]+"><span>\d+<\/span>([^<]+)<\/a>/g))
+    add('pianist.html#'+id,name,title,'фортепиано');
   if (page==='training') add('training.html#report','Разбор исполнения',title,'MIDI карта ошибок график атак ровность ускорение темп динамика баланс');
   if (page==='training') for(const [,id,name] of html.split('id="mode">')[1].split('</select>')[0].matchAll(/<option value="(\w+)">(.*?)<\/option>/g))
     add(page+'.html#'+id,name,title,'MIDI');

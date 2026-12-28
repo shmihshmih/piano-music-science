@@ -11,6 +11,7 @@
   <script defer src="music.js"></script>
   <script defer src="lab.js"></script>
   <script defer src="session.js"></script>
+  <script defer src="lessons.js"></script>
 </head>
 <body id="top" class="chapter">
   <a class="skip" href="#content">К содержанию</a>
@@ -30,15 +31,29 @@
   <main class="shell" id="content">
     <header class="intro">
       <h1>Моё занятие</h1>
-      <p>Сколько времени есть сегодня? Выбери уровень, пройди план и оставь себе одну конкретную задачу на следующий раз.</p>
-      <nav class="actions" aria-label="На странице"><a href="#plan">План на сегодня</a> <a href="#skills">Карта навыков</a> <a href="#diary">Дневник</a> <a href="#library">Мой репертуар</a></nav>
+      <p>Выбери, что хочешь потренировать, или подбери задания по времени и уровню. В дневнике запиши, что получилось и что стоит повторить.</p>
+      <nav class="actions" aria-label="На странице"><a href="#lessons">Занятия по темам</a> <a href="#plan">План на сегодня</a> <a href="#skills">Карта навыков</a> <a href="#diary">Дневник</a> <a href="#library">Мой репертуар</a></nav>
     </header>
     <noscript>Для тренажёров, нот и звука включи JavaScript.</noscript>
     <p id="sound-error" class="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера и попробуй снова.</p>
+    <section class="tool" id="lessons">
+      <p class="kicker">30 минут за инструментом</p>
+      <h2>Занятия по темам</h2>
+      <p>В каждой теме шесть занятий. Начни с любого. От выбранной роли зависит творческое задание.</p>
+      <div class="controls">
+        <label class="wide-field">Тема<select id="topic"></select></label>
+        <label>Занятие<select id="phase"></select></label>
+        <label>Роль<select id="track"></select></label>
+      </div>
+      <p class="caption">Материалы открываются в соседней вкладке. Можно сделать перерыв между заданиями.</p>
+      <div id="agenda"></div>
+      <p class="exercise" id="lesson-goal" aria-live="polite"></p>
+      <label class="check"><input type="checkbox" id="finish"> Занятие выполнено</label>
+      <output id="lesson-status" role="status"></output>
+    </section>
     <section class="tool" id="plan">
       <p class="kicker">01 · За инструментом</p>
       <h2>План на сегодня</h2>
-      <a href="path.html">Продолжить курс на 180 дней →</a>
       <div class="controls">
         <label>Время<select id="minutes"><option value="15">15 минут</option><option value="30" selected>30 минут</option><option value="45">45 минут</option><option value="60">60 минут</option></select></label>
         <label>Уровень<select id="experience"><option>Первые шаги</option><option>Играю двумя руками</option><option>Разбираю сложные пьесы</option></select></label>

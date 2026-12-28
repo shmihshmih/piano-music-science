@@ -432,8 +432,9 @@ function renderBar(bar) {
 }
 
 function renderGrid() {
-  const bars = displayBar === 'both' ? [0, 1] : [Number(displayBar)];
+  const bars = displayBar === 'both' ? draft.bars.map((_,i)=>i) : [Number(displayBar)];
   gridScroll.replaceChildren(...bars.map(renderBar));
+  producer.layers();
   paintPosition();
 }
 
@@ -442,10 +443,12 @@ function formatShuffle(value) {
 }
 
 function renderSheet() {
+  producer.save();
+  byId("sampler-length").textContent = draft.bars.length;
   byId('sampler-bpm').textContent = draft.bpm;
   const lines = [
     genre.name,
-    `BPM ${draft.bpm} · 4/4 · 2 такта · TR-REC · SHUFFLE ${formatShuffle(genre.shuffle)}`
+    `BPM ${draft.bpm} · 4/4 · тактов ${draft.bars.length} · TR-REC · SHUFFLE ${formatShuffle(genre.shuffle)}`
   ];
   draft.bars.forEach((bar, barIndex) => {
     lines.push('', `Такт ${barIndex + 1}`);
@@ -474,10 +477,8 @@ function selectGenre(preset) {
   stopPlayback();
   audioError.hidden = true;
   genre = preset;
-  if (!drafts.has(genre)) {
-    drafts.set(genre, { bpm: genre.bpm, swing: genre.swing, bars: originalBars(genre) });
-  }
-  draft = drafts.get(genre);
+  producer.open();
+  if(draft.bars.length===1)displayBar="0";
   byId('genre-title').textContent = genre.name;
   byId('genre-description').textContent = genre.description;
   byId('genre-range').textContent = `${genre.range.join('–')} BPM`;
@@ -569,13 +570,13 @@ gridScroll.addEventListener('click', event => {
   const lane = Number(button.dataset.lane);
   const index = Number(button.parentElement.dataset.step);
   const hits = draft.bars[bar][lane];
-  hits[index] = (hits[index] + 2) % 3;
+  producer.hit(bar,lane,index,event.shiftKey);
   markStep(button, bar, lane, index, hits[index]);
   renderSheet();
 });
 
 byId('reset').addEventListener('click', () => {
-  draft.bars = originalBars(genre);
+  producer.resetDrums();
   renderGrid();
   renderSheet();
 });
@@ -646,33 +647,23 @@ let starting = false;
 function setTransport(running) {
   play.textContent = running ? '■ Стоп' : '▶ Слушать';
   play.setAttribute('aria-pressed', String(running));
+  byId("play-keys").textContent=play.textContent;
 }
 
 function paintPosition() {
   gridScroll.querySelectorAll('[data-current]').forEach(node => node.removeAttribute('data-current'));
   const current = playback?.current;
+  producer.cursor(current);
   if (!current) {
-    position.textContent = 'Цикл из двух тактов';
+    position.textContent = draft ? 'Тактов в цикле · ' + producer.sequence().length : '';
     return;
   }
-  position.textContent = `Играет такт ${current.bar + 1} из 2`;
+  position.textContent = `${current.bank} · такт ${current.bar + 1} · шаг ${current.step+1}`;
+  if(current.bank!==draft.active)return;
   const table = gridScroll.querySelector(`[data-measure="${current.bar}"]`);
   if (!table) return;
   const selector = `[data-step="${current.step}"]`;
   table.querySelectorAll(`th${selector}, ${selector} .step`).forEach(node => node.setAttribute('data-current', ''));
-}
-
-function playHit(voice, hit, time, output) {
-  const source = audio.createBufferSource();
-  const level = audio.createGain();
-  source.buffer = kit[voice];
-  level.gain.value = hit === 2 ? 1 : .36;
-  source.connect(level).connect(output);
-  source.onended = () => {
-    source.disconnect();
-    level.disconnect();
-  };
-  source.start(time);
 }
 
 function schedule(state) {
@@ -680,15 +671,14 @@ function schedule(state) {
   if (state.nextTime < now) state.nextTime = now + .025;
   while (state.nextTime < now + .12) {
     const step = state.index % stepsPerBar;
-    const bar = Math.floor(state.index / stepsPerBar);
+    const sequence = producer.sequence();
+    const {bank,bar} = sequence[Math.floor(state.index / stepsPerBar)];
     const time = state.nextTime;
-    state.pending.push({ bar, step, time });
-    draft.bars[bar].forEach((hits, lane) => {
-      if (hits[step]) playHit(trackSound(lane), hits[step], time, state.output);
-    });
+    state.pending.push({ bank, bar, step, time });
+    producer.soundStep(audio,kit,state.output,bank,bar,step,time);
     const pairFraction = (step % 2 === 0 ? draft.swing : 100 - draft.swing) / 100;
     state.nextTime += 30 / draft.bpm * pairFraction;
-    state.index = (state.index + 1) % (2 * stepsPerBar);
+    state.index = (state.index + 1) % (sequence.length * stepsPerBar);
   }
 }
 
@@ -703,6 +693,8 @@ function animate(state) {
 }
 
 function stopPlayback() {
+  producer.stopPreview();
+  producer.disarm();
   request++;
   starting = false;
   if (playback) {
@@ -716,6 +708,7 @@ function stopPlayback() {
 }
 
 async function startPlayback() {
+  producer.stopPreview();
   const token = ++request;
   starting = true;
   setTransport(true);
@@ -749,10 +742,13 @@ play.addEventListener('click', () => {
 });
 window.addEventListener('pagehide', stopPlayback);
 
+const producer = createProducer();
+setupBeatSchool(producer);
 const studioTempo = Number(new URLSearchParams(location.search).get('lofi'));
 if (studioTempo >= 40 && studioTempo <= 160) {
   genre = genres.find(item => item.name === 'Lo-fi hip-hop');
-  drafts.set(genre, { bpm: studioTempo, swing: genre.swing, bars: originalBars(genre) });
+
 }
 selectGenre(genre);
+if(studioTempo>=40 && studioTempo<=160){ tempo.value=draft.bpm=studioTempo; renderSheet(); }
 workspace.hidden = false;

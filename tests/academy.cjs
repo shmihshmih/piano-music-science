@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url');
 const {readFile}=require('node:fs/promises');
 const {chromium}=require('playwright');
 
-test('Клавир · школа на 180 дней',async t=>{
+test('Клавир · занятия и тренажёры',async t=>{
   const browser=await chromium.launch({channel:'chrome',headless:true});
   t.after(()=>browser.close());
   const page=await browser.newPage();
@@ -30,35 +30,67 @@ test('Клавир · школа на 180 дней',async t=>{
     };
   });
 
-  await t.test('180 планов, маршруты, переход с главной и восемь экзаменов',async()=>{
-    await open('path.html');
+  await t.test('Свободный выбор занятия, старые отметки и переход с главной',async()=>{
+    await open('index.html');
+    await page.evaluate(()=>localStorage.setItem('klavir-path-v1',JSON.stringify({
+      day:80,track:2,done:[1,80],passed:[3]
+    })));
+    await page.reload();
+    assert.doesNotMatch(await page.innerText('body'),/180 занятий|Карта обучения|Продолжить обучение/);
+    assert.ok(await page.evaluate(()=>!bookCatalog.some(([url,title])=>
+      /#(roadmap|today)$/.test(url) || title.includes('180 занятий'))));
+    await page.click('.hero a[href="session.html#lessons"]');
+    assert.equal(await page.textContent('#topic option:checked'),'Педаль');
+    assert.equal(await page.textContent('#phase option:checked'),'✓ Разбор');
+    assert.equal(await page.inputValue('#track'),'2');
+    assert.ok(await page.isChecked('#finish'));
+    await page.selectOption('#phase','4');
+    assert.ok(!await page.isChecked('#finish'));
+    await page.selectOption('#track','3');
+    await page.check('#finish');
+    assert.equal(await page.inputValue('#phase'),'4');
+    await page.reload();
+    assert.equal(await page.inputValue('#track'),'3');
+    assert.ok(await page.isChecked('#finish'));
+    const journal=await page.locator('#agenda a').last().getAttribute('href');
+    await open(journal);
+    assert.equal(await page.inputValue('#work'),'Педаль · Без подсказок');
+    await open('path.html#roadmap');
+    await page.waitForURL('**/session.html#lessons');
+    await page.uncheck('#finish');
+    assert.deepEqual(await page.evaluate(()=>getLessonProgress()),{day:83,track:3,done:[1,80],passed:[3]});
+  });
+
+  await t.test('Все 180 занятий и творческие задания для четырёх ролей',async()=>{
+    await open('session.html#lessons');
     assert.deepEqual(await page.evaluate(()=>{
       const broken=new Set(), titles=new Set();
-      for(const route of projects) for(const [url] of route) {
-        if(!bookCatalog.some(([path])=>path===url.split('?')[0])) broken.add(url);
-      }
-      for(let n=1;n<=180;n++) {
-        openDay(n);
-        titles.add(byId('focus').textContent);
-        const links=byId('agenda').querySelectorAll('a');
-        if(links.length!==6) broken.add(n);
-        for(const link of links) {
-          const url=link.getAttribute('href').replace(/\?[^#]+/,'');
-          const study=new URL(link.href).searchParams.get('study');
-          if(!bookCatalog.some(([path])=>study?path.endsWith('#'+study):path===url)) broken.add(url);
+      for (const topic of byId('topic').options) for (const phase of byId('phase').options) {
+        byId('topic').value=topic.value;
+        byId('phase').value=phase.value;
+        for (const role of byId('track').options) {
+          byId('track').value=role.value;
+          byId('track').dispatchEvent(new Event('change'));
+          const links=byId('agenda').querySelectorAll('a');
+          if(links.length!==6 || !links[4].textContent.startsWith(role.textContent)) broken.add(topic.textContent);
+          titles.add(new URL(links[5].href).searchParams.get('work'));
+          for(const link of links) {
+            const url=link.getAttribute('href').replace(/\?[^#]+/,'');
+            const study=new URL(link.href).searchParams.get('study');
+            if(!bookCatalog.some(([path])=>study?path.endsWith('#'+study):path===url)) broken.add(url);
+          }
         }
       }
-      openDay(1);
-      return [titles.size,...broken];
-    }),[180]);
-    await page.selectOption('#track','3');
-    await click('finish');
-    await open('index.html');
-    assert.match(await page.textContent('#resume-path'),/день 2/);
-    await click('resume-path');
-    assert.equal(await page.inputValue('#track'),'3');
-    assert.equal(await page.inputValue('#day'),'2');
-    assert.match(await page.textContent('#count'),/1 из 180/);
+      return [byId('topic').length,byId('phase').length,byId('track').length,titles.size,...broken];
+    }),[30,6,4,180]);
+  });
+
+  await t.test('Восемь экзаменов и печать тетради',async()=>{
+    await open('session.html');
+    await page.evaluate(()=>localStorage.setItem('klavir-path-v1',JSON.stringify({done:[1,80],passed:[3]})));
+    await open('path.html?exam=4#exams');
+    assert.equal(await page.inputValue('#exam'),'3');
+    assert.match(await page.textContent('#passed'),/Эта ступень сдана/);
     for(let i=0;i<8;i++) {
       await page.selectOption('#exam',String(i));
       await page.locator('#questions select').first().selectOption('0');
@@ -69,6 +101,7 @@ test('Клавир · школа на 180 дней',async t=>{
     }
     await page.reload();
     assert.match(await page.textContent('#passed'),/8 из 8/);
+    assert.deepEqual(await page.evaluate(()=>getLessonProgress().done),[1,80]);
     await page.evaluate(()=>window.print=()=>{});
     await click('all-sheets');
     const pdf=await page.pdf({format:'A4'});

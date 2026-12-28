@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Барабанные паттерны для SP-404MKII</title>
+  <title>Клавир · Студия битов</title>
   <link rel="stylesheet" href="beats.css">
+  <script defer src="wave.js"></script>
+  <script defer src="midi-file.js"></script>
+  <script defer src="producer.js"></script>
+  <script defer src="beat-school.js"></script>
   <script defer src="beats.js"></script>
   <link rel="stylesheet" href="book.css">
   <script defer src="catalog.js"></script>
@@ -26,8 +30,8 @@
   <main class="shell">
     <header class="page-heading">
       <p class="device">SP-404MKII</p>
-      <h1>Барабанные паттерны</h1>
-      <p>Выбери жанр, послушай рисунок и перенеси шаги в TR-REC.</p>
+      <h1>Пианино и биты</h1>
+      <p><a href="#beat-course">15 уроков</a> · <a href="#keys-beat">Клавиши</a> · <a href="#harmony-lab">Гармония</a> · <a href="#styles">Мастер-классы</a></p>
     </header>
 
     <noscript><p class="notice">Включи JavaScript для выбора жанра, просмотра сетки и прослушивания.</p></noscript>
@@ -62,6 +66,29 @@
         <p class="hint" id="swing-hint">50% даёт ровные шестнадцатые. Большее значение задерживает второй шаг в каждой паре.</p>
         <p class="notice" id="sound-error" role="status" hidden></p>
 
+        <div class="lab" id="production">
+          <div class="line">
+            <label>Паттерн <select id="bank"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+            <label>Тактов <select id="length"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+            <label>Такт <select id="measure"></select></label>
+            <button id="duplicate">Повторить в следующем</button>
+            <button id="vary">Вариант хэта</button>
+            <button id="undo-bar">Отменить</button>
+          </div>
+          <details>
+            <summary>Форма, микшер и экспорт</summary>
+            <div class="line">
+              <label>Порядок <input id="order" maxlength="16" size="10" value="AABA"></label>
+              <label><input id="chain" type="checkbox"> Играть форму</label>
+              <button id="clone">Копировать в</button><select id="target" aria-label="Куда копировать"><option>B</option><option>C</option><option>D</option><option>A</option></select>
+            </div>
+            <p>Для сравнения переключай A и B при выключенной форме. Введи до 16 букв A–D. Все части используют общий темп и микшер. Копирование заменяет выбранную часть.</p>
+            <div id="mix"></div>
+            <div class="line"><button id="wav">Скачать WAV</button><button id="mid">Скачать MIDI</button></div>
+            <p>Экспортируется один круг выбранного режима. MIDI передаёт ноты и удары без звука сэмпла.</p>
+          </details>
+          <p id="saved" role="status"></p>
+        </div>
         <section class="sequencer" aria-labelledby="sequencer-title">
           <div class="sequencer-heading">
             <h3 id="sequencer-title">Сетка 4/4</h3>
@@ -93,17 +120,78 @@
             </table>
           </template>
           <div class="grid-footer">
+            <button type="button" class="text-button" id="clear-drums">Очистить барабаны</button>
             <p id="grid-help"><span class="hit-key" aria-hidden="true">●</span> Удар <span class="ghost-key" aria-hidden="true">◌</span> Тихий удар <span class="rest-key" aria-hidden="true">·</span> Пауза. Нажми на шаг, чтобы его изменить.</p>
-            <button type="button" class="text-button" id="reset">Сбросить рисунок</button>
+            <button type="button" class="text-button" id="reset">Сбросить барабаны</button>
           </div>
         </section>
 
+        <section class="lab" id="keys-beat">
+          <h2>Клавиши и сэмпл</h2>
+          <p>Выбери дорожку и звук. Нажми пустую ячейку, чтобы поставить звук, или заполненную, чтобы стереть. Во время записи играй на клавишах под бит.</p>
+          <div class="line">
+            <label>Дорожка <select id="part"><option>Бас / 808</option><option>Пианино</option><option>Мелодия</option><option>Сэмпл</option></select></label>
+            <label>Октава <select id="oct"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <label>Созвучие <select id="quality"></select></label>
+            <label>Обращение <select id="inv"></select></label>
+            <label>Шагов <select id="duration"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+            <label>Сила <input id="force" type="range" min="1" max="127" value="90"></label>
+            <button id="play-keys">▶ Слушать</button>
+            <button id="record" aria-pressed="false">● Запись</button>
+          </div>
+          <div class="line"><button id="previous-bar">← Такт</button><button id="next-bar">Такт →</button><span id="keys-position"></span></div>
+          <div id="keyboard"></div>
+          <p id="voicing"></p>
+          <details><summary>Загрузить и обрезать WAV</summary>
+            <input id="sample" type="file" accept=".wav,audio/wav">
+            <div class="line"><label>Начало, с <input type="number" id="cut" min="0" step=".01" value="0"></label>
+            <label>Конец, с <input type="number" id="end-cut" min="0" step=".01" value="1"></label>
+            <button id="listen-cut">Послушать отрезок</button></div>
+            <p id="sample-info">После перезагрузки подключи WAV заново. Каждый шаг сэмпла запоминает свои границы.</p>
+          </details>
+          <div class="layers"></div>
+          <p>Сила применяется и к новым ударам сверху. Для изменения существующего удара удерживай Shift при нажатии.</p>
+        </section>
+        <section class="lab" id="harmony-lab">
+          <h2>Современная гармония</h2>
+          <div class="line"><label>Характер <select id="mood"></select></label><label>Тоника <select id="tonic"></select></label>
+          <label>Стиль игры <select id="touch"><option>Длинные аккорды</option><option>На «и»</option><option>Арпеджио</option></select></label></div>
+          <div class="line"><label>Левая рука <select id="left-style"></select></label><label>Правая рука <select id="ornament"><option>Без украшений</option><option>Верхний соседний звук</option><option>Пассаж вверх</option><option>Ответ вниз</option></select></label></div>
+          <div class="line" id="changes"></div>
+          <p id="chord-help"></p>
+          <button id="apply-chords">Записать бас и аккорды на 4 такта</button>
+          <p>Украшения добавляются в партию пианино. Кнопка заменит бас и пианино в первых четырёх тактах. Выбери аккорд выше, чтобы увидеть его на клавишах и сменить обращение.</p>
+          <details><summary>Три шага к импровизации</summary>
+            <p>1. Выбери «Тепло», тонику C и длинные аккорды. Запиши четыре такта. Включи воспроизведение, выбери мелодию и отвечай на первую долю звуками E4 и G4. Делай паузу в каждом втором такте.</p>
+            <p>2. Добавь D4 и A4. Повтори первую фразу с другим ритмом, закончи на D4 поверх G9. Запиши вариант под бит и послушай два круга.</p>
+            <p>3. Перенеси гармонию в D. Подними все четыре ноты на тон. Придумай свой ответ и сравни его с исходным в другом паттерне.</p>
+          </details>
+          <details><summary>Как играть двумя руками</summary>
+            <p>Левой сыграй основной тон в низком регистре. Правой возьми трезвучие пальцами 1–3–5 или септаккорд 1–2–3–5, если удобно. Широкое созвучие разбей на две группы. Оставляй общие звуки на месте при смене аккорда.</p>
+            <p>В sus2 и sus4 вместо терции звучит секунда или кварта. В add9 терция остаётся, добавляется нона. Сравни Cadd9 и C9 на клавишах и найди дополнительную малую септиму. В 11 и 13 здесь пропущены отдельные ступени для удобства игры.</p>
+          </details>
+        </section>
+        <section class="lab" id="beat-course">
+          <h2>Школа битмейкинга</h2>
+          <select id="lesson" aria-label="Урок"></select>
+          <h3 id="topic"></h3><p id="theory-beat"></p><p id="task-beat"></p>
+          <div class="line"><a href="#production">К сетке ↑</a><button id="example">▶ Пример</button><button id="check-beat">Проверить паттерн</button><button id="next-beat">Следующий урок →</button></div>
+          <p id="feedback" role="status"></p>
+        </section>
+        <section class="lab" id="styles">
+          <h2>Жанровые мастер-классы</h2>
+          <select id="style" aria-label="Жанр мастер-класса"></select>
+          <p id="style-notes"></p><p id="style-task"></p>
+          <button id="demo-style">▶ Пример</button>
+          <button id="load-style">Заменить текущий паттерн примером</button>
+          <p>Учебные варианты для двух тактов. Загрузка также меняет общий темп и свинг.</p>
+        </section>
         <section class="preset-notes" aria-labelledby="preset-title">
           <h3 id="preset-title">На SP-404MKII</h3>
           <dl class="settings">
             <div><dt>BPM</dt><dd id="sampler-bpm"></dd></div>
             <div><dt>Размер</dt><dd>4/4</dd></div>
-            <div><dt>LENGTH</dt><dd>2 такта</dd></div>
+            <div><dt>LENGTH</dt><dd id="sampler-length">2</dd></div>
             <div><dt>Режим</dt><dd>TR-REC</dd></div>
             <div><dt>SHUFFLE для старта</dt><dd id="sampler-shuffle"></dd></div>
           </dl>
@@ -115,7 +203,7 @@
 
         <details class="step-sheet">
           <summary>Список шагов для переноса</summary>
-          <textarea id="step-sheet" readonly rows="14" aria-label="Барабанные шаги обоих тактов" spellcheck="false"></textarea>
+          <textarea id="step-sheet" readonly rows="14" aria-label="Барабанные шаги паттерна" spellcheck="false"></textarea>
           <div class="copy-controls">
             <button type="button" id="copy">Копировать шаги</button>
             <span id="copy-result" role="status"></span>
@@ -128,7 +216,7 @@
       <h2 id="sampler-title">Как ввести паттерн на SP-404MKII</h2>
       <ol>
         <li>Разложи отдельные сэмплы по пэдам банка. Например, бочку на 1, снейр или клэп на 2, закрытый и открытый хэты на 3 и 4, перкуссию на 5.</li>
-        <li>Нажми <kbd>PATTERN SELECT</kbd>, затем <kbd>REC</kbd> и выбери свободный пэд паттерна. Нажми <kbd>REMAIN</kbd> для перехода в TR-REC. Ручками <kbd>CTRL 1</kbd>, <kbd>CTRL 2</kbd> и <kbd>CTRL 3</kbd> задай BPM, <strong>LENGTH 2</strong> и SHUFFLE. Размер <strong>4/4</strong> задаётся через <kbd>SHIFT</kbd> + <kbd>CTRL 2</kbd>.</li>
+        <li>Нажми <kbd>PATTERN SELECT</kbd>, затем <kbd>REC</kbd> и выбери свободный пэд паттерна. Нажми <kbd>REMAIN</kbd> для перехода в TR-REC. Ручками <kbd>CTRL 1</kbd>, <kbd>CTRL 2</kbd> и <kbd>CTRL 3</kbd> задай BPM, <strong>LENGTH по числу тактов</strong> и SHUFFLE. Размер <strong>4/4</strong> задаётся через <kbd>SHIFT</kbd> + <kbd>CTRL 2</kbd>.</li>
         <li>Ещё раз нажми <kbd>REC</kbd>. Удерживая <kbd>SUB PAD</kbd>, выбери пэд с нужным сэмплом. Отпусти <kbd>SUB PAD</kbd> и нажми пэды с номерами шагов этой строки. Например, 5 и 13 означают вторую и четвёртую доли. Для тихого удара уменьши <strong>VELOCITY</strong> ручкой <kbd>CTRL 3</kbd> перед вводом шага и верни уровень для следующего обычного удара.</li>
         <li>Ручкой <kbd>VALUE</kbd> перейди ко второму такту. Заполни его по сетке, затем нажми <kbd>EXIT</kbd>, чтобы закончить запись. Паттерн сохранится на выбранном пэде.</li>
       </ol>

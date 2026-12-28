@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум пианиста · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <link rel="stylesheet" href="pianist.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="scales.js"></script>
+  <script defer src="midi.js"></script>
+  <script defer src="study-scores.js"></script>
+  <script defer src="pianist-lessons.js"></script>
+  <script defer src="pianist.js"></script>
+</head>
+<body class="chapter academy" id="top">
+  <a class="skip" href="#content">К занятиям</a>
+  <header class="masthead"><div class="shell top">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+    <nav aria-label="Школа"><a href="school.html">Первые шаги</a><a href="hands.html#drills">Аппликатура</a><a href="master.html">Мастерство</a><a href="training.html">Тренажёры</a><a href="repertoire.html">Репертуар</a><a href="beats.html">Биты</a></nav>
+  </div></header>
+  <main class="shell" id="content">
+    <header class="intro"><h1>Практикум пианиста</h1>
+      <p>Послушай образец, сыграй каждую руку отдельно и соедини партии. Для проверки выбери «Моя попытка».</p>
+    </header>
+    <noscript>Для нот и звука включи JavaScript.</noscript>
+    <div class="practice-layout">
+      <nav id="topics" aria-label="Направления практикума">
+        <a id="touch-lab" href="#touch-lab"><span>01</span>Школа техники</a>
+        <a id="atlas" href="#atlas"><span>02</span>Гаммы и арпеджио</a>
+        <a id="coordination" href="#coordination"><span>03</span>Независимость рук</a>
+        <a id="interpretation" href="#interpretation"><span>04</span>Выразительная игра</a>
+        <a id="improvise" href="#improvise"><span>05</span>Свободная импровизация</a>
+        <a id="transcribe" href="#transcribe"><span>06</span>Подбор по записи</a>
+        <a id="devices" href="#devices"><span>07</span>Фортепианные приёмы</a>
+        <a id="classics" href="#classics"><span>08</span>Классика по тактам</a>
+        <a id="modern" href="#modern"><span>09</span>Современное фортепиано</a>
+        <a id="thinking" href="#thinking"><span>10</span>Музыкальное мышление</a>
+        <a id="sight" href="#sight"><span>11</span>Чтение с листа</a>
+        <a id="tutor" href="#tutor"><span>12</span>Разбор моей игры</a>
+      </nav>
+      <section class="tool" id="desk" aria-labelledby="heading">
+        <p class="kicker" id="chapter"></p>
+        <h2 id="heading"></h2>
+        <div class="controls" id="settings"></div>
+        <p id="instruction"></p>
+        <div id="actions" class="controls"></div>
+        <div id="recording" hidden>
+          <div class="controls">
+            <label>Моя запись<input type="file" id="file" accept="audio/*"></label>
+            <label>Скорость<select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option></select></label>
+            <label>От, с<input type="number" id="a" min="0" max="36000" step=".01"></label>
+            <label>До, с<input type="number" id="b" min="0" max="36000" step=".01"></label>
+            <button class="button" id="loop-file">Повторять отрезок</button>
+          </div>
+          <audio id="clip" controls></audio>
+          <div class="controls"><label>Мои ноты и аккорды<input id="picked" placeholder="Например, C4 E4 G4"></label><button class="button" id="clear-picked">Очистить</button></div>
+          <p class="caption">Нажатия клавиш добавляются в строку. Файл остаётся на устройстве.</p>
+        </div>
+        <p id="sound-error" role="alert" hidden>Не удалось включить звук. Проверь разрешения браузера.</p>
+        <div id="transport" class="controls">
+          <button class="button primary" id="play">Послушать</button>
+          <label>♩ в минуту<input type="number" min="36" max="160" id="bpm" value="68"></label>
+          <label>Партия<select id="side"><option value="both">Обе руки</option><option value="right">Правая</option><option value="left">Левая</option></select></label>
+          <label>Фрагмент<select id="fragment"></select></label>
+          <button class="button" id="attempt">Моя попытка</button>
+        </div>
+        <div id="status" role="status"></div>
+        <div id="sheets-lab"></div>
+        <div class="key-scroll"><div class="keys" id="practice-keys"></div></div>
+        <output id="played-key">Нажми клавишу или подключи инструмент.</output>
+        <div class="controls midi-controls">
+          <button class="button" id="midi-connect">Подключить MIDI</button>
+          <label class="check"><input type="checkbox" id="midi-sound" checked>Звук MIDI на странице</label>
+          <span id="midi-status" role="status">Для оценки динамики и удержания используй MIDI.</span>
+        </div>
+        <div id="result" aria-live="polite"></div>
+        <p class="caption" id="extra"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

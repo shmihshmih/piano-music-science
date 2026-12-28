@@ -56,6 +56,8 @@
 #poly-grid b { align-self:center; padding-right:.3rem; }
 #poly-grid .now { background:var(--deep); color:var(--lime); }
 #tap { touch-action:none; }
+#agenda > div { padding:.7rem 0; border-top:1px solid var(--line); display:grid; grid-template-columns:minmax(9rem,28%) 1fr; gap:.5rem; }
+#agenda a { font-weight:650; }
 .plan-row { display:grid; grid-template-columns:1.3rem 4rem 1fr; gap:.7rem; align-items:center; padding:.9rem 0; border-top:1px solid var(--line); }
 .plan-row input { width:1.25rem; height:1.25rem; }
 .plan-row a { font-weight:650; }
@@ -98,6 +100,7 @@
   .chapter #input { padding:.5rem; }
   .chapter #input p { font-size:.8rem; }
   .chapter .controls label { flex:1 1 auto; }
+  #agenda > div { grid-template-columns:1fr; gap:.2rem; }
 }
 @media print {
   .book-dialog,.book-open,.intro nav,.chapter button { display:none !important; }
