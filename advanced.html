@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script src="theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теория за клавишами · Клавир</title>
+  <link rel="stylesheet" href="klavir.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="academy.css">
+  <link rel="stylesheet" href="advanced.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="book.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="lab.js"></script>
+  <script defer src="advanced-data.js"></script>
+  <script defer src="workshop-data.js"></script>
+  <script defer src="workshop.js"></script>
+  <script defer src="advanced.js"></script>
+</head>
+<body class="chapter" id="top">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead"><div class="shell top">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">♪</span> Клавир</a>
+    <nav aria-label="Учебник"><a href="course.html">Уроки 1–24</a><a href="theory.html">Теория</a><a href="piano.html">Пианино</a><a href="editor.html">Нотный редактор</a></nav>
+  </div></header>
+  <main class="shell" id="content">
+    <header class="intro">
+      <h1>Теория за клавишами</h1>
+      <p>Уроки 25–96 · От гармонии к собственной пьесе · <a href="guitar.html#theory2">Продолжить курс — уроки 97–144</a></p>
+      <nav id="sections" aria-label="Разделы практикума"></nav>
+    </header>
+    <noscript>Включите JavaScript для нот, звука и проверки упражнений.</noscript>
+    <section class="tool" id="advanced-work">
+      <h2 id="heading"></h2>
+      <div id="panel"></div>
+      <div id="example"></div>
+      <div id="transport">
+        <button class="button primary" id="hear">Слушать</button>
+        <button class="button" id="stop">Стоп</button>
+        <label>Темп <input id="tempo" type="range" min="40" max="160" value="84"> <output id="speed">84</output> уд/мин</label>
+      </div>
+      <p id="sound-error" role="alert" hidden>Не удалось включить звук. Проверьте доступ к аудио в браузере.</p>
+      <div id="instrument">
+        <div class="key-scroll"><div class="keys" id="manual" role="group" aria-label="Клавиатура от до большой до до третьей октавы"></div></div>
+        <output id="playing">Играй мышью или выбирай клавишу стрелками и нажимай Enter.</output>
+      </div>
+      <div id="task"></div>
+      <output id="result" role="status"></output>
+    </section>
+  </main>
+  <footer><div class="shell"><a href="index.html">← К учебнику</a><a href="#top">Все разделы ↑</a></div></footer>
+</body>
+</html>

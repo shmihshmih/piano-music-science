@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script src="theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Электрогитара и фортепиано · Клавир</title>
+<link rel="stylesheet" href="klavir.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="guitar.css">
+<script defer src="catalog.js"></script>
+<script defer src="book.js"></script>
+<script defer src="music.js"></script>
+<script defer src="percussion.js"></script>
+<script defer src="guitar-data.js"></script>
+<script defer src="guitar-audio.js"></script>
+<script defer src="guitar.js"></script>
+</head>
+<body class="chapter">
+<a class="skip" href="#content">К занятию</a>
+<header class="masthead"><div class="shell top">
+<a class="brand" href="index.html"><span class="mark">♪</span>Клавир</a>
+<nav><a href="advanced.html">Теория 25–96</a><a href="beats.html">Биты</a><a href="editor.html">Нотный редактор</a><a href="ensemble.html">Ансамбль</a></nav>
+</div></header>
+<main class="shell">
+<div class="intro"><p class="kicker">Интерактивная академия музыки</p>
+<h1>Электрогитара и фортепиано</h1>
+<nav id="tabs" aria-label="Разделы"></nav></div>
+<noscript>Для интерактивных занятий включи JavaScript.</noscript>
+<section id="content">
+<div class="line"><h2 id="heading"></h2><span id="progress2"></span></div>
+<div class="line"><label>Темп, уд/мин <input id="tempo" type="number" min="35" max="200" value="80"></label>
+<button id="halt">■ Стоп</button><a href="#journal">Мои записи</a></div>
+<p id="sound-error" role="alert" hidden>Не удалось включить звук. Проверь настройки браузера.</p>
+<div id="lesson"></div>
+<p id="result" role="status"></p>
+</section>
+<section id="board">
+<div class="line">
+<label>Строй <select id="tune"></select></label>
+<label>Лады <select id="frets"><option>24</option><option>22</option></select></label>
+<label>Подписи <select id="labels"><option>Ноты</option><option>Ступени</option><option>Пальцы в аккорде</option><option>Скрыть</option></select></label>
+<label><input type="checkbox" id="lefty"> Левша</label>
+</div>
+<div class="scroll"><div id="wood"></div></div>
+<div class="line"><strong id="pitch"></strong><small>Зелёный — выбранные звуки · Золотой — тоника · Коралловый — играешь сейчас</small></div>
+<div class="scroll"><div class="keys" id="manual"></div></div>
+<div id="score"></div>
+</section>
+<p>Звук синтезируется в браузере. В упражнениях используются экранные инструменты. <a href="index.html">Все разделы учебника</a></p>
+</main></body></html>

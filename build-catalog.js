@@ -26,6 +26,35 @@ function add(url,name,section,extra='') {
   if (!entries.some(r=>r[0]===url)) entries.push([url,name,section,extra]);
 }
 add('course.html','Уроки теории музыки','Клавир');
+const duo = require('./guitar-data.js');
+for (const [id,title] of Object.entries(duo.chapters)) {
+  const items = ({styles:duo.styles,labs:duo.experiments,technique:duo.strokes})[id] || [];
+  add('guitar.html#'+id,title,'Электрогитара и фортепиано',items.map(row=>row[0]).join(' '));
+}
+duo.guitarLessons.forEach(([title],i)=>add('guitar.html#school-'+(1+i),(1+i)+'. '+title,'Школа электрогитары'));
+duo.keysLessons.forEach(([title],i)=>add('guitar.html#theory2-'+(97+i),(97+i)+'. '+title,'Курс'));
+const {workshopLessons,workshopUnits,workshopSections,authorStudies}=require('./workshop-data.js');
+for(const [id,title] of Object.entries(workshopSections))
+  add('advanced.html#'+id,title,'Теория за клавишами');
+workshopLessons.forEach(([title,description],i)=>
+  add('advanced.html#lesson-'+(49+i),(49+i)+'. '+title,'Курс',workshopUnits[Math.floor(i/6)][0]+' '+description));
+authorStudies.forEach(([name,topic,piece],i)=>
+  add('advanced.html#author-'+i,name+' · '+topic,workshopSections.authors,piece));
+const {advancedSections,advancedLessons,textures,musicTerms} = require('./advanced-data.js');
+const advancedKeywords = {
+  glossary:Object.values(musicTerms).flat().map(([term])=>term).join(' '),
+  harmony:'квинтовый круг аккорды обращения гармонизация параллельные квинты октавы',
+  hearing:'слух память диктант ритм модуляция ступени септаккорды',
+  physics:'осциллограмма спектр биения строй частота пифагорова комма',
+  layers:'анализ мелодия фактура редукция партитуры',
+  compose:'миниатюра сочинение мотива композиция вариации',
+  drills:'транспонирование чтение наперёд независимость рук экзамен детектив'
+};
+for (const [id,title] of Object.entries(advancedSections))
+  add('advanced.html#'+id,title,'Теория за клавишами',advancedKeywords[id]);
+advancedLessons.forEach(([title,description],i)=>
+  add('advanced.html#lesson-'+(25+i),(25+i)+'. '+title,'Курс',description));
+textures.forEach(([title],i)=>add('advanced.html#texture-'+i,title,'Атлас фактур'));
 for (const [page,title,tags] of home) add(page+'.html',title,'Клавир',tags);
 add('beats.html#beat-course','Школа битмейкинга','Пианино и биты','808 WAV свинг MIDI аккорды');
 add('beats.html#keys-beat','Студия пианино и битов','Пианино и биты','808 WAV свинг MIDI аккорды');
