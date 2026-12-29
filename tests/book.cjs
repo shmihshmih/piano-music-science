@@ -20,6 +20,22 @@ test('Клавир · локальный учебник', async t => {
   const select = (id, value) => page.selectOption('#' + id, String(value));
   page.setDefaultTimeout(5000);
 
+  await t.test('Тема следует системной настройке и запоминает выбор между страницами', async () => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await open('index.html');
+    const palette = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    assert.equal(await palette(), 'dark');
+    await page.getByRole('button', { name: 'Включить светлую тему' }).click();
+    assert.equal(await palette(), 'light');
+    await open('beats.html');
+    assert.equal(await palette(), 'light');
+    await page.getByRole('button', { name: 'Включить тёмную тему' }).click();
+    await page.emulateMedia({ colorScheme: 'light' });
+    await open('course.html');
+    assert.equal(await palette(), 'dark');
+    await page.evaluate(() => localStorage.removeItem('klavir-theme'));
+  });
+
   await t.test('Оглавление, якоря, поиск и ширина страниц', async () => {
     await open('index.html');
     const topics = await page.locator('.top nav a').evaluateAll(links => links.map(a => a.getAttribute('href')));

@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <script src="theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Полные ноты · Клавир</title>
   <style>
@@ -11,7 +12,7 @@
     [hidden] { display:none !important; }
     a { color:var(--green); text-underline-offset:.22em; }
     :focus-visible { outline:3px solid #718c24; outline-offset:3px; }
-    button, select { min-height:2.65rem; padding:.4rem .7rem; border:1px solid #9db3a3; border-radius:7px; background:white; color:inherit; font:inherit; cursor:pointer; }
+    button, select { min-height:2.65rem; padding:.4rem .7rem; border:1px solid #9db3a3; border-radius:7px; background:var(--white,white); color:inherit; font:inherit; cursor:pointer; }
     .shell { width:min(1120px,calc(100% - 32px)); margin-inline:auto; }
     .masthead { border-bottom:1px solid var(--line); }
     .masthead .shell { display:flex; flex-wrap:wrap; gap:.45rem 1.2rem; align-items:center; justify-content:space-between; min-height:3.75rem; padding-block:.5rem; }

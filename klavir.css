@@ -388,3 +388,26 @@ footer .shell { display:flex; gap:1rem; justify-content:space-between; flex-wrap
   .instrument-diagram figcaption, .comparison-piano { display:none; }
   a { color:black; }
 }
+
+@media screen {
+  [data-theme=dark] .tools,
+  [data-theme=dark] .song-line.current,
+  [data-theme=dark] .notation-group tr:target { background:var(--soft); }
+  [data-theme=dark] .button.primary:not(:hover) { color:var(--deep); }
+  [data-theme=dark] .full-piano,
+  [data-theme=dark] .full-piano summary,
+  [data-theme=dark] .comparison-piano,
+  [data-theme=dark] .harmonica-face thead th:not(:first-child),
+  [data-theme=dark] .trail a[aria-current],
+  [data-theme=dark] .trail a[aria-current]:not(.done) span:first-child,
+  [data-theme=dark] .formula,
+  [data-theme=dark] .notation-glyph,
+  [data-theme=dark] #topics a { color:var(--ink); }
+  [data-theme=dark] .harmonica-note { background:#fcfdf9; }
+  [data-theme=dark] .song-chart .playing { color:var(--deep); }
+  [data-theme=dark] .tool .feedback.incorrect { color:#ffa699; }
+
+  /* Notation is painted with dark ink on transparent canvases. */
+  [data-theme=dark] .score { background:var(--white); }
+  [data-theme=dark] canvas { background:#f4f7f1; }
+}

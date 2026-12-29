@@ -186,3 +186,27 @@ h1 { margin-block: .35rem .55rem; font-size: clamp(2.05rem, 5.4vw, 4.15rem); lin
 #keyboard button:disabled {opacity:1;}
 .note-grid .playing {outline:2px solid #f1b08a;outline-offset:-2px;}
 #keys-position {color:var(--accent);font-variant-numeric:tabular-nums;}
+
+@media screen {
+  :root[data-theme=light] {
+    color-scheme: light;
+    --background: #f5f6f1;
+    --surface: #fcfdf9;
+    --field: #e7eee3;
+    --ink: #182820;
+    --muted: #4f6257;
+    --line: #cbd9ce;
+    --accent: #285b47;
+  }
+  [data-theme=light] .tool-tabs a[aria-current="page"],
+  [data-theme=light] .genre-button[aria-pressed="true"],
+  [data-theme=light] .bar-buttons button[aria-pressed="true"],
+  [data-theme=light] .grid .beats th:not(:first-child) { background: #ddeeac; }
+  [data-theme=light] .transport .play,
+  [data-theme=light] .lab button[aria-pressed=true],
+  [data-theme=light] .lab #check-beat,
+  [data-theme=light] #keyboard button[aria-pressed=true] { color: white; }
+  [data-theme=light] .transport .play:hover { background: #183e31; }
+  [data-theme=light] .lab #record[aria-pressed=true] { color: #151617; }
+  [data-theme=light] .notice { color: #75491a; }
+}
