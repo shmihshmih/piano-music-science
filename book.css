@@ -11,8 +11,23 @@
 .book-list a { display:block; padding:.55rem; border-bottom:1px solid #dbe3d8; text-decoration:none; color:#285b47; }
 .book-list a:hover,.book-list a:focus-visible { background:#e7eee3; outline-offset:-3px; }
 .book-list small { color:#526759; margin-left:.6rem; }
-.book-topics { display:flex; flex-wrap:wrap; gap:.3rem .85rem; font-size:.88rem; font-weight:600; }
-@media(max-height:500px) { .book-topics { display:none; } }
+.book-topics { display:flex; flex-wrap:wrap; gap:.35rem; }
+.book-topics button,.masthead .directions a {
+  padding:.48rem .7rem; border:0; border-radius:7px; color:inherit; background:transparent;
+  font:650 .92rem/1.35 system-ui; text-decoration:none; cursor:pointer;
+}
+.book-topics button { background:var(--soft,#edf3ec); }
+.masthead .directions a:hover,.book-topics button:hover { text-decoration:underline; }
+.masthead .directions a[aria-current],.book-topics button[aria-pressed=true] { background:#285b47; color:white; }
+.book-list h2,.directory h2 { font:600 1.65rem/1.2 Georgia,serif; margin:.4rem 0; }
+.book-list h2 { position:sticky; top:0; padding:.45rem; background:var(--white,#fcfdf9); font-size:1.28rem; }
+.directory { scroll-margin-top:1.2rem; }
+.directory:target h2 { color:var(--green); }
+.masthead .shell nav.directions { display:flex; flex:1 1 auto; justify-content:center; gap:.2rem; }
+@media(max-width:900px) {
+  .masthead .shell nav.directions { flex-basis:100%; order:3; justify-content:space-between; }
+  .masthead .directions a,.book-topics button { font-size:.82rem; padding:.5rem .35rem; }
+}
 .masthead .top,.masthead .masthead-inner { flex-wrap:wrap; padding-block:.7rem; gap:.7rem 1rem; }
 .masthead .top nav { flex:1 1 32rem; justify-content:center; gap:.5rem 1.2rem; }
 .top nav a[aria-current] { color:#285b47; text-decoration:underline; text-decoration-thickness:2px; }
@@ -85,9 +100,10 @@
 @media(max-width:580px) {
   .masthead .top nav { gap:.45rem .8rem; }
   .masthead.has-catalog .top { gap:.35rem; }
+  .masthead .shell .theme-toggle { min-width:36px; width:36px; padding:0; font-size:0; gap:0; }
+  .masthead.has-catalog .top .book-open { margin-left:auto; }
   .masthead.has-catalog .top .brand { font-size:1.35rem; }
   .masthead.has-catalog .top .book-open { font-size:.8rem; padding:.52rem .55rem; }
-  .masthead.has-catalog .top:has(.progress) nav { display:none; }
   .masthead .top .progress { order:4; flex-basis:100%; }
   .chapter .columns { grid-template-columns:minmax(0,1fr); }
   .atlas a { padding:.75rem; line-height:1.4; font-size:.81rem; }

@@ -696,3 +696,30 @@ function clickPulses(time, spacing, pulses, beatsPerBar, out) {
   }
 }
 
+
+// Estimate a single steady fundamental using normalized autocorrelation.
+// Choose the first strong local peak to avoid reporting a subharmonic.
+function pitchHz(buffer,rate,minHz=75,maxHz=1050) {
+  const size=buffer.length>>1;
+  let energy=0;
+  for(let i=0;i<size;i++) energy+=buffer[i]*buffer[i];
+  if(energy/size<.00006) return;
+  const max=Math.min(size-1,Math.floor(rate/minHz));
+  const curve=new Float32Array(max+1);
+  let best=0;
+  const first=Math.floor(rate/maxHz);
+  for(let k=first-1;k<=max;k++) {
+    let cross=0,other=0;
+    for(let i=0;i<size;i++) {
+      cross+=buffer[i]*buffer[i+k];
+      other+=buffer[i+k]**2;
+    }
+    curve[k]=cross/Math.sqrt(energy*other || 1);
+    if(k>=first) best=Math.max(best,curve[k]);
+  }
+  if(best<.77) return;
+  for(let k=first;k<max;k++) {
+    const a=curve[k-1],b=curve[k],c=curve[k+1];
+    if(b>=best*.94 && b>a && b>=c) return rate/(k+.5*(a-c)/(a-2*b+c));
+  }
+}

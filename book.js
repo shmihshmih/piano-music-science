@@ -43,9 +43,6 @@ function saveLessonProgress(changes, status) {
     followBookmark();
     window.addEventListener('hashchange', followBookmark);
   }
-  document.querySelectorAll('.top nav a').forEach(link => {
-    if (link.getAttribute('href') === page) link.setAttribute('aria-current', 'page');
-  });
   for (const article of document.querySelectorAll('#repertoire article.tool[id], #arrangements article.tool[id], article[id^="song-"]')) {
     const link = document.createElement('a');
     link.className = 'button study-link';
@@ -60,11 +57,41 @@ function saveLessonProgress(changes, status) {
     link.textContent='Разучить с проверкой';
     figure.after(link);
   }
+  const header = document.querySelector('.masthead > div');
+  const groups = new Map();
+  for (const group of bookDirectory) {
+    for (const [url] of group[2]) groups.set(url,group);
+  }
+  groups.set('scores.html',groups.get('repertoire.html'));
+  const groupOf = url => groups.get(url) || groups.get(url.replace(/-\d+$/,'')) ||
+    groups.get(url.split('#')[0]) || groups.get('course.html');
+  const directions = header.querySelector('.directions') || document.createElement('nav');
+  if (!directions.parentNode) {
+    directions.className = 'directions';
+    directions.setAttribute('aria-label','Направления');
+    for (const [id,title] of bookDirectory) {
+      const link = document.createElement('a');
+      link.href = 'index.html#'+id;
+      link.textContent = title.split(' ')[0];
+      directions.append(link);
+    }
+    header.firstElementChild.after(directions);
+    if (header.classList.contains('top')) header.querySelector('nav:not(.directions)')?.remove();
+  }
+  function markGroup() {
+    const current = page === 'index.html' ? location.hash.slice(1) : groupOf(page+location.hash)?.[0];
+    for (const link of directions.children) {
+      if (link.hash === '#'+current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  markGroup();
+  window.addEventListener('hashchange',markGroup);
   const button = document.createElement('button');
   button.className = 'book-open';
   button.textContent = 'Оглавление и поиск';
   button.setAttribute('aria-haspopup', 'dialog');
-  document.querySelector('.masthead > div').append(button);
+  header.append(button);
   const dialog = document.createElement('dialog');
   dialog.className = 'book-dialog';
   dialog.setAttribute('aria-label', button.textContent);
@@ -75,42 +102,66 @@ function saveLessonProgress(changes, status) {
   document.querySelector('.masthead').classList.add('has-catalog');
   const input = dialog.querySelector('input');
   const results = dialog.querySelector('.book-list');
-  const contents = document.createElement('nav');
-  contents.className = 'book-topics';
-  contents.setAttribute('aria-label','Разделы основного курса');
-  for (const [url,name] of bookTopics) {
+  const filters = document.createElement('div');
+  filters.className = 'book-topics';
+  filters.setAttribute('role','group');
+  filters.setAttribute('aria-label','Направления');
+  input.after(filters);
+  let selected = '';
+  for (const [id,title] of [['','Все'],...bookDirectory]) {
+    const filter = document.createElement('button');
+    filter.textContent = title.split(' ')[0];
+    filter.dataset.group = id;
+    filter.onclick = () => { selected = id; search(); };
+    filters.append(filter);
+  }
+  const normalize = s => s.toLowerCase().replaceAll('ё', 'е').replaceAll('♯','#').replaceAll('♭','b');
+  const indexed = bookCatalog.map(([url,name,section,extra]) => {
+    const [id,title] = groupOf(url) || ['',''];
+    return {url,name,section,id,text:normalize([title,name,section,extra].join(' '))};
+  });
+  function addLink(url,name,section) {
     const link = document.createElement('a');
     link.href = url;
     link.textContent = name;
-    link.addEventListener('click',()=>dialog.close());
-    contents.append(link);
-  }
-  input.after(contents);
-  const normalize = s => s.toLowerCase().replaceAll('ё', 'е').replaceAll('♯','#').replaceAll('♭','b');
-  function search() {
-    const words = normalize(input.value.trim()).split(/\s+/);
-    contents.hidden = !!input.value.trim();
-    const matches = bookCatalog.filter(([url, name, section, extra]) =>
-      words.every(word => normalize([name, section, extra].join(' ')).includes(word)));
-    results.replaceChildren();
-    for (const [url, name, section] of matches) {
-      const link = document.createElement('a');
-      link.href = url;
-      link.textContent = name;
+    if (section) {
       const label = document.createElement('small');
       label.textContent = section;
       link.append(label);
-      link.addEventListener('click', () => dialog.close());
-      results.append(link);
     }
-    dialog.querySelector('small').textContent = matches.length ? 'Разделов и примеров · ' + matches.length : 'Совпадений нет. Попробуй часть слова.';
+    link.addEventListener('click', () => dialog.close());
+    results.append(link);
+  }
+  function search() {
+    for (const filter of filters.children)
+      filter.setAttribute('aria-pressed',String(filter.dataset.group === selected));
+    results.replaceChildren();
+    const query = normalize(input.value.trim());
+    if (!query) {
+      for (const [id,title,links] of bookDirectory) {
+        if (selected && id !== selected) continue;
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        results.append(heading);
+        for (const [url,name] of links) addLink(url,name);
+      }
+    } else {
+      const words = query.split(/\s+/);
+      for (const item of indexed) {
+        if (selected && selected !== item.id) continue;
+        if (words.every(word => item.text.includes(word))) addLink(item.url,item.name,item.section);
+      }
+    }
+    const count = results.querySelectorAll('a').length;
+    dialog.querySelector('small').textContent = count ? (query ? 'Найдено · ' : 'Разделов · ') + count : 'Совпадений нет. Попробуй часть слова.';
     results.scrollTop = 0;
   }
   input.addEventListener('input', search);
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') results.firstElementChild?.click();
+    if (e.key === 'Enter') results.querySelector('a')?.click();
   });
   button.addEventListener('click', () => {
+    selected = '';
     input.value = '';
     search();
     dialog.showModal();

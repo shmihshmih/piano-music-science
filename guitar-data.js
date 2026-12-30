@@ -1,8 +1,12 @@
 'use strict';
 const chapters = {
+  tuner:'Тюнер', tools:'Метроном, переходы и лупер', classical:'Классическая гитара',
+  library:'Нотная библиотека', studies:'Разбор этюдов', jazz:'Джазовая гитара', band:'Играть с группой',
   neck:'Гриф и клавиши', school:'Школа электрогитары', chords:'Аккорды', scales:'Гаммы и соло',
+  acoustic:'Песни под гитару', picking:'Переборы и бой', sor:'Этюды Сора',
+  exercises:'Упражнения', notes:'Ноты и табулатуры', songs:'Мелодии и переложения',
   technique:'Техника', riffs:'Ритм и риффы', styles:'13 жанров', effects:'Педалборд',
-  labs:'Физика звука', theory2:'Уроки 97–144', games:'Тренажёры', journal:'Дневник'
+  labs:'Физика звука', theory2:'Фортепиано · продвинутая теория', games:'Тренажёры', journal:'Дневник'
 };
 const rows = s=>s.trim().split('\n').map(line=>line.split('|'));
 const strokes=rows(`

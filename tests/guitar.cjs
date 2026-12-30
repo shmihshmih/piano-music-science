@@ -15,6 +15,16 @@ test('Школа двух инструментов',async t=>{
   p.setDefaultTimeout(3500);
   const url=pathToFileURL(path.resolve(__dirname,'../guitar.html')).href;
   await p.goto(url);
+  assert.equal(await p.isVisible('#theory2'),false);
+  await p.goto(url+'#theory2-120');
+  await p.waitForSelector('#course-parts:visible');
+  assert.equal(await p.locator('#course-parts a').count(),3);
+  assert.equal(await p.locator('#choose').evaluate(el=>el.selectedIndex),23);
+  assert.equal(await p.isVisible('#wood'),false);
+  assert.equal(await p.innerText('.directions [aria-current]'),'Теория');
+  await p.goto(url+'#school');
+  await p.waitForSelector('#wood:visible');
+  assert.equal(await p.isVisible('#theory2'),false);
   const go=async key=>{
     await p.evaluate(k=>location.hash=k,key);
     await p.waitForFunction(k=>document.querySelector('#tabs [aria-current]')?.id===k,key);
@@ -25,6 +35,67 @@ test('Школа двух инструментов',async t=>{
     assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),key);
     assert.deepEqual(errors,[]);
   }
+  for(const [key,count] of [['acoustic',20],['picking',64]]){
+    await go(key);
+    assert.equal(await p.locator('#piece option').count(),count);
+    for(let i=0;i<count;i++){
+      await p.selectOption('#piece',String(i));
+      await p.waitForFunction(i=>location.hash.endsWith('-'+(i+1)),i);
+      assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth &&
+        document.querySelectorAll('.picking-bar').length>=2 &&
+        !/NaN|undefined/.test(document.querySelector('#lesson').innerText)));
+    }
+    if(key==='acoustic'){
+      await p.uncheck('#guideVoice');
+      await p.selectOption('#pattern','1');
+    }else await p.selectOption('#holdChord','1');
+    await p.selectOption('#startBar','2');
+    await p.selectOption('#times','1');
+    await p.click('#playAcoustic');
+    await p.waitForSelector('.picking-bar:nth-child(2) .now');
+    assert.equal(await p.isVisible('#sound-error'),false);
+    await p.click('#halt');
+    assert.equal(await p.locator('.pluck-step.now').count(),0);
+  }
+  for(const [key,count] of [['classical',24],['studies',8],['sor',3],['exercises',14],['notes',4],['songs',22]]){
+    await go(key);
+    assert.equal(await p.locator('#piece option').count(),count);
+    for(let i=0;i<count;i++){
+      await p.selectOption('#piece',String(i));
+      await p.waitForFunction(i=>location.hash.endsWith('-'+(i+1)) && document.querySelector('#piece').value===String(i),i);
+      assert.ok(await p.evaluate(()=>Array.from(document.querySelectorAll('.practice-bar')).every(bar=>
+        bar.querySelector('.attack') && !bar.innerHTML.match(/NaN|undefined/))));
+      assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),key);
+    }
+  }
+  await p.selectOption('#piece','19');
+  await p.waitForSelector('#hearC7');
+  await p.click('#playPiece');
+  await p.waitForSelector('.attack.now[aria-label^="Пауза"]');
+  assert.equal(await p.locator('#wood .playing').count(),0);
+  await p.waitForSelector('#wood .playing');
+  await p.click('#halt');
+  await p.selectOption('#bar','2');
+  await p.click('#playPiece');
+  await p.waitForSelector('.selected .attack.now');
+  assert.equal(await p.locator('.selected .attack').count(),1);
+  assert.equal(await p.isVisible('#sound-error'),false);
+  await p.click('#halt');
+  await p.selectOption('#piece','2');
+  await p.waitForSelector('#hearG');
+  await p.uncheck('#showTab');
+  assert.equal(await p.locator('.tab-lines:visible').count(),0);
+  await p.selectOption('#bar','2');
+  await p.click('#playPiece');
+  await p.waitForSelector('.selected .now');
+  assert.equal(await p.locator('#wood .playing').count(),1);
+  await p.click('#halt');
+  await p.click('#hearG');
+  assert.equal(await p.locator('#wood .lit').count(),6);
+  assert.equal(await p.isVisible('#sound-error'),false);
+  await p.selectOption('#tune','1');
+  await p.click('#standard');
+  assert.equal(await p.locator('.practice-bar').count(),8);
   await go('neck');
   await p.click('#manual [data-midi="60"]');
   assert.equal(await p.locator('#wood .lit').count(),5);

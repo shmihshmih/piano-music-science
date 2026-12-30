@@ -17,7 +17,11 @@ const select=(id,label,list,n)=>'<label>'+label+' <select id="'+id+'">'+options(
 const btn=(id,label,primary=false)=>'<button id="'+id+'" '+(primary?'class="play"':'')+'>'+label+'</button>';
 const slider=(id,title,min,max,n,step=1)=>'<label>'+title+' <input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+n+'"><output>'+n+'</output></label>';
 const controlRow=s=>'<div class="line">'+s+'</div>';
-const tell=text=>$('result').textContent=text;
+function tell(text){
+  $('result').textContent=text;
+  const status=$('practiceStatus');
+  if(status&&$('micCheck')?.getAttribute('aria-pressed')==='true')status.textContent=text;
+}
 const tempo=()=>60/Math.min(200,Math.max(35,val('tempo')));
 const tuning=()=>Object.values(tunings)[idx('tune')];
 const fretCount=()=>val('frets');
@@ -30,15 +34,25 @@ function save(){
   progress();
 }
 function progress(){
-  $('progress2').textContent=['school','theory2'].map((k,i)=>Object.keys(saved.done).filter(x=>x.startsWith(k+'-')).length+' / '+[60,48][i]+[' гитара',' клавиши'][i]).join(' · ');
+  const scope={theory2:keysLessons,school:guitarLessons,classical:classicalLessons,jazz:jazzGuitar}[tab];
+  $('progress2').hidden=!scope;
+  if(!scope)return;
+  const count=Object.keys(saved.done).filter(x=>x.startsWith(tab+'-')).length;
+  $('progress2').textContent='Пройдено '+count+' из '+scope.length+(tab==='theory2'?' в этой части':'');
 }
 function later(fn,seconds){jobs.push(setTimeout(fn,seconds*1000))}
+let releaseGuitar,guitarPage=new AbortController();
 function stop(){
+  const release=releaseGuitar;
+  releaseGuitar=null;
+  release?.();
   clearTimeout(press.timer);
   jobs.forEach(clearTimeout);jobs=[];stopExample();highlight([]);
   document.querySelectorAll('#lesson .now').forEach(el=>el.classList.remove('now'));
 }
 $('halt').onclick=stop;
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 const piano=makeKeyboard($('manual'),36,107,42,m=>press(m,'keys'));
 function buildNeck(){
   const wood=$('wood'),count=fretCount()+1;
@@ -125,13 +139,16 @@ function notation(groups,positions=null){
   const ys=groups.flat().map(y),top=Math.min(0,...ys)-10;
   $('score').innerHTML='<div class="scroll"><svg width="'+w+'" height="'+(Math.max(105,...ys)+14-top)+'" viewBox="0 '+top+' '+w+' '+(Math.max(105,...ys)+14-top)+'" fill="currentColor" role="img" aria-label="Звуковысотная схема">'+svg+'</svg>'+(showTab?'<pre>'+lines.join('\n')+'</pre>':'')+'</div><small>'+(showTab?'Гитарная запись на октаву выше звучания. ':'')+'Высоты без ритма · '+groups.map(g=>g.map(m=>nameOf(Math.floor(m))+(m%1?' +'+Math.round(m%1*100)+' ц':'')).join('+')).join(' → ')+'</small>';
 }
-function sequence(groups,step=tempo()/2,guitar=false,tech=-1,positions=null){
+function sequence(groups,step=tempo()/2,guitar=false,tech=-1,positions=null,offset=0,durations=null,period=groups.length,showStep){
   stop();
+  const starts=[0];
+  groups.forEach((_,i)=>starts.push(starts[i]+step*(durations?.[i]??1)));
   withSound((t,out)=>groups.forEach((g,i)=>{
-    const time=t+i*step;
+    const time=t+starts[i];
     const pair=[5,6].includes(tech);
     g.forEach(m=>{
-      if(!guitar)tone(m,time,step*.94,out,.13/Math.sqrt(g.length));
+      if(durations)pluck(m,time,step*durations[i],out);
+      else if(!guitar)tone(m,time,step*.94,out,.13/Math.sqrt(g.length));
       else if(tech===13)pluck(m,time,step*2,out);
       else if([3,4,8].includes(tech))pluck(m,time,step*1.6,out,m,false,i%2?.08:.14);
       else if(pair&&i%2===0&&groups[i+1])pluck(m,time,step*2,out,groups[i+1][0]);
@@ -139,7 +156,7 @@ function sequence(groups,step=tempo()/2,guitar=false,tech=-1,positions=null){
     });
     later(()=>{
       highlight(g);
-      if(positions){
+      if(positions?.[i]){
         const [s,f]=positions[i];
         const target=$('wood').querySelector('[data-s="'+s+'"][data-f="'+f+'"]');
         if(target){
@@ -148,10 +165,12 @@ function sequence(groups,step=tempo()/2,guitar=false,tech=-1,positions=null){
           if(r.left<box.left||r.right>box.right)centerOn(target);
         }
       }
-      document.querySelectorAll('.attack').forEach((el,j)=>el.classList.toggle('now',i===j));
-    },i*step);
+      const cursor=offset+i%period;
+      showStep?.(cursor);
+      document.querySelectorAll('.attack').forEach((el,j)=>el.classList.toggle('now',cursor===j));
+    },starts[i]);
   }));
-  later(()=>{highlight([]);document.querySelectorAll('.attack').forEach(el=>el.classList.remove('now'))},groups.length*step+.04);
+  later(()=>{highlight([]);document.querySelectorAll('.attack').forEach(el=>el.classList.remove('now'))},starts.at(-1)+.04);
 }
 function mapNote(m){
   root=m%12;
@@ -509,19 +528,44 @@ function journal(){
   }
 }
 function render(){
+  guitarPage.abort();
+  guitarPage=new AbortController();
   stop();answer=null;panel.oninput=null;root=0;setNotes([]);tell('');$('score').innerHTML='';$('pitch').textContent='';
   const [page,n]=route().split('-');
   tab=Object.hasOwn(chapters,page)?page:'neck';
+  const keys=tab==='theory2';
+  $('instrument-title').textContent=keys?'Теория за клавишами · уроки 97–144':'Школа гитары';
+  document.title=$('instrument-title').textContent+' · Клавир';
+  $('course-parts').hidden=!keys;
+  $('board').classList.toggle('piano-only',keys);
+  progress();
   $('heading').textContent=chapters[tab];
-  $('board').hidden=['effects','journal','labs'].includes(tab);
-  for(const a of $('tabs').children){
+  $('board').hidden=['effects','journal','labs','tools','library'].includes(tab);
+  for(const a of $('tabs').querySelectorAll('a')){
+    a.hidden=(a.id==='theory2')!==keys;
     if(a.hash==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
+  for(const group of $('tabs').children){
+    group.hidden=!group.querySelector('a:not([hidden])');
+    group.open=!!group.querySelector('[aria-current]')||(!keys&&innerWidth>850);
+  }
   if(['school','technique','theory2'].includes(tab))lessonPage(Number(n)-(tab==='theory2'?97:1));
-  else ({neck,chords,scales:scalePage,styles:rhythm,riffs:rhythm,effects,labs,games,journal})[tab]();
+  else if(Object.hasOwn(guitarPractice,tab))practicePage(Number(n)-1);
+  else if(tab==='acoustic'||tab==='picking')acousticPage(Number(n)-1);
+  else if(tab==='classical')classicalPage(Number(n)-1);
+  else if(tab==='jazz'||tab==='band')bandPage(Number(n)-1);
+  else ({neck,chords,scales:scalePage,styles:rhythm,riffs:rhythm,effects,labs,games,journal,tuner:tunerPage,tools:toolsPage,library:libraryPage})[tab]();
 }
-$('tabs').innerHTML=Object.entries(chapters).map(([k,v])=>'<a id="'+k+'" href="#'+k+'">'+v+'</a>').join('');
-for(const [prefix,list,start] of [['school',guitarLessons,1],['theory2',keysLessons,97]]){
+const tabSections=[
+  ['Школы','classical school jazz library studies sor'],
+  ['Практика','tuner tools neck exercises notes chords scales technique games journal'],
+  ['Репертуар и звук','acoustic picking songs band riffs styles effects labs'],
+  ['Курс теории','theory2']
+];
+$('tabs').innerHTML=tabSections.map(([title,ids])=>'<details><summary>'+title+'</summary><div>'+
+  ids.split(' ').map(k=>'<a id="'+k+'" href="#'+k+'">'+chapters[k]+'</a>').join('')+'</div></details>').join('');
+const guitarCollections={...guitarPractice,acoustic:guitarSongbook,picking:guitarRightHand,classical:classicalLessons,jazz:jazzGuitar};
+for(const [prefix,list,start] of [['school',guitarLessons,1],['theory2',keysLessons,97],...Object.entries(guitarCollections).map(([id,list])=>[id,list,1])]){
   list.forEach((_,i)=>{
     const marker=document.createElement('span');
     marker.id=prefix+'-'+(start+i);marker.hidden=true;$('content').before(marker);
@@ -537,5 +581,5 @@ for(const id of ['lefty','tune','frets'])$(id).onchange=()=>{
 $('labels').onchange=()=>highlight();
 panel.addEventListener('input',e=>{if(e.target.type==='range')e.target.nextElementSibling.value=e.target.value});
 window.addEventListener('hashchange',()=>{render();$('content').scrollIntoView()});
-buildNeck();progress();render();
+buildNeck();render();
 

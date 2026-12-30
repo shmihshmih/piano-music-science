@@ -21,7 +21,9 @@
     h1 { margin:0; font:500 clamp(2rem,5vw,3.35rem)/1.08 Georgia,serif; }
     .work p { margin:.3rem 0 0; color:var(--muted); }
     .work .composer { margin:0 0 .35rem; color:var(--green); font-weight:650; }
-    .controls, .movements { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+    .controls, .movements, .audio-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+    .audio-actions { margin-top:.4rem; font-size:.9rem; }
+    .audio-actions p { margin:0; flex:1 1 14rem; }
     .controls { margin-top:1rem; }
     .controls select { margin-left:.3rem; }
     .player { position:sticky; top:0; z-index:1; padding:.65rem .85rem; border:1px solid var(--line); border-radius:9px; background:#eef3eb; }
@@ -38,7 +40,7 @@
     @media print {
       body, .sheet { background:white; }
       .shell { width:100%; }
-      .masthead, .work, .player, .credits { display:none; }
+      .masthead, .work, .player, #excerpt, .credits { display:none; }
       .sheet { margin:0; padding:0; border:0; overflow:visible; }
       .pages { display:block; width:100%; }
       .pages img { max-height:255mm; object-fit:contain; break-inside:avoid; break-after:page; }
@@ -48,7 +50,7 @@
   <link rel="stylesheet" href="book.css">
   <script defer src="catalog.js"></script>
   <script defer src="book.js"></script>
-  <script defer src="scores.js"></script>
+  <script defer src="scores.js?v=2"></script>
 </head>
 <body>
   <header class="masthead">
@@ -78,10 +80,15 @@
         </div>
       </header>
       <section class="player" id="player" aria-label="Прослушивание целиком">
-        <audio id="audio" controls preload="metadata" aria-label="Прослушать произведение целиком"></audio>
+        <audio id="audio" controls preload="metadata" aria-label="Прослушать произведение"></audio>
         <div class="movements" id="movements" hidden></div>
-        <p id="audio-error" class="error" role="status" hidden>Аудио недоступно. Проверь, что папка assets сохранена рядом с пособием.</p>
+        <div class="audio-actions">
+          <p id="audio-error" role="status" hidden></p>
+          <button type="button" id="audio-retry" hidden>Повторить загрузку</button>
+          <a id="open-audio" target="_blank" rel="noopener">Открыть MP3 отдельно</a>
+        </div>
       </section>
+      <p id="excerpt" hidden>Полной записи пока нет. <a id="excerpt-link">Послушать учебный фрагмент в разборе</a></p>
       <p id="score-error" class="error" role="status" hidden>Не удалось загрузить страницу. Полная партитура доступна по ссылке на источник.</p>
       <section class="sheet" id="sheet" tabindex="0" aria-label="Полная партитура">
         <div class="pages" id="pages"></div>

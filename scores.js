@@ -208,7 +208,103 @@ const works = {
 };
 
 const byId = (id) => document.getElementById(id);
-const slug = new URLSearchParams(location.search).get('piece');
+const slug = new URLSearchParams(location.search).get('piece')?.trim().replace(/\?+$/, '');
+
+function scorePlayer(audio, path) {
+  const url = new URL(path, document.baseURI);
+  const status = byId('audio-error');
+  const retry = byId('audio-retry');
+  const open = byId('open-audio');
+  const local = url.protocol === 'file:';
+  let blobUrl, loading = false, position = 0, resume = false;
+  open.href = url.href;
+
+  function message(text = '', canRetry = false) {
+    status.hidden = !text;
+    status.textContent = text;
+    retry.hidden = !canRetry;
+  }
+
+  function play() {
+    audio.play().catch(error => {
+      // Replacing a failed source or pressing Pause can interrupt play().
+      if (error.name === 'AbortError' || audio.error || loading) return;
+      message('Нажми ▶ на панели проигрывателя, чтобы включить звук.');
+    });
+  }
+
+  // A media request may fail on a partial response. Fetch the same local
+  // asset in one request, without Range, and give the decoder an MP3 MIME type.
+  async function recover() {
+    if (loading) return;
+    loading = true;
+    message('Загружаем запись целиком…');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+      if (!response.ok) {
+        const reason = response.status === 404 ? 'Запись не найдена' : 'Не удалось загрузить запись';
+        message(reason + ' (HTTP ' + response.status + ').', true);
+        return;
+      }
+      const data = await response.blob();
+      if (!data.size || data.type.startsWith('text/')) {
+        message('Вместо аудиозаписи пришёл пустой файл или текст.', true);
+        return;
+      }
+      blobUrl = URL.createObjectURL(data.slice(0, data.size, 'audio/mpeg'));
+      audio.src = blobUrl;
+      audio.load();
+    } catch {
+      message('Не удалось загрузить MP3. Проверь соединение и повтори попытку.', true);
+    } finally {
+      clearTimeout(timer);
+      loading = false;
+    }
+  }
+
+  audio.addEventListener('error', () => {
+    if (!audio.error || loading) return;
+    position = audio.currentTime || position;
+    resume = resume || !audio.paused;
+    if (!local && !blobUrl) {
+      recover();
+      return;
+    }
+    if (audio.error.code === 3 || blobUrl) {
+      message('Браузер не смог воспроизвести запись. Попробуй открыть MP3 отдельно.', true);
+    } else {
+      message('Не удалось открыть локальный файл ' + path + '.', true);
+    }
+  });
+  audio.addEventListener('loadedmetadata', () => {
+    message();
+    if (position) audio.currentTime = position;
+    position = 0;
+    if (resume) play();
+    resume = false;
+  });
+  audio.addEventListener('playing', () => message());
+  retry.addEventListener('click', () => {
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = null;
+    message();
+    audio.src = url.href;
+    audio.load();
+  });
+  audio.src = url.href;
+  return time => {
+    if (loading || audio.error) {
+      position = time;
+      resume = true;
+      if (!loading) retry.click();
+      return;
+    }
+    audio.currentTime = time;
+    play();
+  };
+}
 
 if (!Object.hasOwn(works, slug)) {
   byId('missing').hidden = false;
@@ -233,9 +329,12 @@ if (!Object.hasOwn(works, slug)) {
   byId('source-pdf').href = source.pdf ?? source.url;
   byId('player').hidden = !hasAudio;
   byId('synth-credit').hidden = !hasAudio || Boolean(work.recording);
+  let playAt;
   if (hasAudio) {
-    audio.src = files + 'full.mp3';
-    audio.addEventListener('error', () => { byId('audio-error').hidden = false; });
+    playAt = scorePlayer(audio, files + 'full.mp3');
+  } else {
+    byId('excerpt-link').href = byId('back').href;
+    byId('excerpt').hidden = false;
   }
 
   for (let number = 1; number <= work.pages; number++) {
@@ -267,8 +366,7 @@ if (!Object.hasOwn(works, slug)) {
       button.type = 'button';
       button.textContent = movement.title;
       button.addEventListener('click', () => {
-        audio.currentTime = movement.time;
-        audio.play().catch(() => { byId('audio-error').hidden = false; });
+        playAt(movement.time);
         showPage(movement.page);
       });
       movements.append(button);

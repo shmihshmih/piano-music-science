@@ -38,17 +38,31 @@ test('Клавир · локальный учебник', async t => {
 
   await t.test('Оглавление, якоря, поиск и ширина страниц', async () => {
     await open('index.html');
-    const topics = await page.locator('.top nav a').evaluateAll(links => links.map(a => a.getAttribute('href')));
-    assert.equal(new Set(topics).size,14);
-    assert.ok(topics.every(file => /^[\w-]+\.html$/.test(file) && file!=='index.html'));
-    assert.deepEqual(await page.locator('.book-topics a').evaluateAll(links => links.map(a => a.getAttribute('href'))),topics);
+    const topics = await page.evaluate(()=>bookTopics.map(([file])=>file));
+    const directions = ['Пианино','Биты','Гитара','Теория'];
+    assert.deepEqual(await page.locator('.directions a').allTextContents(),directions);
+    const links = await page.locator('.atlas a').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+    assert.ok(topics.every(file=>links.includes(file)));
+    await page.click('.masthead .book-open');
+    assert.deepEqual(await page.locator('.book-list a').evaluateAll(items=>items.map(a=>a.getAttribute('href'))),links);
+    for(const id of ['keys','rhythm','strings','general']){
+      await page.click('[data-group="guide-'+id+'"]');
+      const section = await page.locator('#guide-'+id+' a').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+      assert.deepEqual(await page.locator('.book-list a').evaluateAll(items=>items.map(a=>a.getAttribute('href'))),section);
+    }
+    await page.click('[data-group="guide-strings"]');
+    await page.fill('#book-query','песни');
+    assert.ok(await page.locator('.book-list a[href="guitar.html#songs"]').count());
+    assert.ok(await page.locator('.book-list a[href="guitar.html#acoustic"]').count());
+    assert.equal(await page.locator('.book-list a[href^="songs.html"]').count(),0);
+    await page.keyboard.press('Escape');
     assert.equal(await page.locator('article').count(),0);
     const urls = await page.evaluate(() => bookCatalog.map(([url]) => url));
     for (const file of new Set(['index.html',...topics,...urls.map(url => url.split('#')[0]),'scores.html'])) {
       await open(file);
       if (topics.includes(file)) {
         assert.equal(await page.locator('main h1').count(),1,file);
-        assert.equal(await page.locator('.masthead [aria-current="page"]').getAttribute('href'),file);
+        assert.equal(await page.locator('.directions [aria-current="location"]').count(),1,file);
         assert.ok(await page.locator('.masthead a[href="index.html"]').count(),file);
       }
       const anchors = urls.filter(url => url.startsWith(file+'#')).map(url => url.split('#')[1]);
@@ -79,7 +93,8 @@ test('Клавир · локальный учебник', async t => {
     await page.click('#keys [data-midi="66"]');
     await click('map-link');
     assert.match(await page.textContent('#map-note'),/F4/);
-    await page.click('.top a[href="practice.html"]');
+    await page.click('.directions a[href="index.html#guide-general"]');
+    await page.click('#guide-general a[href="practice.html"]');
     await click('start-practice');
     await page.click('#full-keys [data-midi="60"]');
     await page.click('#full-keys [data-midi="62"]');
